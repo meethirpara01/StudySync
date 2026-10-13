@@ -26,6 +26,7 @@ const getGroupById = async (groupId) => {
   return response.data;
 };
 
+<<<<<<< HEAD
 // Request to join a group
 const requestToJoinGroup = async (groupId) => {
   const response = await axios.post(`${API_URL}/${groupId}/request-join`);
@@ -44,14 +45,26 @@ const rejectJoinRequest = async (groupId, userId) => {
 };
 
 // Accept a direct invite to a group
+=======
+>>>>>>> 985e2a6 (fix the bug and complete full join group flow)
 const acceptInvite = async (groupId) => {
   const response = await axios.post(`${API_URL}/${groupId}/accept-invite`);
   return response.data;
 };
 
+<<<<<<< HEAD
 // Join group
 const joinGroup = async (groupId) => {
   const response = await axios.post(`${API_URL}/${groupId}/join`);
+=======
+const requestToJoinGroup = async (groupId) => {
+  const response = await axios.post(`${API_URL}/${groupId}/join-request`);
+  return response.data;
+};
+
+const reviewJoinRequest = async ({ groupId, userId, status }) => {
+  const response = await axios.post(`${API_URL}/${groupId}/join-requests/${userId}/${status}`);
+>>>>>>> 985e2a6 (fix the bug and complete full join group flow)
   return response.data;
 };
 
@@ -65,12 +78,18 @@ const groupService = {
   getAllGroups,
   getUserGroups,
   getGroupById,
+<<<<<<< HEAD
   requestToJoinGroup,
   approveJoinRequest,
   rejectJoinRequest,
   acceptInvite,
   joinGroup,
   leaveGroup,
+=======
+  acceptInvite,
+  requestToJoinGroup,
+  reviewJoinRequest,
+>>>>>>> 985e2a6 (fix the bug and complete full join group flow)
 };
 
 export default groupService;

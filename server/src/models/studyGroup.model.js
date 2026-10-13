@@ -28,8 +28,26 @@ const studyGroupSchema = new mongoose.Schema({
   ],
   joinRequests: [
     {
+<<<<<<< HEAD
       type: mongoose.Schema.Types.ObjectId,
       ref: 'User',
+=======
+      user: {
+        type: mongoose.Schema.Types.ObjectId,
+        ref: 'User',
+        required: true,
+      },
+      status: {
+        type: String,
+        enum: ['pending', 'approved', 'rejected'],
+        default: 'pending',
+      },
+      requestedAt: {
+        type: Date,
+        default: Date.now,
+      },
+      reviewedAt: Date,
+>>>>>>> 985e2a6 (fix the bug and complete full join group flow)
     }
   ],
   notes: {
