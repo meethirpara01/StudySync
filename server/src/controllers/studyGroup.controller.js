@@ -67,14 +67,6 @@ const reviewJoinRequest = asyncHandler(async (req, res) => {
   res.json(group);
 });
 
-// @desc    Request to join study group
-// @route   POST /api/groups/:id/request-join
-// @access  Private
-const requestToJoinGroup = asyncHandler(async (req, res) => {
-  const group = await studyGroupService.requestToJoinGroup(req.params.id, req.user._id);
-  res.json(group);
-});
-
 // @desc    Approve a pending join request
 // @route   POST /api/groups/:id/approve-request
 // @access  Private
@@ -90,14 +82,6 @@ const approveJoinRequest = asyncHandler(async (req, res) => {
 const rejectJoinRequest = asyncHandler(async (req, res) => {
   const { userId } = req.body;
   const group = await studyGroupService.rejectJoinRequest(req.params.id, userId, req.user._id);
-  res.json(group);
-});
-
-// @desc    Accept a direct group invite
-// @route   POST /api/groups/:id/accept-invite
-// @access  Private
-const acceptInvite = asyncHandler(async (req, res) => {
-  const group = await studyGroupService.acceptInvite(req.params.id, req.user._id);
   res.json(group);
 });
 
@@ -122,16 +106,11 @@ module.exports = {
   getAllGroups,
   getUserGroups,
   getGroupById,
-<<<<<<< HEAD
   requestToJoinGroup,
   approveJoinRequest,
   rejectJoinRequest,
   acceptInvite,
-=======
-  acceptInvite,
-  requestToJoinGroup,
   reviewJoinRequest,
->>>>>>> 985e2a6 (fix the bug and complete full join group flow)
   joinGroup,
   leaveGroup,
 };
