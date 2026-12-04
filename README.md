@@ -1,5 +1,6 @@
 # StudySync
 
+<<<<<<< HEAD
 StudySync is an AI-powered, real-time collaborative study platform.
 
 It combines group chat, shared notes, and AI study tools into a single workspace for students.
@@ -214,19 +215,193 @@ npm install
 Run development:
 
 1. Start backend
+=======
+StudySync is a web application for collaborative study groups. Members can discover or create groups, discuss topics in real time, edit shared notes, and use an AI study assistant for questions, note summaries, and practice quizzes.
+
+This repository contains a React single-page application and an Express/MongoDB API. Socket.IO supports group chat and shared-note updates. The current implementation is a project codebase rather than a fully production-hardened service; see [Current implementation notes](#current-implementation-notes).
+
+## Contents
+
+- [Features](#features)
+- [Technology](#technology)
+- [Repository layout](#repository-layout)
+- [Application routes](#application-routes)
+- [Backend API](#backend-api)
+- [Realtime events](#realtime-events)
+- [Data model](#data-model)
+- [Run locally](#run-locally)
+- [Environment variables](#environment-variables)
+- [Available commands](#available-commands)
+- [Current implementation notes](#current-implementation-notes)
+
+## Features
+
+- **Accounts:** register, sign in, and sign out. Passwords are hashed with bcrypt; the API issues a 30-day JWT in an HTTP-only cookie.
+- **Study groups:** create a group with a name, subject, and description; browse groups; see your groups; join or leave groups.
+- **Group workspace:** view group members and switch between discussions, shared notes, and the AI assistant.
+- **Live discussions:** exchange text and supported file/link message data through Socket.IO; view typing activity and add emoji reactions. Messages are persisted in MongoDB.
+- **Shared notes:** edit rich-text notes collaboratively. Updates are saved to the group, broadcast to connected note viewers, and recorded in a history of up to ten versions. Previous versions can be restored.
+- **AI study tools:** ask Mistral AI questions, summarize notes, and request a five-question multiple-choice quiz. AI responses are rendered as Markdown. The assistant exchange history is stored in the browser's local storage.
+- **Appearance:** light/dark theme follows the system preference initially and can be remembered in local storage.
+- **Responsive interface:** the group workspace adapts its tab controls for smaller and larger screens.
+
+## Technology
+
+| Area | Technologies |
+| --- | --- |
+| Frontend | React 19, Vite 8, React Router, Redux Toolkit, React Redux |
+| UI | Tailwind CSS 4 with the Vite plugin, Framer Motion, Lucide icons |
+| Rich text and content | React Quill, React Markdown, remark-gfm, Markdown-it |
+| HTTP and realtime client | Axios, Socket.IO Client |
+| Backend | Node.js, Express 5, Socket.IO |
+| Database | MongoDB with Mongoose |
+| Authentication | JSON Web Tokens, bcrypt, cookie-parser |
+| AI | Mistral via LangChain (`@langchain/mistralai`) |
+| Logging | Winston |
+
+## Repository layout
+
+```text
+.
+├── README.md
+├── client/
+│   ├── package.json
+│   ├── vite.config.js
+│   └── src/
+│       ├── app/                 # Redux store and root reducer
+│       ├── components/          # AI, chat, groups, layout, notes, and UI
+│       ├── context/             # Theme context
+│       ├── features/            # Redux slices and async actions
+│       ├── hooks/               # Authentication and socket hooks
+│       ├── pages/               # Route-level screens
+│       ├── services/            # HTTP API clients
+│       └── sockets/             # Socket.IO client
+└── server/
+    ├── package.json
+    ├── server.js                # HTTP server, database and Socket.IO startup
+    ├── public/                  # Static web assets served by Express
+    └── src/
+        ├── ai/                  # Mistral client and AI assistant prompts
+        ├── config/              # MongoDB and Socket.IO setup
+        ├── controllers/         # HTTP request handlers
+        ├── middlewares/         # Authentication and error handling
+        ├── models/              # Mongoose schemas
+        ├── repositories/        # MongoDB queries
+        ├── routes/              # Express route definitions
+        ├── services/            # Application/business logic
+        ├── sockets/             # Realtime chat and note handlers
+        └── utils/               # Async wrapper, token and logger helpers
+```
+
+The client follows a feature-oriented Redux structure: components call feature actions, service modules make API requests, and slices hold client state. On the server, routes pass requests to controllers, services implement application operations, and repositories perform Mongoose queries.
+
+## Application routes
+
+| Path | Screen | Access |
+| --- | --- | --- |
+| `/` | Home/landing page | Public |
+| `/login` | Sign-in form | Redirects to `/dashboard` when signed in |
+| `/register` | Account registration | Redirects to `/dashboard` when signed in |
+| `/dashboard` | Your groups and group discovery | Signed-in user |
+| `/group/:id` | Discussions, shared notes, and AI assistant for a group | Signed-in user |
+| `*` | Not-found page | Public |
+
+## Backend API
+
+The API is mounted under `/api`. Routes marked **Protected** require the JWT cookie set during login or registration.
+
+| Method | Path | Access | Purpose |
+| --- | --- | --- | --- |
+| `POST` | `/api/auth/register` | Public | Create an account and sign in |
+| `POST` | `/api/auth/login` | Public | Sign in |
+| `POST` | `/api/auth/logout` | Public | Clear the authentication cookie |
+| `GET` | `/api/auth/profile` | Protected | Return the current user's profile |
+| `GET` | `/api/groups` | Public | List study groups |
+| `POST` | `/api/groups` | Protected | Create a group; its creator is added as a member |
+| `GET` | `/api/groups/my-groups` | Protected | List groups for the current user |
+| `GET` | `/api/groups/:id` | Protected | Fetch one group |
+| `POST` | `/api/groups/:id/join` | Protected | Join a group |
+| `POST` | `/api/groups/:id/leave` | Protected | Leave a group |
+| `GET` | `/api/messages/:groupId` | Protected | Fetch group messages; accepts an optional `limit` query parameter |
+| `POST` | `/api/messages` | Protected | Persist a message |
+| `POST` | `/api/ai/ask` | Protected | Ask a question; JSON body: `{ "prompt": "...", "context": "..." }` |
+| `POST` | `/api/ai/summarize` | Protected | Summarize notes; JSON body: `{ "notes": "..." }` |
+| `POST` | `/api/ai/quiz` | Protected | Generate quiz questions; JSON body: `{ "topic": "..." }` |
+
+The AI question endpoint returns `{ "success": true, "response": "..." }`; summary returns `{ "success": true, "summary": "..." }`; quiz returns `{ "success": true, "quiz": [...] }`. The quiz prompt requests five multiple-choice questions with four options, an answer, and an explanation per question.
+
+## Realtime events
+
+The Socket.IO server is attached to the same HTTP server as Express. The client uses the following event names:
+
+| Event | Direction | Purpose / data |
+| --- | --- | --- |
+| `join_group` | Client → server | Join a chat room using a group ID |
+| `send_message` | Client → server | Submit a message with group, sender, content, and optional type/file fields |
+| `receive_message` | Server → room | Broadcast a persisted message |
+| `add_reaction` | Client → server | Toggle a user's emoji reaction on a message |
+| `message_updated` | Server → room | Broadcast an updated message after a reaction |
+| `typing` | Client → server | Notify the group that a user is typing |
+| `user_typing` | Server → room | Broadcast typing activity and user name |
+| `stop_typing` | Client → server | Stop the typing notification |
+| `user_stop_typing` | Server → room | Broadcast that typing stopped |
+| `join_notes` | Client → server | Join the note room and receive current note content/history |
+| `note_update` | Server → note room / joining client | Send the current shared note content |
+| `update_note` | Client → server | Save note content and record the updating user |
+| `note_history_update` | Server → note room / joining client | Send note-version history |
+
+## Data model
+
+- **User:** name, unique email, bcrypt-hashed password, role (`user` or `admin`), avatar, and timestamps.
+- **StudyGroup:** name, subject, description, creator, members, current note content, up to ten note-history entries, and timestamps.
+- **Message:** group, sender, content, type (`text`, `system`, `ai`, `file`, or `link`), optional file name/size/base64 data, reactions, and timestamps.
+
+## Run locally
+
+### Prerequisites
+
+- Node.js and npm
+- A MongoDB instance and its connection URI
+- A Mistral API key for AI endpoints
+
+### 1. Install dependencies
+
+```bash
+cd server
+npm install
+
+cd ../client
+npm install
+```
+
+### 2. Configure the server
+
+Create `server/.env` (this file is ignored by Git) and set the variables described in [Environment variables](#environment-variables). For local development, set `PORT=5001` to match the Vite API proxy.
+
+### 3. Start the API and realtime server
+>>>>>>> c95ae02 (add project info in readme file)
 
 ```bash
 cd server
 npm run dev
 ```
 
+<<<<<<< HEAD
 2. Start frontend in a second terminal
+=======
+The server connects to MongoDB, starts Express and Socket.IO, and listens on the configured port (5001 in the local setup above).
+
+### 4. Start the frontend
+
+In another terminal:
+>>>>>>> c95ae02 (add project info in readme file)
 
 ```bash
 cd client
 npm run dev
 ```
 
+<<<<<<< HEAD
 Frontend default: http://localhost:5173
 
 Backend default: http://localhost:5000
@@ -310,3 +485,54 @@ StudySync/
 ## License
 
 ISC
+=======
+Open the Vite URL printed in the terminal (normally `http://localhost:5173`). The Vite configuration proxies `/api` requests to `http://localhost:5001`.
+
+For realtime features while using Vite, set `VITE_SOCKET_URL=http://localhost:5001` in the client's Vite environment (for example, in `client/.env.local`). Without it, the socket client uses the Vite page's own origin. In a deployment where Express serves the built client and Socket.IO on the same origin, the default current-origin URL is suitable.
+
+## Environment variables
+
+| Variable | Required | Default / purpose |
+| --- | --- | --- |
+| `MONGO_URI` | Yes | MongoDB connection string used by Mongoose |
+| `JWT_SECRET` | Yes | Secret used to sign and verify 30-day JWTs |
+| `MISTRAL_API_KEY` | For AI features | API key used to initialize the Mistral model |
+| `PORT` | No | Express/Socket.IO port; defaults to `3000` |
+| `CLIENT_URL` | No | Allowed CORS origin; defaults to `http://localhost:5173` |
+| `NODE_ENV` | No | Controls environment-specific logging and whether auth cookies use the `secure` flag |
+| `VITE_SOCKET_URL` | No | Client-side Socket.IO server URL; defaults to `window.location.origin` |
+
+Keep server credentials in `server/.env` or the deployment platform's secret manager. Do not put server secrets in Vite variables: `VITE_*` values are exposed to browser code.
+
+## Available commands
+
+### Client (`cd client`)
+
+| Command | Description |
+| --- | --- |
+| `npm run dev` | Start the Vite development server |
+| `npm run build` | Build the frontend into `client/dist` |
+| `npm run preview` | Preview a production build locally |
+| `npm run lint` | Run ESLint on the client |
+
+### Server (`cd server`)
+
+| Command | Description |
+| --- | --- |
+| `npm run dev` | Start the server with Node.js |
+| `npm start` | Start the server with Node.js |
+| `npm run build` | Run the client build and attempt to place its output under `server/public` |
+
+The root `npm test` and server `npm test` scripts are placeholders that intentionally exit with an error; no automated test suite is wired to those commands yet.
+
+## Current implementation notes
+
+- The Vite API proxy is configured for port **5001**, while the backend defaults to **3000**. Set `PORT=5001` for the documented two-process development setup, or update the proxy if you choose another backend port.
+- Socket.IO does not use Vite's `/api` proxy. Set `VITE_SOCKET_URL` to the backend origin when running the client and server separately.
+- The server build script moves the client build into `server/public`. Since that directory already exists in this repository, verify the resulting file layout before relying on that script for deployment.
+- AI quiz generation is implemented as a protected API endpoint and client service, but the currently visible AI assistant panel is focused on asking questions; note summarization is available from the shared-notes editor.
+- AI conversation history and the selected group-workspace tab are stored in browser local storage, not in the database.
+- The authentication response also includes the JWT, and the client stores the full response in local storage to restore its Redux user state. Treat this as a development implementation; avoid storing bearer credentials in browser-accessible storage for a production deployment.
+- Socket handlers currently use group/user identifiers from event payloads and do not authenticate the Socket.IO connection with the HTTP JWT middleware. Add appropriate authorization before exposing realtime operations to untrusted clients in production.
+- `RESPONSIVE_DESIGN_ANALYSIS.md` and `STYLING_ANALYSIS.md` contain design-analysis notes for the chat, notes, and AI UI.
+>>>>>>> c95ae02 (add project info in readme file)
