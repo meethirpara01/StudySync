@@ -5,16 +5,9 @@ const {
   getAllGroups,
   getUserGroups,
   getGroupById,
-<<<<<<< HEAD
-  requestToJoinGroup,
-  approveJoinRequest,
-  rejectJoinRequest,
-  acceptInvite,
-=======
   acceptInvite,
   requestToJoinGroup,
   reviewJoinRequest,
->>>>>>> 985e2a6 (fix the bug and complete full join group flow)
   joinGroup,
   leaveGroup,
 } = require('../controllers/studyGroup.controller');
