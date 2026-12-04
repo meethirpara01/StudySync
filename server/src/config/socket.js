@@ -2,17 +2,14 @@ const { Server } = require('socket.io');
 const jwt = require('jsonwebtoken');
 const User = require('../models/user.model');
 const logger = require('../utils/logger');
+const corsOptions = require('./cors');
 const handleChatSocket = require('../sockets/chat.socket');
 
 let io;
 
 const initSocket = (server) => {
   io = new Server(server, {
-    cors: {
-      origin: process.env.CLIENT_URL || 'http://localhost:5173',
-      methods: ['GET', 'POST'],
-      credentials: true,
-    },
+    cors: { ...corsOptions, methods: ['GET', 'POST'] },
   });
 
   io.use(async (socket, next) => {
@@ -42,6 +39,9 @@ const initSocket = (server) => {
   });
 
   handleChatSocket(io);
+  io.on('connection', (socket) => {
+    socket.join(`user_${socket.user._id}`);
+  });
 
   return io;
 };
@@ -53,4 +53,31 @@ const getIO = () => {
   return io;
 };
 
-module.exports = { initSocket, getIO };
+const revokeUserGroupAccess = async (groupId, userId) => {
+  if (!io) return;
+
+  const sockets = await io.in(`user_${userId}`).fetchSockets();
+  for (const socket of sockets) {
+    socket.leave(groupId.toString());
+    socket.leave(`notes_${groupId}`);
+    socket.emit('group_access_revoked', { groupId: groupId.toString() });
+  }
+};
+
+const revokeGroupAccess = async (groupId) => {
+  if (!io) return;
+
+  const groupRoom = groupId.toString();
+  const rooms = await Promise.all([
+    io.in(groupRoom).fetchSockets(),
+    io.in(`notes_${groupRoom}`).fetchSockets(),
+  ]);
+  const sockets = new Map(rooms.flat().map((socket) => [socket.id, socket]));
+  for (const socket of sockets.values()) {
+    socket.leave(groupRoom);
+    socket.leave(`notes_${groupRoom}`);
+    socket.emit('group_access_revoked', { groupId: groupRoom });
+  }
+};
+
+module.exports = { initSocket, getIO, revokeUserGroupAccess, revokeGroupAccess };

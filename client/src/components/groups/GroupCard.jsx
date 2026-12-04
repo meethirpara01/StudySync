@@ -5,11 +5,7 @@ import { useTheme } from '../../context/ThemeContext';
 
 const GREEN = '#388250';
 
-<<<<<<< HEAD
-const GroupCard = ({ group, showJoinButton, onJoin, joinButtonLabel = 'Join', isJoinDisabled = false }) => {
-=======
 const GroupCard = ({ group, showJoinButton, onJoin, joinRequestStatus }) => {
->>>>>>> 985e2a6 (fix the bug and complete full join group flow)
   const { isDark } = useTheme();
 
   return (
@@ -99,36 +95,21 @@ const GroupCard = ({ group, showJoinButton, onJoin, joinRequestStatus }) => {
         </div>
         {showJoinButton ? (
           <motion.button
-<<<<<<< HEAD
-            whileHover={{ scale: isJoinDisabled ? 1 : 1.02 }}
-            whileTap={{ scale: isJoinDisabled ? 1 : 0.98 }}
-            onClick={(e) => {
-              e.preventDefault();
-              if (!isJoinDisabled) onJoin();
-            }}
-            disabled={isJoinDisabled}
-=======
-            whileHover={{ scale: 1.02 }}
-            whileTap={{ scale: 0.98 }}
-            disabled={joinRequestStatus === 'pending'}
+            whileHover={{ scale: joinRequestStatus === 'pending' ? 1 : 1.02 }}
+            whileTap={{ scale: joinRequestStatus === 'pending' ? 1 : 0.98 }}
             onClick={(e) => {
               e.preventDefault();
               if (joinRequestStatus !== 'pending') onJoin();
             }}
->>>>>>> 985e2a6 (fix the bug and complete full join group flow)
+            disabled={joinRequestStatus === 'pending'}
             className="px-4 py-2 rounded-lg font-bold text-white transition-all flex items-center gap-2 text-sm disabled:opacity-70 disabled:cursor-not-allowed"
             style={{
               background: GREEN,
               boxShadow: `0 0 12px ${GREEN}40`
             }}
           >
-<<<<<<< HEAD
-            <span>{joinButtonLabel}</span>
-            <ArrowRight className="w-4 h-4" />
-=======
             <span>{joinRequestStatus === 'pending' ? 'Pending' : joinRequestStatus === 'rejected' ? 'Request again' : 'Request to Join'}</span>
             {joinRequestStatus !== 'pending' && <ArrowRight className="w-4 h-4" />}
->>>>>>> 985e2a6 (fix the bug and complete full join group flow)
           </motion.button>
         ) : (
           <Link

@@ -1,4 +1,5 @@
 const studyGroupService = require('../services/studyGroup.service');
+const { revokeUserGroupAccess, revokeGroupAccess } = require('../config/socket');
 const asyncHandler = require('../utils/asyncHandler');
 
 // @desc    Create a new study group
@@ -98,7 +99,21 @@ const joinGroup = asyncHandler(async (req, res) => {
 // @access  Private
 const leaveGroup = asyncHandler(async (req, res) => {
   const group = await studyGroupService.leaveGroup(req.params.id, req.user._id, req.body);
+  if (group) {
+    await revokeUserGroupAccess(req.params.id, req.user._id);
+  } else {
+    await revokeGroupAccess(req.params.id);
+  }
   res.json(group);
+});
+
+// @desc    Decline a direct group invitation
+// @route   POST /api/groups/:id/decline-invite
+// @access  Private
+const declineInvite = asyncHandler(async (req, res) => {
+  await studyGroupService.declineInvite(req.params.id, req.user._id);
+  await revokeUserGroupAccess(req.params.id, req.user._id);
+  res.json({ success: true });
 });
 
 module.exports = {
@@ -113,4 +128,5 @@ module.exports = {
   reviewJoinRequest,
   joinGroup,
   leaveGroup,
+  declineInvite,
 };

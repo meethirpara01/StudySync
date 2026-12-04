@@ -11,7 +11,7 @@ const authorizeGroupAccess = async (groupId, userId) => {
 
 const sendAIError = (res, error, operation) => {
   const isQuotaError = /429|quota|rate.?limit/i.test(error.message || '');
-  const statusCode = isQuotaError ? 429 : 500;
+  const statusCode = isQuotaError ? 429 : error.statusCode || 500;
   const message = isQuotaError
     ? 'Gemini API quota exceeded. Please wait for the quota reset or use a Gemini API key with billing enabled.'
     : error.message || `Failed to ${operation}`;

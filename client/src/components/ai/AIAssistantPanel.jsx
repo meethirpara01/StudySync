@@ -31,7 +31,7 @@ const AIAssistantPanel = ({ groupId }) => {
   };
 
   return (
-    <div className={`flex flex-col h-full ${isDark ? 'bg-[#1a1a1a]' : 'bg-white'} relative overflow-hidden`}>
+    <div className={`flex flex-col h-full min-h-0 ${isDark ? 'bg-[#1a1a1a]' : 'bg-white'} relative overflow-hidden`}>
       {/* AI Header */}
       <div className={`px-4 sm:px-6 md:px-8 py-3 sm:py-4 md:py-5 border-b ${isDark ? 'border-gray-700 bg-[#0F0F0F]' : 'border-gray-100 bg-white'} flex items-center justify-between sticky top-0 z-10 shadow-sm/50 backdrop-blur-md`}>
         <div className="flex items-center gap-2 sm:gap-3 md:gap-4 min-w-0">
@@ -53,7 +53,7 @@ const AIAssistantPanel = ({ groupId }) => {
       </div>
 
       {/* Responses Area */}
-      <div className={`flex-1 overflow-y-auto px-4 sm:px-6 md:px-8 py-4 sm:py-5 md:py-6 space-y-3 sm:space-y-4 md:space-y-5 scrollbar-thin ${isDark ? 'scrollbar-thumb-gray-700' : 'scrollbar-thumb-gray-200'} scrollbar-track-transparent`}>
+      <div className={`flex-1 min-h-0 overflow-y-auto px-3 sm:px-6 md:px-8 py-3 sm:py-5 md:py-6 space-y-3 sm:space-y-4 md:space-y-5 scrollbar-thin ${isDark ? 'scrollbar-thumb-gray-700' : 'scrollbar-thumb-gray-200'} scrollbar-track-transparent`}>
         {aiResponses.length > 0 ? (
           <AnimatePresence mode="popLayout" initial={false}>
             {aiResponses.map((res, index) => (
@@ -65,21 +65,21 @@ const AIAssistantPanel = ({ groupId }) => {
               >
                 {res.type === 'user' ? (
                   // USER MESSAGE
-                  <div className="flex items-end gap-4 max-w-2xl">
-                    <div className="bg-blue-500 text-white px-6 py-3 rounded-[2rem] rounded-br-none border border-blue-600 shadow-md">
+                  <div className="flex items-end gap-2 sm:gap-4 max-w-2xl">
+                    <div className="bg-blue-500 text-white px-4 sm:px-6 py-3 rounded-[1.5rem] sm:rounded-[2rem] rounded-br-none border border-blue-600 shadow-md break-words">
                       <p className="text-white leading-relaxed font-medium">{res.content}</p>
                     </div>
-                    <div className="w-10 h-10 rounded-xl bg-blue-500 text-white flex items-center justify-center font-black shadow-sm flex-shrink-0">
+                    <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-xl bg-blue-500 text-white flex items-center justify-center font-black shadow-sm flex-shrink-0">
                       <span className="text-lg">👤</span>
                     </div>
                   </div>
                 ) : (
                   // AI RESPONSE
-                  <div className="flex items-start gap-4 max-w-3xl w-full">
-                    <div className="w-10 h-10 rounded-xl bg-amber-500 text-white flex items-center justify-center font-black shadow-sm flex-shrink-0 mt-1">
+                  <div className="flex items-start gap-2 sm:gap-4 max-w-3xl w-full min-w-0">
+                    <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-xl bg-amber-500 text-white flex items-center justify-center font-black shadow-sm flex-shrink-0 mt-1">
                       <Sparkles className="w-6 h-6" />
                     </div>
-                    <div className={`p-6 rounded-[2rem] rounded-tl-none border shadow-sm/50 w-full ${isDark ? 'bg-white border-gray-200' : 'bg-gray-50 border-gray-100'}`}>
+                    <div className={`min-w-0 p-4 sm:p-6 rounded-[1.5rem] sm:rounded-[2rem] rounded-tl-none border shadow-sm/50 w-full ${isDark ? 'bg-white border-gray-200' : 'bg-gray-50 border-gray-100'}`}>
                       <ReactMarkdown 
                         remarkPlugins={[remarkGfm]}
                         components={{
@@ -109,19 +109,19 @@ const AIAssistantPanel = ({ groupId }) => {
             ))}
           </AnimatePresence>
         ) : (
-          <div className="flex flex-col items-center justify-center h-full text-center space-y-8 max-w-sm mx-auto">
+          <div className="flex flex-col items-center justify-center h-full text-center space-y-5 sm:space-y-8 max-w-sm mx-auto px-2">
             <div className="relative">
               <div className="absolute -inset-4 bg-amber-100/50 rounded-full blur-2xl animate-pulse" />
-              <div className={`relative ${isDark ? 'bg-amber-900/30' : 'bg-amber-50'} p-8 rounded-[3rem] text-amber-400 shadow-xl shadow-amber-500/10`}>
-                <Sparkles className="w-16 h-16" />
+              <div className={`relative ${isDark ? 'bg-amber-900/30' : 'bg-amber-50'} p-5 sm:p-8 rounded-[2rem] sm:rounded-[3rem] text-amber-400 shadow-xl shadow-amber-500/10`}>
+                <Sparkles className="w-12 h-12 sm:w-16 sm:h-16" />
               </div>
             </div>
             <div>
-              <h4 className={`text-2xl font-black ${isDark ? 'text-white' : 'text-gray-900'} mb-2`}>Need Help Studying?</h4>
-              <p className={`${isDark ? 'text-gray-400' : 'text-gray-500'} font-medium leading-relaxed mb-6`}>Ask me anything about your current subject. I can explain concepts, summarize topics, or generate practice quizzes!</p>
-              <div className="grid grid-cols-2 gap-3">
-                <button className={`${isDark ? 'bg-gray-800 border-gray-700 text-gray-300 hover:bg-gray-700' : 'bg-gray-50 border-gray-100 text-gray-600 hover:bg-white hover:border-amber-200'} p-4 rounded-2xl text-xs font-bold uppercase tracking-widest border transition-all active:scale-95 shadow-sm`}>"Explain Quantum Physics"</button>
-                <button className={`${isDark ? 'bg-gray-800 border-gray-700 text-gray-300 hover:bg-gray-700' : 'bg-gray-50 border-gray-100 text-gray-600 hover:bg-white hover:border-amber-200'} p-4 rounded-2xl text-xs font-bold uppercase tracking-widest border transition-all active:scale-95 shadow-sm`}>"Summarize these notes"</button>
+              <h4 className={`text-xl sm:text-2xl font-black ${isDark ? 'text-white' : 'text-gray-900'} mb-2`}>Need Help Studying?</h4>
+              <p className={`${isDark ? 'text-gray-400' : 'text-gray-500'} font-medium leading-relaxed mb-4 sm:mb-6`}>Ask me anything about your current subject. I can explain concepts, summarize topics, or generate practice quizzes!</p>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 sm:gap-3">
+                <button className={`${isDark ? 'bg-gray-800 border-gray-700 text-gray-300 hover:bg-gray-700' : 'bg-gray-50 border-gray-100 text-gray-600 hover:bg-white hover:border-amber-200'} p-3 sm:p-4 rounded-2xl text-xs font-bold uppercase tracking-wide sm:tracking-widest border transition-all active:scale-95 shadow-sm`}>"Explain Quantum Physics"</button>
+                <button className={`${isDark ? 'bg-gray-800 border-gray-700 text-gray-300 hover:bg-gray-700' : 'bg-gray-50 border-gray-100 text-gray-600 hover:bg-white hover:border-amber-200'} p-3 sm:p-4 rounded-2xl text-xs font-bold uppercase tracking-wide sm:tracking-widest border transition-all active:scale-95 shadow-sm`}>"Summarize these notes"</button>
               </div>
             </div>
           </div>

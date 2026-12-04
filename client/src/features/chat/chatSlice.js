@@ -54,9 +54,14 @@ export const chatSlice = createSlice({
       state.isSuccess = false;
       state.isError = false;
       state.message = '';
+      state.messages = [];
     },
     addMessage: (state, action) => {
-      state.messages.push(action.payload);
+      const messageId = action.payload?._id;
+      const messageExists = messageId && state.messages.some((message) => message._id === messageId);
+      if (!messageExists) {
+        state.messages.push(action.payload);
+      }
     },
     setMessages: (state, action) => {
       state.messages = action.payload;

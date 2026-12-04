@@ -1,12 +1,16 @@
 import { useEffect, useState } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { useSelector, useDispatch } from 'react-redux';
-<<<<<<< HEAD
-import { getGroupById, reset, acceptInvite, approveJoinRequest, rejectJoinRequest, leaveGroup } from '../features/groups/groupSlice';
-=======
-import { getGroupById, acceptInvite, reviewJoinRequest, reset } from '../features/groups/groupSlice';
->>>>>>> 985e2a6 (fix the bug and complete full join group flow)
-import { getGroupMessages, addMessage, updateMessage } from '../features/chat/chatSlice';
+import {
+  getGroupById,
+  reset,
+  acceptInvite,
+  declineInvite,
+  reviewJoinRequest,
+  leaveGroup,
+  setCurrentGroup,
+} from '../features/groups/groupSlice';
+import { getGroupMessages, addMessage, updateMessage, reset as resetChat } from '../features/chat/chatSlice';
 import ChatWindow from '../components/chat/ChatWindow';
 import AIAssistantPanel from '../components/ai/AIAssistantPanel';
 import NotesEditor from '../components/notes/NotesEditor';
@@ -27,13 +31,11 @@ const GroupPage = () => {
   const [activeTab, setActiveTab] = useState(() => {
     try {
       return localStorage.getItem(`activeTab_${id}`) || 'chat';
-    } catch (error) {
+    } catch {
       return 'chat';
     }
   });
   const [copied, setCopied] = useState(false);
-<<<<<<< HEAD
-  const [showInviteModal, setShowInviteModal] = useState(false);
   const [showRequestsModal, setShowRequestsModal] = useState(false);
   const [showLeaveModal, setShowLeaveModal] = useState(false);
   const [selectedNewAdmin, setSelectedNewAdmin] = useState('');
@@ -41,18 +43,20 @@ const GroupPage = () => {
   const [isLeaving, setIsLeaving] = useState(false);
   const [processingRequestId, setProcessingRequestId] = useState(null);
   const [requestActionError, setRequestActionError] = useState('');
-=======
   const [isAcceptingInvite, setIsAcceptingInvite] = useState(false);
->>>>>>> 985e2a6 (fix the bug and complete full join group flow)
+  const [isDecliningInvite, setIsDecliningInvite] = useState(false);
+  const [inviteActionError, setInviteActionError] = useState('');
 
   const { user } = useSelector((state) => state.auth);
   const { currentGroup, isLoading: groupLoading } = useSelector((state) => state.groups);
 
-  const isMember = currentGroup?.members?.some((member) =>
+  const currentGroupMatchesRoute = currentGroup?._id === id;
+  const isMember = currentGroupMatchesRoute && currentGroup?.members?.some((member) =>
     member?._id === user?._id || member === user?._id
   );
-  const isAdmin = currentGroup?.createdBy?._id === user?._id || currentGroup?.createdBy === user?._id;
+  const isAdmin = currentGroupMatchesRoute && (currentGroup?.createdBy?._id === user?._id || currentGroup?.createdBy === user?._id);
   const pendingJoinRequests = currentGroup?.joinRequests?.filter((request) => request.status === 'pending') || [];
+  const adminCandidates = currentGroup?.members?.filter((member) => (member?._id || member) !== user?._id) || [];
 
   const onInvite = () => {
     navigator.clipboard.writeText(window.location.href);
@@ -60,62 +64,51 @@ const GroupPage = () => {
     setTimeout(() => setCopied(false), 2000);
   };
 
-<<<<<<< HEAD
-  const isMember = currentGroup?.members?.some((member) => member?._id === user?._id || member === user?._id);
-  const isAdmin = currentGroup?.createdBy?._id === user?._id || currentGroup?.createdBy === user?._id;
-  const adminCandidates = currentGroup?.members?.filter((member) => (member?._id || member) !== user?._id) || [];
-
   useEffect(() => {
-    dispatch(getGroupById(id));
-    dispatch(getGroupMessages(id));
-=======
-  const handleReviewRequest = async (requestUserId, status) => {
-    try {
-      await dispatch(reviewJoinRequest({ groupId: id, userId: requestUserId, status })).unwrap();
-    } catch (error) {
-      console.error(error);
-    }
-  };
->>>>>>> 985e2a6 (fix the bug and complete full join group flow)
-
-  useEffect(() => {
-    dispatch(reset());
+    dispatch(setCurrentGroup(null));
+    dispatch(resetChat());
     dispatch(getGroupById(id));
 
     return () => {
+      socket.emit('leave_group', id);
       socket.disconnect();
       dispatch(reset());
+      dispatch(resetChat());
     };
   }, [id, dispatch]);
 
   useEffect(() => {
-    if (!currentGroup || !isMember) return undefined;
+    if (!currentGroupMatchesRoute || (!isMember && !isAdmin)) return undefined;
 
     dispatch(getGroupMessages(id));
     socket.connect();
-    socket.emit('join_group', id);
 
-    socket.on('receive_message', (message) => {
-      dispatch(addMessage(message));
-    });
+    const handleReceiveMessage = (message) => dispatch(addMessage(message));
+    const handleMessageUpdated = (updatedMessage) => dispatch(updateMessage(updatedMessage));
+    const handleAccessRevoked = ({ groupId } = {}) => {
+      if (groupId !== id) return;
+      dispatch(resetChat());
+      dispatch(setCurrentGroup(null));
+      navigate('/dashboard', { replace: true });
+    };
 
-    socket.on('message_updated', (updatedMessage) => {
-      dispatch(updateMessage(updatedMessage));
+    socket.on('receive_message', handleReceiveMessage);
+    socket.on('message_updated', handleMessageUpdated);
+    socket.on('group_access_revoked', handleAccessRevoked);
+    socket.on('group_access_denied', handleAccessRevoked);
+    socket.emit('join_group', id, (result) => {
+      if (!result?.ok) handleAccessRevoked({ groupId: id });
     });
 
     return () => {
       socket.emit('leave_group', id);
-      socket.off('receive_message');
-      socket.off('message_updated');
+      socket.off('receive_message', handleReceiveMessage);
+      socket.off('message_updated', handleMessageUpdated);
+      socket.off('group_access_revoked', handleAccessRevoked);
+      socket.off('group_access_denied', handleAccessRevoked);
       socket.disconnect();
     };
-  }, [currentGroup, dispatch, id, isMember]);
-
-  useEffect(() => {
-    if (currentGroup && user && !isMember && !isAdmin) {
-      setShowInviteModal(true);
-    }
-  }, [currentGroup, user, isMember, isAdmin]);
+  }, [currentGroupMatchesRoute, dispatch, id, isAdmin, isMember, navigate]);
 
   // Save active tab to localStorage
   useEffect(() => {
@@ -128,34 +121,37 @@ const GroupPage = () => {
 
   const handleAcceptInvite = async () => {
     try {
+      setIsAcceptingInvite(true);
+      setInviteActionError('');
       await dispatch(acceptInvite(id)).unwrap();
-      setShowInviteModal(false);
     } catch (error) {
-      console.error(error);
-    }
-  };
-
-  const handleApproveRequest = async (requestUserId) => {
-    try {
-      setProcessingRequestId(requestUserId);
-      setRequestActionError('');
-      await dispatch(approveJoinRequest({ groupId: id, userId: requestUserId })).unwrap();
-      setShowRequestsModal(false);
-    } catch (error) {
-      setRequestActionError(error || 'Unable to approve this request.');
+      setInviteActionError(error);
     } finally {
-      setProcessingRequestId(null);
+      setIsAcceptingInvite(false);
     }
   };
 
-  const handleRejectRequest = async (requestUserId) => {
+  const handleDeclineInvite = async () => {
+    try {
+      setIsDecliningInvite(true);
+      setInviteActionError('');
+      await dispatch(declineInvite(id)).unwrap();
+      dispatch(resetChat());
+      navigate('/dashboard', { replace: true });
+    } catch (error) {
+      setInviteActionError(error);
+    } finally {
+      setIsDecliningInvite(false);
+    }
+  };
+
+  const handleReviewRequest = async (requestUserId, status) => {
     try {
       setProcessingRequestId(requestUserId);
       setRequestActionError('');
-      await dispatch(rejectJoinRequest({ groupId: id, userId: requestUserId })).unwrap();
-      setShowRequestsModal(false);
+      await dispatch(reviewJoinRequest({ groupId: id, userId: requestUserId, status })).unwrap();
     } catch (error) {
-      setRequestActionError(error || 'Unable to reject this request. Restart the server and try again.');
+      setRequestActionError(error || 'Unable to review this request.');
     } finally {
       setProcessingRequestId(null);
     }
@@ -180,7 +176,7 @@ const GroupPage = () => {
     }
   };
 
-  if (groupLoading) {
+  if (groupLoading || (currentGroup && !currentGroupMatchesRoute)) {
     return (
       <div className="w-full min-h-screen flex flex-col justify-center items-center gap-6 py-12">
         <Loader2 className="w-16 h-16 animate-spin" style={{ color: GREEN }} />
@@ -230,18 +226,7 @@ const GroupPage = () => {
     );
   }
 
-  if (!isMember) {
-    const handleAcceptInvite = async () => {
-      try {
-        setIsAcceptingInvite(true);
-        await dispatch(acceptInvite(id)).unwrap();
-      } catch (error) {
-        console.error(error);
-      } finally {
-        setIsAcceptingInvite(false);
-      }
-    };
-
+  if (!isMember && !isAdmin) {
     return (
       <div
         className="w-full min-h-screen flex items-center justify-center p-5 sm:p-8 relative overflow-hidden"
@@ -343,15 +328,17 @@ const GroupPage = () => {
 
             <div className="flex flex-col-reverse sm:flex-row sm:justify-end gap-3">
             <button
-              onClick={() => navigate('/dashboard')}
+              onClick={handleDeclineInvite}
+              disabled={isDecliningInvite}
               className="w-full sm:w-auto px-5 py-3 rounded-xl font-bold border transition-all"
               style={{
                 color: isDark ? '#F2F2F2' : '#0C0C0C',
                 borderColor: isDark ? 'rgba(255,255,255,0.12)' : 'rgba(0,0,0,0.1)',
-                background: isDark ? 'rgba(255,255,255,0.03)' : 'rgba(0,0,0,0.02)'
+                background: isDark ? 'rgba(255,255,255,0.03)' : 'rgba(0,0,0,0.02)',
+                opacity: isDecliningInvite ? 0.6 : 1,
               }}
             >
-              Decline
+              {isDecliningInvite ? 'Declining...' : 'Decline'}
             </button>
             <button
               onClick={handleAcceptInvite}
@@ -362,6 +349,9 @@ const GroupPage = () => {
               {isAcceptingInvite ? 'Accepting...' : 'Accept Invite'}
             </button>
             </div>
+            {inviteActionError && (
+              <p className="mt-4 text-sm font-semibold text-red-500" role="alert">{inviteActionError}</p>
+            )}
           </div>
         </motion.div>
       </div>
@@ -375,7 +365,7 @@ const GroupPage = () => {
   ];
 
   return (
-    <div className="w-full h-screen flex flex-col p-6 md:p-8 lg:p-10 relative overflow-hidden">
+    <div className="w-full h-[calc(100dvh-4rem)] flex flex-col p-2.5 sm:p-4 md:p-8 lg:p-10 relative overflow-hidden">
       {showLeaveModal && (
         <div className="absolute inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm">
           <motion.div
@@ -463,9 +453,12 @@ const GroupPage = () => {
                   {requestActionError}
                 </div>
               )}
-              {currentGroup.joinRequests?.length > 0 ? (
+              {pendingJoinRequests.length > 0 ? (
                 <div className="space-y-3">
-                  {currentGroup.joinRequests.map((request) => {
+                  {requestActionError && (
+                    <p className="text-sm font-semibold text-red-500" role="alert">{requestActionError}</p>
+                  )}
+                  {pendingJoinRequests.map((request) => {
                     const requestUser = request.user || request;
                     const requestUserId = requestUser?._id || requestUser;
                     return (
@@ -480,10 +473,10 @@ const GroupPage = () => {
                           </div>
                         </div>
                         <div className="flex gap-2 shrink-0">
-                          <button onClick={() => handleRejectRequest(requestUserId)} disabled={processingRequestId === requestUserId} className="px-3 py-2 rounded-lg border text-sm font-bold disabled:opacity-50 disabled:cursor-not-allowed" style={{ color: '#DC2626', borderColor: '#DC262655' }}>
+                          <button onClick={() => handleReviewRequest(requestUserId, 'rejected')} disabled={processingRequestId === requestUserId} className="px-3 py-2 rounded-lg border text-sm font-bold disabled:opacity-50 disabled:cursor-not-allowed" style={{ color: '#DC2626', borderColor: '#DC262655' }}>
                             {processingRequestId === requestUserId ? 'Working...' : 'Reject'}
                           </button>
-                          <button onClick={() => handleApproveRequest(requestUserId)} disabled={processingRequestId === requestUserId} className="px-3 py-2 rounded-lg text-sm font-bold text-white disabled:opacity-50 disabled:cursor-not-allowed" style={{ background: GREEN }}>
+                          <button onClick={() => handleReviewRequest(requestUserId, 'approved')} disabled={processingRequestId === requestUserId} className="px-3 py-2 rounded-lg text-sm font-bold text-white disabled:opacity-50 disabled:cursor-not-allowed" style={{ background: GREEN }}>
                             Accept
                           </button>
                         </div>
@@ -503,82 +496,24 @@ const GroupPage = () => {
         </div>
       )}
 
-      {showInviteModal && !isMember && !isAdmin && (
-        <div className="absolute inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-sm">
-          <div className="w-full max-w-xl rounded-3xl border p-8 shadow-2xl"
-            style={{
-              background: isDark ? '#111827' : '#FFFFFF',
-              borderColor: isDark ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.08)',
-            }}
-          >
-            <div className="flex items-center justify-between mb-6">
-              <div>
-                <p className="text-xs uppercase tracking-[0.2em] font-bold" style={{ color: GREEN }}>Group Invitation</p>
-                <h2 className="text-3xl font-black mt-2" style={{ fontFamily: "'Clash Display', sans-serif" }}>{currentGroup.name}</h2>
-              </div>
-              <button onClick={() => setShowInviteModal(false)} className="text-lg font-bold" style={{ color: isDark ? '#F2F2F2' : '#0C0C0C' }}>✕</button>
-            </div>
-
-            <div className="space-y-4 text-sm" style={{ color: isDark ? 'rgba(242,242,242,0.7)' : 'rgba(12,12,12,0.7)' }}>
-              <div className="rounded-2xl border p-4" style={{ borderColor: isDark ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.08)' }}>
-                <p className="text-xs uppercase tracking-[0.2em] mb-2" style={{ color: GREEN }}>Subject</p>
-                <p className="text-lg font-bold" style={{ color: isDark ? '#F2F2F2' : '#0C0C0C' }}>{currentGroup.subject}</p>
-              </div>
-
-              <div className="rounded-2xl border p-4" style={{ borderColor: isDark ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.08)' }}>
-                <p className="text-xs uppercase tracking-[0.2em] mb-2" style={{ color: GREEN }}>Description</p>
-                <p>{currentGroup.description}</p>
-              </div>
-
-              <div className="rounded-2xl border p-4" style={{ borderColor: isDark ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.08)' }}>
-                <p className="text-xs uppercase tracking-[0.2em] mb-2" style={{ color: GREEN }}>Group Admin</p>
-                <p className="font-semibold" style={{ color: isDark ? '#F2F2F2' : '#0C0C0C' }}>{currentGroup.createdBy?.name || 'Unknown admin'}</p>
-                <p>{currentGroup.createdBy?.email || 'admin@studysync'}</p>
-              </div>
-            </div>
-
-            <div className="flex justify-end gap-3 mt-8">
-              <button
-                onClick={() => setShowInviteModal(false)}
-                className="px-5 py-3 rounded-xl font-bold border"
-                style={{
-                  background: isDark ? 'rgba(255,255,255,0.03)' : 'rgba(0,0,0,0.02)',
-                  borderColor: isDark ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.08)',
-                  color: isDark ? '#F2F2F2' : '#0C0C0C',
-                }}
-              >
-                Decline
-              </button>
-              <button
-                onClick={handleAcceptInvite}
-                className="px-5 py-3 rounded-xl font-bold text-white"
-                style={{ background: GREEN, boxShadow: `0 0 20px ${GREEN}50` }}
-              >
-                Accept Invite
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
-
       {/* Content */}
-      <div className="flex flex-col gap-6 flex-1 overflow-hidden">
+      <div className="flex flex-col gap-3 sm:gap-6 flex-1 overflow-hidden min-h-0">
         {/* Header */}
         <motion.div
           initial={{ opacity: 0, y: -20 }}
           animate={{ opacity: 1, y: 0 }}
-          className="flex items-center justify-between p-6 rounded-2xl border backdrop-blur-lg flex-shrink-0"
+          className="flex flex-col gap-3 p-3 sm:flex-row sm:items-center sm:justify-between sm:p-6 rounded-2xl border backdrop-blur-lg flex-shrink-0"
           style={{
             background: isDark ? 'rgba(255,255,255,0.03)' : '#FFFFFF',
             borderColor: isDark ? 'rgba(255,255,255,0.07)' : 'rgba(0,0,0,0.07)'
           }}
         >
-          <div className="flex items-center gap-4">
+          <div className="flex items-center gap-3 sm:gap-4 min-w-0">
             <motion.button
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
               onClick={() => navigate('/dashboard')}
-              className="p-3 rounded-xl transition-all border"
+              className="p-2.5 sm:p-3 rounded-xl transition-all border flex-shrink-0"
               style={{
                 background: isDark ? 'rgba(255,255,255,0.05)' : 'rgba(0,0,0,0.02)',
                 borderColor: isDark ? 'rgba(255,255,255,0.07)' : 'rgba(0,0,0,0.07)'
@@ -587,24 +522,26 @@ const GroupPage = () => {
               <ArrowLeft className="w-6 h-6" />
             </motion.button>
             <div>
-              <div className="flex items-center gap-3 text-sm font-bold uppercase tracking-widest mb-1" style={{ color: isDark ? 'rgba(242,242,242,0.45)' : 'rgba(12,12,12,0.45)' }}>
-                <span>{currentGroup.subject}</span>
-                <ChevronRight className="w-4 h-4" />
-                <span style={{ color: GREEN }}>{currentGroup.name}</span>
+              <div className="flex items-center gap-1.5 sm:gap-3 text-[10px] sm:text-sm font-bold uppercase tracking-widest mb-1 min-w-0" style={{ color: isDark ? 'rgba(242,242,242,0.45)' : 'rgba(12,12,12,0.45)' }}>
+                <span className="truncate">{currentGroup.subject}</span>
+                <ChevronRight className="w-3 h-3 sm:w-4 sm:h-4 flex-shrink-0" />
+                <span className="truncate" style={{ color: GREEN }}>{currentGroup.name}</span>
               </div>
-              <h1 className="text-2xl font-black" style={{ fontFamily: "'Clash Display', sans-serif" }}>
+              <h1 className="text-lg sm:text-2xl font-black truncate" style={{ fontFamily: "'Clash Display', sans-serif" }}>
                 {currentGroup.name}
               </h1>
             </div>
           </div>
           
-          <div className="flex flex-wrap items-center justify-end gap-2 lg:gap-4">
+          <div className="flex flex-wrap items-center justify-between sm:justify-end gap-2 lg:gap-4">
             {isAdmin && (
               <motion.button
                 whileHover={{ scale: 1.02 }}
                 whileTap={{ scale: 0.98 }}
                 onClick={() => setShowRequestsModal(true)}
-                className="relative flex items-center gap-2 px-5 py-3 rounded-xl font-bold transition-all border"
+                aria-label={`Join requests${pendingJoinRequests.length ? `, ${pendingJoinRequests.length} pending` : ''}`}
+                title="Join requests"
+                className="relative flex items-center gap-2 px-3 py-2 sm:px-5 sm:py-3 rounded-xl font-bold transition-all border"
                 style={{
                   background: isDark ? 'rgba(255,255,255,0.05)' : 'rgba(0,0,0,0.02)',
                   borderColor: isDark ? 'rgba(255,255,255,0.1)' : 'rgba(0,0,0,0.1)',
@@ -612,10 +549,10 @@ const GroupPage = () => {
                 }}
               >
                 <Users className="w-5 h-5" />
-                <span>Join requests</span>
-                {currentGroup.joinRequests?.length > 0 && (
+                <span className="hidden sm:inline">Join requests</span>
+                {pendingJoinRequests.length > 0 && (
                   <span className="min-w-5 h-5 px-1 rounded-full text-xs flex items-center justify-center text-white" style={{ background: GREEN }}>
-                    {currentGroup.joinRequests.length}
+                    {pendingJoinRequests.length}
                   </span>
                 )}
               </motion.button>
@@ -624,7 +561,7 @@ const GroupPage = () => {
               whileHover={{ scale: 1.02 }}
               whileTap={{ scale: 0.98 }}
               onClick={onInvite}
-              className="flex items-center gap-2 px-6 py-3 rounded-xl font-bold transition-all border"
+              className="flex items-center gap-2 px-3 py-2 sm:px-6 sm:py-3 rounded-xl font-bold transition-all border"
               style={{
                 background: copied ? `${GREEN}20` : GREEN,
                 borderColor: copied ? GREEN : GREEN,
@@ -639,7 +576,9 @@ const GroupPage = () => {
                 whileHover={{ scale: 1.02 }}
                 whileTap={{ scale: 0.98 }}
                 onClick={() => { setLeaveActionError(''); setShowLeaveModal(true); }}
-                className="flex items-center gap-2 px-4 py-3 rounded-xl font-bold transition-all border"
+                aria-label="Leave group"
+                title="Leave group"
+                className="flex items-center gap-2 px-3 py-2 sm:px-4 sm:py-3 rounded-xl font-bold transition-all border"
                 style={{
                   background: isDark ? 'rgba(255,255,255,0.05)' : 'rgba(0,0,0,0.02)',
                   borderColor: isDark ? 'rgba(255,255,255,0.1)' : 'rgba(0,0,0,0.1)',
@@ -647,18 +586,18 @@ const GroupPage = () => {
                 }}
               >
                 <LogOut className="w-5 h-5" />
-                <span>Leave Group</span>
+                <span className="hidden sm:inline">Leave Group</span>
               </motion.button>
             )}
             
-            <div className="flex -space-x-2 px-4 py-2 rounded-xl border" style={{
+            <div className="flex -space-x-2 px-2 sm:px-4 py-1.5 sm:py-2 rounded-xl border" style={{
               background: isDark ? 'rgba(255,255,255,0.03)' : 'rgba(0,0,0,0.02)',
               borderColor: isDark ? 'rgba(255,255,255,0.07)' : 'rgba(0,0,0,0.07)'
             }}>
               {currentGroup.members?.slice(0, 5).map((member, i) => (
                 <div 
                   key={i} 
-                  className="inline-flex h-10 w-10 rounded-lg items-center justify-center font-bold text-sm border-2 flex-shrink-0"
+                  className={`${i > 2 ? 'hidden sm:inline-flex' : 'inline-flex'} h-8 w-8 sm:h-10 sm:w-10 rounded-lg items-center justify-center font-bold text-xs sm:text-sm border-2 flex-shrink-0`}
                   title={member?.name || 'User'}
                   style={{
                     background: GREEN,
@@ -669,8 +608,18 @@ const GroupPage = () => {
                   {member?.name ? member.name.charAt(0) : '?'}
                 </div>
               ))}
+              {currentGroup.members?.length > 3 && (
+                <div className="flex sm:hidden items-center justify-center h-8 w-8 rounded-lg font-bold text-xs border-2 flex-shrink-0"
+                  style={{
+                    background: isDark ? 'rgba(255,255,255,0.05)' : 'rgba(0,0,0,0.05)',
+                    borderColor: isDark ? 'rgba(255,255,255,0.07)' : 'rgba(0,0,0,0.07)'
+                  }}
+                >
+                  +{currentGroup.members.length - 3}
+                </div>
+              )}
               {currentGroup.members?.length > 5 && (
-                <div className="flex items-center justify-center h-10 w-10 rounded-lg font-bold text-sm border-2 flex-shrink-0"
+                <div className="hidden sm:flex items-center justify-center h-10 w-10 rounded-lg font-bold text-sm border-2 flex-shrink-0"
                   style={{
                     background: isDark ? 'rgba(255,255,255,0.05)' : 'rgba(0,0,0,0.05)',
                     borderColor: isDark ? 'rgba(255,255,255,0.07)' : 'rgba(0,0,0,0.07)'
@@ -683,65 +632,8 @@ const GroupPage = () => {
           </div>
         </motion.div>
 
-        {isAdmin && pendingJoinRequests.length > 0 && (
-          <motion.section
-            initial={{ opacity: 0, y: -10 }}
-            animate={{ opacity: 1, y: 0 }}
-            className="flex-shrink-0 rounded-2xl border p-5"
-            style={{
-              background: isDark ? 'rgba(56,130,80,0.08)' : 'rgba(56,130,80,0.06)',
-              borderColor: `${GREEN}45`
-            }}
-          >
-            <div className="flex items-center justify-between gap-4 mb-4">
-              <div>
-                <p className="text-xs uppercase tracking-widest font-bold" style={{ color: GREEN }}>Admin review</p>
-                <h2 className="text-lg font-black">Join requests</h2>
-              </div>
-              <span className="px-3 py-1 rounded-full text-xs font-bold text-white" style={{ background: GREEN }}>
-                {pendingJoinRequests.length} pending
-              </span>
-            </div>
-            <div className="space-y-2">
-              {pendingJoinRequests.map((request) => (
-                <div
-                  key={request._id || request.user?._id}
-                  className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3 rounded-xl border"
-                  style={{
-                    background: isDark ? 'rgba(0,0,0,0.18)' : 'rgba(255,255,255,0.72)',
-                    borderColor: isDark ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.07)'
-                  }}
-                >
-                  <div className="min-w-0">
-                    <p className="font-bold truncate">{request.user?.name || 'StudySync member'}</p>
-                    <p className="text-xs truncate" style={{ color: isDark ? 'rgba(242,242,242,0.5)' : 'rgba(12,12,12,0.5)' }}>
-                      {request.user?.email || 'Join request'}
-                    </p>
-                  </div>
-                  <div className="flex gap-2 shrink-0">
-                    <button
-                      onClick={() => handleReviewRequest(request.user?._id, 'rejected')}
-                      className="px-3 py-2 rounded-lg border text-sm font-bold"
-                      style={{ color: '#B45309', borderColor: '#F59E0B55' }}
-                    >
-                      Reject
-                    </button>
-                    <button
-                      onClick={() => handleReviewRequest(request.user?._id, 'approved')}
-                      className="px-3 py-2 rounded-lg text-sm font-bold text-white"
-                      style={{ background: GREEN }}
-                    >
-                      Approve
-                    </button>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </motion.section>
-        )}
-
         {/* Main Content */}
-        <div className="flex-1 flex gap-6 overflow-hidden min-h-0">
+        <div className="flex-1 flex gap-3 sm:gap-6 overflow-hidden min-h-0">
           {/* Tab Buttons (Left Side - Desktop Only) */}
           <div className="hidden lg:flex flex-col gap-3 flex-shrink-0">
             {tabs.map((tab) => {
@@ -772,14 +664,14 @@ const GroupPage = () => {
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            className="flex-1 rounded-2xl border overflow-hidden backdrop-blur-lg relative min-h-0 flex flex-col"
+            className="flex-1 rounded-xl sm:rounded-2xl border overflow-hidden backdrop-blur-lg relative min-h-0 flex flex-col"
             style={{
               background: isDark ? 'rgba(255,255,255,0.03)' : '#FFFFFF',
               borderColor: isDark ? 'rgba(255,255,255,0.07)' : 'rgba(0,0,0,0.07)'
             }}
           >
             {/* Mobile Tab Selector (Hidden on Desktop) */}
-            <div className="lg:hidden flex gap-2 p-3 px-4 border-b relative z-50" style={{ borderColor: isDark ? 'rgba(255,255,255,0.07)' : 'rgba(0,0,0,0.07)' }}>
+            <div className="lg:hidden flex gap-2 p-2 sm:p-3 sm:px-4 border-b relative z-50" style={{ borderColor: isDark ? 'rgba(255,255,255,0.07)' : 'rgba(0,0,0,0.07)' }}>
               {tabs.map((tab) => {
                 const Icon = tab.icon;
                 const isActive = activeTab === tab.id;
@@ -790,6 +682,9 @@ const GroupPage = () => {
                     whileTap={{ scale: 0.98 }}
                     onClick={() => setActiveTab(tab.id)}
                     className="flex-1 sm:flex-none flex items-center justify-center gap-2 px-3 sm:px-4 py-2 rounded-lg transition-all border text-xs sm:text-sm font-semibold"
+                    title={tab.label}
+                    aria-label={tab.label}
+                    aria-pressed={isActive}
                     style={{
                       background: isActive ? GREEN : (isDark ? 'rgba(255,255,255,0.03)' : 'rgba(0,0,0,0.02)'),
                       borderColor: isActive ? GREEN : (isDark ? 'rgba(255,255,255,0.07)' : 'rgba(0,0,0,0.07)'),
@@ -836,7 +731,7 @@ const GroupPage = () => {
                   animate={{ opacity: 1, x: 0 }}
                   exit={{ opacity: 0, x: -20 }}
                   transition={{ duration: 0.3 }}
-                  className="absolute lg:static inset-0 top-12 lg:inset-auto lg:top-auto w-full lg:h-auto flex-1 flex flex-col overflow-auto min-h-0"
+                  className="absolute lg:static inset-0 top-12 lg:inset-auto lg:top-auto w-full lg:h-auto flex-1 flex flex-col overflow-hidden min-h-0"
                 >
                   <AIAssistantPanel groupId={id} />
                 </motion.div>

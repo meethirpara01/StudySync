@@ -45,6 +45,13 @@ const studyGroupSchema = new mongoose.Schema({
       reviewedAt: Date,
     }
   ],
+  declinedInvites: {
+    type: [{
+      type: mongoose.Schema.Types.ObjectId,
+      ref: 'User',
+    }],
+    select: false,
+  },
   notes: {
     type: String,
     default: '',

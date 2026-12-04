@@ -6,8 +6,12 @@ const logger = require('../utils/logger');
 
 const handleChatSocket = (io) => {
   io.on('connection', (socket) => {
-    const deny = (callback) => {
-      socket.emit('group_access_denied');
+    const deny = (groupId, callback) => {
+      if (groupId) {
+        socket.leave(groupId.toString());
+        socket.leave(`notes_${groupId}`);
+      }
+      socket.emit('group_access_denied', { groupId: groupId?.toString() });
       if (typeof callback === 'function') callback({ ok: false, message: 'You do not have access to this study group' });
     };
 
@@ -15,7 +19,8 @@ const handleChatSocket = (io) => {
       try {
         return await studyGroupService.requireMember(groupId, socket.user._id);
       } catch (error) {
-        deny(callback);
+        logger.warn(`Denied group socket access for user ${socket.user._id} to group ${groupId}: ${error.message}`);
+        deny(groupId, callback);
         return null;
       }
     };
@@ -63,9 +68,9 @@ const handleChatSocket = (io) => {
       }
     });
 
-    socket.on('send_message', async (data) => {
+    socket.on('send_message', async (data, callback) => {
       const { group, content, type, fileName, fileSize, fileData } = data;
-      if (!(await requireMember(group))) return;
+      if (!(await requireMember(group, callback))) return;
       try {
         const message = await messageService.sendMessage({ 
           group, 
@@ -77,8 +82,12 @@ const handleChatSocket = (io) => {
           fileData 
         }, socket.user._id);
         io.to(group).emit('receive_message', message);
+        if (typeof callback === 'function') callback({ ok: true, message });
       } catch (error) {
         logger.error(`Error sending message via socket: ${error.message}`);
+        if (typeof callback === 'function') {
+          callback({ ok: false, message: 'Message could not be sent. Please try again.' });
+        }
       }
     });
 

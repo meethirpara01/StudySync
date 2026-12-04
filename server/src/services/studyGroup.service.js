@@ -20,14 +20,19 @@ class StudyGroupService {
   async getAllGroups(userId) {
     const groups = await studyGroupRepository.findAll();
 
-    return groups.map((group) => {
-      if (getId(group.createdBy) !== getId(userId)) {
-        group.joinRequests = (group.joinRequests || []).filter(
-          (request) => getId(request.user) === getId(userId)
-        );
-      }
-      return group;
-    });
+    return groups
+      .filter((group) => !group.declinedInvites?.some(
+        (declinedUser) => getId(declinedUser) === getId(userId)
+      ))
+      .map((group) => {
+        group.set('declinedInvites', undefined);
+        if (getId(group.createdBy) !== getId(userId)) {
+          group.joinRequests = (group.joinRequests || []).filter(
+            (request) => getId(request.user) === getId(userId)
+          );
+        }
+        return group;
+      });
   }
 
   async getUserGroups(userId) {
@@ -37,23 +42,51 @@ class StudyGroupService {
   async getGroupById(groupId, userId) {
     const group = await studyGroupRepository.findById(groupId);
     if (!group) {
-      throw new Error('Study group not found');
+      const error = new Error('Study group not found');
+      error.statusCode = 404;
+      throw error;
     }
 
-    if (userId && getId(group.createdBy) !== getId(userId)) {
+    if (group.declinedInvites?.some((declinedUser) => getId(declinedUser) === getId(userId))) {
+      const error = new Error('You declined this group invitation');
+      error.statusCode = 403;
+      throw error;
+    }
+
+    const isMember = group.members.some((member) => getId(member) === getId(userId));
+    const isAdmin = getId(group.createdBy) === getId(userId);
+    if (userId && !isAdmin) {
       group.joinRequests = (group.joinRequests || []).filter(
         (request) => getId(request.user) === getId(userId)
       );
     }
 
+    if (!isMember && !isAdmin) {
+      const preview = group.toObject();
+      delete preview.members;
+      delete preview.notes;
+      delete preview.noteHistory;
+      delete preview.declinedInvites;
+      return preview;
+    }
+
+    group.set('declinedInvites', undefined);
     return group;
   }
 
   async requireMember(groupId, userId) {
-    const group = await this.getGroupById(groupId, userId);
-    const isMember = group.members.some((member) => getId(member) === getId(userId));
+    const group = await studyGroupRepository.findById(groupId);
+    if (!group) {
+      const error = new Error('Study group not found');
+      error.statusCode = 404;
+      throw error;
+    }
 
-    if (!isMember) {
+    const isDeclined = group.declinedInvites?.some((declinedUser) => getId(declinedUser) === getId(userId));
+    const isMember = group.members.some((member) => getId(member) === getId(userId));
+    const isAdmin = getId(group.createdBy) === getId(userId);
+
+    if (isDeclined || (!isMember && !isAdmin)) {
       const error = new Error('You do not have access to this study group');
       error.statusCode = 403;
       throw error;
@@ -63,7 +96,19 @@ class StudyGroupService {
   }
 
   async requestToJoinGroup(groupId, userId) {
-    const group = await this.getGroupById(groupId, userId);
+    const group = await studyGroupRepository.findById(groupId);
+    if (!group) {
+      const error = new Error('Study group not found');
+      error.statusCode = 404;
+      throw error;
+    }
+
+    if (group.declinedInvites?.some((declinedUser) => getId(declinedUser) === getId(userId))) {
+      const error = new Error('You declined this group invitation');
+      error.statusCode = 403;
+      throw error;
+    }
+
     const isMember = group.members.some((member) => getId(member) === getId(userId));
     if (isMember) {
       throw new Error('You are already a member of this group');
@@ -73,12 +118,12 @@ class StudyGroupService {
       (request) => getId(request.user) === getId(userId)
     );
     if (existingRequest?.status === 'pending') {
-      return group;
+      return await this.getGroupById(groupId, userId);
     }
 
-    const updatedGroup = await studyGroupRepository.upsertJoinRequest(groupId, userId);
+    await studyGroupRepository.upsertJoinRequest(groupId, userId);
     logger.info(`Join request submitted by ${userId} for group: ${groupId}`);
-    return updatedGroup;
+    return await this.getGroupById(groupId, userId);
   }
 
   async approveJoinRequest(groupId, userId, adminId) {
@@ -121,7 +166,15 @@ class StudyGroupService {
   async acceptInvite(groupId, userId) {
     const group = await studyGroupRepository.findById(groupId);
     if (!group) {
-      throw new Error('Study group not found');
+      const error = new Error('Study group not found');
+      error.statusCode = 404;
+      throw error;
+    }
+
+    if (group.declinedInvites?.some((declinedUser) => getId(declinedUser) === getId(userId))) {
+      const error = new Error('You declined this group invitation');
+      error.statusCode = 403;
+      throw error;
     }
 
     const isMember = group.members.some((member) => getId(member) === getId(userId));
@@ -132,6 +185,25 @@ class StudyGroupService {
     const updatedGroup = await studyGroupRepository.addMember(groupId, userId);
     logger.info(`User ${userId} accepted invite to study group: ${groupId}`);
     return updatedGroup;
+  }
+
+  async declineInvite(groupId, userId) {
+    const group = await studyGroupRepository.findById(groupId);
+    if (!group) {
+      const error = new Error('Study group not found');
+      error.statusCode = 404;
+      throw error;
+    }
+
+    const isMember = group.members.some((member) => getId(member) === getId(userId));
+    const isAdmin = getId(group.createdBy) === getId(userId);
+    if (isMember || isAdmin) {
+      const error = new Error('Group members cannot decline an invitation');
+      error.statusCode = 400;
+      throw error;
+    }
+
+    return await studyGroupRepository.declineInvite(groupId, userId);
   }
 
   async joinGroup(groupId, userId) {

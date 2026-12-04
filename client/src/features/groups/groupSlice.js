@@ -10,111 +10,72 @@ const initialState = {
   message: '',
 };
 
-// Create new group
-export const createGroup = createAsyncThunk(
-  'groups/create',
-  async (groupData, thunkAPI) => {
+const rejectWithError = (error, thunkAPI) => {
+  const message =
+    error.response?.data?.message ||
+    error.message ||
+    error.toString();
+  return thunkAPI.rejectWithValue(message);
+};
+
+export const createGroup = createAsyncThunk('groups/create', async (groupData, thunkAPI) => {
+  try {
+    return await groupService.createGroup(groupData);
+  } catch (error) {
+    return rejectWithError(error, thunkAPI);
+  }
+});
+
+export const getAllGroups = createAsyncThunk('groups/getAll', async (_, thunkAPI) => {
+  try {
+    return await groupService.getAllGroups();
+  } catch (error) {
+    return rejectWithError(error, thunkAPI);
+  }
+});
+
+export const getUserGroups = createAsyncThunk('groups/getUserGroups', async (_, thunkAPI) => {
+  try {
+    return await groupService.getUserGroups();
+  } catch (error) {
+    return rejectWithError(error, thunkAPI);
+  }
+});
+
+export const getGroupById = createAsyncThunk('groups/getById', async (groupId, thunkAPI) => {
+  try {
+    return await groupService.getGroupById(groupId);
+  } catch (error) {
+    return rejectWithError(error, thunkAPI);
+  }
+});
+
+export const requestToJoinGroup = createAsyncThunk('groups/requestToJoin', async (groupId, thunkAPI) => {
+  try {
+    return await groupService.requestToJoinGroup(groupId);
+  } catch (error) {
+    return rejectWithError(error, thunkAPI);
+  }
+});
+
+export const reviewJoinRequest = createAsyncThunk(
+  'groups/reviewJoinRequest',
+  async ({ groupId, userId, status }, thunkAPI) => {
     try {
-      return await groupService.createGroup(groupData);
+      return await groupService.reviewJoinRequest({ groupId, userId, status });
     } catch (error) {
-      const message =
-        (error.response &&
-          error.response.data &&
-          error.response.data.message) ||
-        error.message ||
-        error.toString();
-      return thunkAPI.rejectWithValue(message);
+      return rejectWithError(error, thunkAPI);
     }
   }
 );
 
-// Get all groups
-export const getAllGroups = createAsyncThunk(
-  'groups/getAll',
-  async (_, thunkAPI) => {
-    try {
-      return await groupService.getAllGroups();
-    } catch (error) {
-      const message =
-        (error.response &&
-          error.response.data &&
-          error.response.data.message) ||
-        error.message ||
-        error.toString();
-      return thunkAPI.rejectWithValue(message);
-    }
-  }
-);
-
-// Get user groups
-export const getUserGroups = createAsyncThunk(
-  'groups/getUserGroups',
-  async (_, thunkAPI) => {
-    try {
-      return await groupService.getUserGroups();
-    } catch (error) {
-      const message =
-        (error.response &&
-          error.response.data &&
-          error.response.data.message) ||
-        error.message ||
-        error.toString();
-      return thunkAPI.rejectWithValue(message);
-    }
-  }
-);
-
-// Get group by ID
-export const getGroupById = createAsyncThunk(
-  'groups/getById',
-  async (groupId, thunkAPI) => {
-    try {
-      return await groupService.getGroupById(groupId);
-    } catch (error) {
-      const message =
-        (error.response &&
-          error.response.data &&
-          error.response.data.message) ||
-        error.message ||
-        error.toString();
-      return thunkAPI.rejectWithValue(message);
-    }
-  }
-);
-
-<<<<<<< HEAD
-// Request to join group
-export const requestToJoinGroup = createAsyncThunk(
-  'groups/requestJoin',
-  async (groupId, thunkAPI) => {
-    try {
-      return await groupService.requestToJoinGroup(groupId);
-    } catch (error) {
-      const message =
-        (error.response &&
-          error.response.data &&
-          error.response.data.message) ||
-        error.message ||
-        error.toString();
-      return thunkAPI.rejectWithValue(message);
-    }
-  }
-);
-
-// Approve join request
 export const approveJoinRequest = createAsyncThunk(
   'groups/approveJoinRequest',
   async ({ groupId, userId }, thunkAPI) => {
     try {
       return await groupService.approveJoinRequest(groupId, userId);
     } catch (error) {
-      const message =
-        (error.response &&
-          error.response.data &&
-          error.response.data.message) ||
-        error.message ||
-        error.toString();
-      return thunkAPI.rejectWithValue(message);
+      return rejectWithError(error, thunkAPI);
     }
   }
 );
@@ -125,94 +86,42 @@ export const rejectJoinRequest = createAsyncThunk(
     try {
       return await groupService.rejectJoinRequest(groupId, userId);
     } catch (error) {
-      const message =
-        (error.response && error.response.data && error.response.data.message) ||
-        error.message ||
-        error.toString();
-      return thunkAPI.rejectWithValue(message);
+      return rejectWithError(error, thunkAPI);
     }
   }
 );
 
-// Accept direct invite
-export const acceptInvite = createAsyncThunk(
-  'groups/acceptInvite',
-  async (groupId, thunkAPI) => {
-    try {
-      return await groupService.acceptInvite(groupId);
-    } catch (error) {
-      const message =
-        (error.response &&
-          error.response.data &&
-          error.response.data.message) ||
-        error.message ||
-        error.toString();
-      return thunkAPI.rejectWithValue(message);
-    }
+export const acceptInvite = createAsyncThunk('groups/acceptInvite', async (groupId, thunkAPI) => {
+  try {
+    return await groupService.acceptInvite(groupId);
+  } catch (error) {
+    return rejectWithError(error, thunkAPI);
   }
-);
+});
 
-// Join group
-export const joinGroup = createAsyncThunk(
-  'groups/join',
-=======
-// Accept a direct group invitation
-export const acceptInvite = createAsyncThunk(
-  'groups/acceptInvite',
->>>>>>> 985e2a6 (fix the bug and complete full join group flow)
-  async (groupId, thunkAPI) => {
-    try {
-      return await groupService.acceptInvite(groupId);
-    } catch (error) {
-      const message =
-        (error.response && error.response.data && error.response.data.message) ||
-        error.message ||
-        error.toString();
-      return thunkAPI.rejectWithValue(message);
-    }
+export const declineInvite = createAsyncThunk('groups/declineInvite', async (groupId, thunkAPI) => {
+  try {
+    return await groupService.declineInvite(groupId);
+  } catch (error) {
+    return rejectWithError(error, thunkAPI);
   }
-);
+});
 
-// Request access to a group
-export const requestToJoinGroup = createAsyncThunk(
-  'groups/requestToJoin',
-  async (groupId, thunkAPI) => {
-    try {
-      return await groupService.requestToJoinGroup(groupId);
-    } catch (error) {
-      const message =
-        (error.response &&
-          error.response.data &&
-          error.response.data.message) ||
-        error.message ||
-        error.toString();
-      return thunkAPI.rejectWithValue(message);
-    }
-  }
-);
-
-<<<<<<< HEAD
 export const leaveGroup = createAsyncThunk(
   'groups/leave',
   async ({ groupId, options }, thunkAPI) => {
     try {
       return await groupService.leaveGroup(groupId, options);
-=======
-export const reviewJoinRequest = createAsyncThunk(
-  'groups/reviewJoinRequest',
-  async ({ groupId, userId, status }, thunkAPI) => {
-    try {
-      return await groupService.reviewJoinRequest({ groupId, userId, status });
->>>>>>> 985e2a6 (fix the bug and complete full join group flow)
     } catch (error) {
-      const message =
-        (error.response && error.response.data && error.response.data.message) ||
-        error.message ||
-        error.toString();
-      return thunkAPI.rejectWithValue(message);
+      return rejectWithError(error, thunkAPI);
     }
   }
 );
+
+const updateGroupInList = (state, group) => {
+  const index = state.groups.findIndex((item) => item._id === group?._id);
+  if (index !== -1) state.groups[index] = { ...state.groups[index], ...group };
+};
 
 export const groupSlice = createSlice({
   name: 'groups',
@@ -272,6 +181,7 @@ export const groupSlice = createSlice({
       })
       .addCase(getGroupById.pending, (state) => {
         state.isLoading = true;
+        state.currentGroup = null;
       })
       .addCase(getGroupById.fulfilled, (state, action) => {
         state.isLoading = false;
@@ -282,35 +192,39 @@ export const groupSlice = createSlice({
         state.isLoading = false;
         state.isError = true;
         state.message = action.payload;
+        state.currentGroup = null;
       })
-<<<<<<< HEAD
       .addCase(requestToJoinGroup.fulfilled, (state, action) => {
+        updateGroupInList(state, action.payload);
+        if (state.currentGroup?._id === action.payload._id) state.currentGroup = action.payload;
+      })
+      .addCase(reviewJoinRequest.fulfilled, (state, action) => {
         state.currentGroup = action.payload;
+        updateGroupInList(state, action.payload);
       })
       .addCase(approveJoinRequest.fulfilled, (state, action) => {
         state.currentGroup = action.payload;
+        updateGroupInList(state, action.payload);
       })
       .addCase(rejectJoinRequest.fulfilled, (state, action) => {
         state.currentGroup = action.payload;
+        updateGroupInList(state, action.payload);
       })
       .addCase(acceptInvite.fulfilled, (state, action) => {
         state.currentGroup = action.payload;
+        updateGroupInList(state, action.payload);
       })
-      .addCase(joinGroup.fulfilled, (state, action) => {
-=======
-      .addCase(acceptInvite.fulfilled, (state, action) => {
-        state.currentGroup = action.payload;
-      })
-      .addCase(requestToJoinGroup.fulfilled, (state, action) => {
-        const index = state.groups.findIndex((group) => group._id === action.payload._id);
-        if (index !== -1) state.groups[index] = action.payload;
-      })
-      .addCase(reviewJoinRequest.fulfilled, (state, action) => {
->>>>>>> 985e2a6 (fix the bug and complete full join group flow)
-        state.currentGroup = action.payload;
+      .addCase(declineInvite.fulfilled, (state) => {
+        state.currentGroup = null;
       })
       .addCase(leaveGroup.fulfilled, (state, action) => {
-        state.currentGroup = action.payload;
+        if (!action.payload) {
+          state.groups = state.groups.filter((group) => group._id !== state.currentGroup?._id);
+          state.currentGroup = null;
+        } else {
+          state.currentGroup = action.payload;
+          updateGroupInList(state, action.payload);
+        }
       });
   },
 });

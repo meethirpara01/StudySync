@@ -1,7 +1,8 @@
-import { useState, useRef } from 'react';
+import { createElement, useState, useRef } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { Send, Smile, Paperclip, Loader2, Sparkles, Wand2, Link as LinkIcon, X } from 'lucide-react';
 import socket from '../../sockets/socketClient';
+import { addMessage } from '../../features/chat/chatSlice';
 import { motion, AnimatePresence } from 'framer-motion';
 import EmojiPicker from 'emoji-picker-react';
 
@@ -12,9 +13,11 @@ const ChatInput = ({ groupId }) => {
   const [selectedFile, setSelectedFile] = useState(null);
   const [showLinkInput, setShowLinkInput] = useState(false);
   const [linkUrl, setLinkUrl] = useState('');
+  const [isSending, setIsSending] = useState(false);
+  const [sendError, setSendError] = useState('');
   const typingTimeoutRef = useRef(null);
-  const emojiPickerRef = useRef(null);
   const fileInputRef = useRef(null);
+  const dispatch = useDispatch();
   const { user } = useSelector((state) => state.auth);
 
   const handleTyping = () => {
@@ -46,7 +49,7 @@ const ChatInput = ({ groupId }) => {
 
   const onSend = (e) => {
     e.preventDefault();
-    if (!content.trim() && !selectedFile && !linkUrl.trim()) return;
+    if (isSending || (!content.trim() && !selectedFile && !linkUrl.trim())) return;
 
     let finalContent = content.trim();
     if (showLinkInput && linkUrl.trim()) {
@@ -67,21 +70,36 @@ const ChatInput = ({ groupId }) => {
         messageData.fileData = fileData; // This will be the base64 string
       }
 
-      socket.emit('send_message', messageData);
+      socket.timeout(10000).emit('send_message', messageData, (timeoutError, response) => {
+        setIsSending(false);
 
-      setContent('');
-      setSelectedFile(null);
-      setLinkUrl('');
-      setShowLinkInput(false);
-      setIsTyping(false);
-      setShowEmojiPicker(false);
-      socket.emit('stop_typing', { group: groupId });
+        if (timeoutError || !response?.ok || !response.message) {
+          setSendError(response?.message || 'Message could not be sent. Please try again.');
+          return;
+        }
+
+        dispatch(addMessage(response.message));
+        setContent('');
+        setSelectedFile(null);
+        setLinkUrl('');
+        setShowLinkInput(false);
+        setIsTyping(false);
+        setShowEmojiPicker(false);
+        setSendError('');
+        socket.emit('stop_typing', { group: groupId });
+      });
     };
 
+    setIsSending(true);
+    setSendError('');
     if (selectedFile) {
       const reader = new FileReader();
       reader.onload = (event) => {
         sendMessageData(event.target.result);
+      };
+      reader.onerror = () => {
+        setIsSending(false);
+        setSendError('File could not be read. Please try again.');
       };
       reader.readAsDataURL(selectedFile);
     } else {
@@ -96,79 +114,34 @@ const ChatInput = ({ groupId }) => {
   const onKeyDown = (e) => {
     if (e.key === 'Enter' && !e.shiftKey) {
       e.preventDefault();
-      
-      // Trigger submission manually to bypass any button-state lag
-      let finalContent = content.trim();
-      if (showLinkInput && linkUrl.trim()) {
-        finalContent = `${linkUrl.trim()} ${content.trim()}`.trim();
-      }
-
-      const sendMessageData = (fileData = null) => {
-        const messageData = {
-          group: groupId,
-          sender: user._id,
-          content: finalContent,
-          type: selectedFile ? 'file' : showLinkInput ? 'link' : 'text',
-        };
-
-        if (selectedFile) {
-          messageData.fileName = selectedFile.name;
-          messageData.fileSize = selectedFile.size;
-          messageData.fileData = fileData;
-        }
-
-        // Check if there is actually anything to send
-        if (messageData.content || selectedFile) {
-          socket.emit('send_message', messageData);
-
-          // Reset all states
-          setContent('');
-          setSelectedFile(null);
-          setLinkUrl('');
-          setShowLinkInput(false);
-          setIsTyping(false);
-          setShowEmojiPicker(false);
-          socket.emit('stop_typing', { group: groupId });
-        }
-      };
-
-      if (selectedFile) {
-        const reader = new FileReader();
-        reader.onload = (event) => {
-          sendMessageData(event.target.result);
-        };
-        reader.readAsDataURL(selectedFile);
-      } else {
-        sendMessageData();
-      }
+      e.currentTarget.form?.requestSubmit();
     }
   };
 
   return (
     <div className="relative group">
       <AnimatePresence>
-        {showEmojiPicker && (
-          <motion.div 
-            initial={{ opacity: 0, y: -20 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -20 }}
-            className="absolute bottom-24 left-0 z-50 shadow-2xl rounded-3xl overflow-hidden"
-            ref={emojiPickerRef}
-          >
-            <EmojiPicker 
+        {showEmojiPicker && createElement(
+          motion.div,
+          {
+            initial: { opacity: 0, y: -20 },
+            animate: { opacity: 1, y: 0 },
+            exit: { opacity: 0, y: -20 },
+            className: 'absolute bottom-24 left-0 z-50 shadow-2xl rounded-3xl overflow-hidden',
+          },
+          <EmojiPicker
               onEmojiClick={onEmojiClick}
               autoFocusSearch={false}
               theme="light"
               searchPlaceholder="Search emoji..."
               width={350}
               height={400}
-            />
-          </motion.div>
+          />
         )}
       </AnimatePresence>
 
-      <form onSubmit={onSend} className="relative z-10 flex items-center gap-4 bg-gray-50/80 p-4 rounded-[2.5rem] border border-gray-100 focus-within:ring-4 focus-within:ring-primary/10 focus-within:border-primary/50 transition-all backdrop-blur-sm group-hover:bg-white shadow-sm hover:shadow-md">
-        <div className="flex items-center gap-2 pl-2">
+      <form onSubmit={onSend} className="relative z-10 flex items-center gap-1 sm:gap-4 bg-gray-50/80 p-2 sm:p-4 rounded-[2rem] sm:rounded-[2.5rem] border border-gray-100 focus-within:ring-4 focus-within:ring-primary/10 focus-within:border-primary/50 transition-all backdrop-blur-sm group-hover:bg-white shadow-sm hover:shadow-md">
+        <div className="flex items-center gap-0 sm:gap-2 sm:pl-2">
           <input
             type="file"
             ref={fileInputRef}
@@ -183,7 +156,7 @@ const ChatInput = ({ groupId }) => {
               e.stopPropagation();
               fileInputRef.current?.click();
             }}
-            className={`p-3 rounded-2xl transition-all active:scale-95 shadow-sm/0 hover:shadow-sm ${selectedFile ? 'text-primary bg-white shadow-sm' : 'text-gray-400 hover:text-primary hover:bg-white'}`}
+            className={`p-2 sm:p-3 rounded-xl sm:rounded-2xl transition-all active:scale-95 shadow-sm/0 hover:shadow-sm ${selectedFile ? 'text-primary bg-white shadow-sm' : 'text-gray-400 hover:text-primary hover:bg-white'}`}
             title="Attach file"
           >
             <Paperclip className="w-5 h-5" />
@@ -195,7 +168,7 @@ const ChatInput = ({ groupId }) => {
               setShowLinkInput(!showLinkInput);
               if (!showLinkInput) setLinkUrl('');
             }}
-            className={`p-3 rounded-2xl transition-all active:scale-95 shadow-sm/0 hover:shadow-sm ${showLinkInput ? 'text-blue-500 bg-white shadow-sm' : 'text-gray-400 hover:text-blue-500 hover:bg-white'}`}
+            className={`p-2 sm:p-3 rounded-xl sm:rounded-2xl transition-all active:scale-95 shadow-sm/0 hover:shadow-sm ${showLinkInput ? 'text-blue-500 bg-white shadow-sm' : 'text-gray-400 hover:text-blue-500 hover:bg-white'}`}
             title="Share link"
           >
             <LinkIcon className="w-5 h-5" />
@@ -203,7 +176,7 @@ const ChatInput = ({ groupId }) => {
           <button
             type="button"
             onClick={() => setShowEmojiPicker(!showEmojiPicker)}
-            className={`p-3 rounded-2xl transition-all active:scale-95 shadow-sm/0 hover:shadow-sm ${showEmojiPicker ? 'text-amber-500 bg-white shadow-sm' : 'text-gray-400 hover:text-amber-500 hover:bg-white'}`}
+            className={`p-2 sm:p-3 rounded-xl sm:rounded-2xl transition-all active:scale-95 shadow-sm/0 hover:shadow-sm ${showEmojiPicker ? 'text-amber-500 bg-white shadow-sm' : 'text-gray-400 hover:text-amber-500 hover:bg-white'}`}
             title="Add emoji"
           >
             <Smile className="w-5 h-5" />
@@ -219,7 +192,7 @@ const ChatInput = ({ groupId }) => {
                 exit={{ opacity: 0, height: 0 }}
                 className="overflow-hidden"
               >
-                <div className="flex items-center gap-2 bg-white/50 px-4 py-2 rounded-xl border border-blue-100 mb-1">
+                <div className="flex items-center gap-2 bg-white/50 px-2 sm:px-4 py-2 rounded-xl border border-blue-100 mb-1">
                   <LinkIcon className="w-4 h-4 text-blue-400" />
                   <input
                     type="url"
@@ -227,7 +200,7 @@ const ChatInput = ({ groupId }) => {
                     onChange={(e) => setLinkUrl(e.target.value)}
                     onKeyDown={onKeyDown}
                     placeholder="Paste your study resource link here..."
-                    className="flex-1 bg-transparent border-none focus:outline-none focus:ring-0 text-sm font-medium text-blue-600 placeholder:text-blue-300"
+                    className="min-w-0 flex-1 bg-transparent border-none focus:outline-none focus:ring-0 text-sm font-medium text-blue-600 placeholder:text-blue-300"
                     autoFocus
                   />
                   <button onClick={() => setShowLinkInput(false)} className="text-gray-400 hover:text-red-500">
@@ -247,11 +220,11 @@ const ChatInput = ({ groupId }) => {
             }}
             onKeyDown={onKeyDown}
             placeholder={showLinkInput ? "Add a description for your link (optional)..." : "Message this study group..."}
-            className="flex-1 bg-transparent border-none focus:outline-none focus:ring-0 text-gray-900 font-medium py-3 placeholder:text-gray-400 placeholder:font-bold"
+            className="min-w-0 flex-1 bg-transparent border-none focus:outline-none focus:ring-0 text-gray-900 font-medium py-2 sm:py-3 placeholder:text-gray-400 placeholder:font-bold"
           />
         </div>
 
-        <div className="flex items-center gap-3 pr-2">
+        <div className="flex items-center gap-1 sm:gap-3 sm:pr-2">
           <button
             type="button"
             className="hidden md:flex items-center gap-2 bg-white text-primary border border-primary/20 px-5 py-3 rounded-2xl font-bold text-xs uppercase tracking-widest hover:bg-primary hover:text-white transition-all active:scale-95 shadow-sm"
@@ -261,13 +234,14 @@ const ChatInput = ({ groupId }) => {
           </button>
           <button
             type="submit"
-            disabled={!content.trim() && !selectedFile && !linkUrl.trim()}
-            className="bg-gray-900 text-white p-4 rounded-2xl font-bold hover:bg-black transition-all shadow-lg active:scale-90 disabled:opacity-30 disabled:cursor-not-allowed disabled:active:scale-100 flex items-center justify-center"
+            disabled={isSending || (!content.trim() && !selectedFile && !linkUrl.trim())}
+            className="bg-gray-900 text-white p-3 sm:p-4 rounded-xl sm:rounded-2xl font-bold hover:bg-black transition-all shadow-lg active:scale-90 disabled:opacity-30 disabled:cursor-not-allowed disabled:active:scale-100 flex items-center justify-center"
           >
-            <Send className="w-5 h-5" />
+            {isSending ? <Loader2 className="w-5 h-5 animate-spin" /> : <Send className="w-5 h-5" />}
           </button>
         </div>
       </form>
+      {sendError && <p className="mt-2 px-4 text-sm font-semibold text-red-500" role="alert">{sendError}</p>}
       
       {/* Visual background decoration */}
       <div className="absolute -inset-1 bg-gradient-to-r from-primary/10 via-transparent to-primary/10 rounded-[3rem] opacity-0 group-hover:opacity-100 blur-xl transition-opacity pointer-events-none" />

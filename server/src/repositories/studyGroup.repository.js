@@ -7,6 +7,7 @@ class StudyGroupRepository {
 
   async findById(id) {
     return await StudyGroup.findById(id)
+      .select('+declinedInvites')
       .populate('createdBy', 'name email')
       .populate('members', 'name email')
       .populate('joinRequests.user', 'name email')
@@ -15,6 +16,7 @@ class StudyGroupRepository {
 
   async findAll() {
     return await StudyGroup.find()
+      .select('+declinedInvites')
       .populate('createdBy', 'name email')
       .populate('members', 'name email')
       .populate('joinRequests.user', 'name email');
@@ -46,7 +48,24 @@ class StudyGroupRepository {
   async addMember(groupId, userId) {
     return await StudyGroup.findByIdAndUpdate(
       groupId,
-      { $addToSet: { members: userId } },
+      {
+        $addToSet: { members: userId },
+        $pull: {
+          declinedInvites: userId,
+          joinRequests: { user: userId, status: 'pending' },
+        },
+      },
+      { new: true }
+    ).populate('createdBy members joinRequests.user', 'name email');
+  }
+
+  async declineInvite(groupId, userId) {
+    return await StudyGroup.findByIdAndUpdate(
+      groupId,
+      {
+        $addToSet: { declinedInvites: userId },
+        $pull: { joinRequests: { user: userId } },
+      },
       { new: true }
     ).populate('createdBy members joinRequests.user', 'name email');
   }

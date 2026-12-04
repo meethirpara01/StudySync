@@ -7,9 +7,12 @@ const {
   getGroupById,
   acceptInvite,
   requestToJoinGroup,
+  approveJoinRequest,
+  rejectJoinRequest,
   reviewJoinRequest,
   joinGroup,
   leaveGroup,
+  declineInvite,
 } = require('../controllers/studyGroup.controller');
 const { protect } = require('../middlewares/auth.middleware');
 
@@ -20,12 +23,12 @@ router.route('/')
 router.route('/my-groups').get(protect, getUserGroups);
 
 router.route('/:id/request-join').post(protect, requestToJoinGroup);
+router.route('/:id/join-request').post(protect, requestToJoinGroup);
 router.route('/:id/approve-request').post(protect, approveJoinRequest);
 router.route('/:id/reject-request').post(protect, rejectJoinRequest);
 router.route('/:id/accept-invite').post(protect, acceptInvite);
+router.route('/:id/decline-invite').post(protect, declineInvite);
 router.route('/:id/join').post(protect, joinGroup);
-router.route('/:id/accept-invite').post(protect, acceptInvite);
-router.route('/:id/join-request').post(protect, requestToJoinGroup);
 router.route('/:id/join-requests/:userId/:status').post(protect, reviewJoinRequest);
 router.route('/:id/leave').post(protect, leaveGroup);
 
