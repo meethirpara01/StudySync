@@ -1549,3 +1549,109 @@
 {"level":"info","message":"User _CeJCRJGJTNR0tWdAAAQ joined group: 6b1280170c3a0d9fce9cfefa","service":"studysync-api","timestamp":"2026-12-04 14:38:49"}
 {"level":"info","message":"User L1_PJUq6y87TgRREAAAM joined notes room for: 6b1280170c3a0d9fce9cfefa","service":"studysync-api","timestamp":"2026-12-04 14:39:15"}
 {"level":"info","message":"User L1_PJUq6y87TgRREAAAM joined notes room for: 6b1280170c3a0d9fce9cfefa","service":"studysync-api","timestamp":"2026-12-04 14:39:15"}
+{"level":"info","message":"Server running in development mode on port 3000","service":"studysync-api","timestamp":"2026-12-04 14:55:26"}
+{"level":"info","message":"User registered: meet@gmail.com","service":"studysync-api","timestamp":"2026-12-04 15:02:10"}
+{"level":"info","message":"Study Group created: TEST by 6b12889a811205fc243ff9dc","service":"studysync-api","timestamp":"2026-12-04 15:02:52"}
+{"level":"info","message":"User registered: sahil@gmail.com","service":"studysync-api","timestamp":"2026-12-04 15:03:32"}
+{"level":"info","message":"Join request submitted by 6b1288ec811205fc243ff9e8 for group: 6b1288c4811205fc243ff9e5","service":"studysync-api","timestamp":"2026-12-04 15:03:35"}
+{"level":"info","message":"User 4jOQvMxrFqwH1tP1AAAB joined group: 6b1288c4811205fc243ff9e5","service":"studysync-api","timestamp":"2026-12-04 15:05:59"}
+{"level":"info","message":"Message sent in group 6b1288c4811205fc243ff9e5 by 6b12889a811205fc243ff9dc","service":"studysync-api","timestamp":"2026-12-04 15:06:20"}
+{"level":"info","message":"User IEcPqOSZoa9hJSruAAAE joined group: 6b1288c4811205fc243ff9e5","service":"studysync-api","timestamp":"2026-12-04 15:06:30"}
+{"level":"info","message":"Adding reaction to message 6b128994811205fc243ffa3c by user 6b1288ec811205fc243ff9e8: ❤️","service":"studysync-api","timestamp":"2026-12-04 15:06:31"}
+{"level":"info","message":"Reaction updated successfully, broadcasting to room: 6b1288c4811205fc243ff9e5","service":"studysync-api","timestamp":"2026-12-04 15:06:31"}
+{"level":"info","message":"User IEcPqOSZoa9hJSruAAAE joined notes room for: 6b1288c4811205fc243ff9e5","service":"studysync-api","timestamp":"2026-12-04 15:06:35"}
+{"level":"info","message":"User IEcPqOSZoa9hJSruAAAE joined notes room for: 6b1288c4811205fc243ff9e5","service":"studysync-api","timestamp":"2026-12-04 15:06:35"}
+{"level":"info","message":"User IEcPqOSZoa9hJSruAAAE joined notes room for: 6b1288c4811205fc243ff9e5","service":"studysync-api","timestamp":"2026-12-04 15:06:37"}
+{"level":"info","message":"User IEcPqOSZoa9hJSruAAAE joined notes room for: 6b1288c4811205fc243ff9e5","service":"studysync-api","timestamp":"2026-12-04 15:06:37"}
+{"level":"info","message":"User IEcPqOSZoa9hJSruAAAE joined notes room for: 6b1288c4811205fc243ff9e5","service":"studysync-api","timestamp":"2026-12-04 15:06:43"}
+{"level":"info","message":"User IEcPqOSZoa9hJSruAAAE joined notes room for: 6b1288c4811205fc243ff9e5","service":"studysync-api","timestamp":"2026-12-04 15:06:43"}
+{"level":"info","message":"User disconnected: IEcPqOSZoa9hJSruAAAE","service":"studysync-api","timestamp":"2026-12-04 15:06:50"}
+{"level":"info","message":"User 4jOQvMxrFqwH1tP1AAAB joined notes room for: 6b1288c4811205fc243ff9e5","service":"studysync-api","timestamp":"2026-12-04 15:08:16"}
+{"level":"info","message":"User 4jOQvMxrFqwH1tP1AAAB joined notes room for: 6b1288c4811205fc243ff9e5","service":"studysync-api","timestamp":"2026-12-04 15:08:16"}
+{"level":"info","message":"[POST /api/ai/ask] Processing question","service":"studysync-api","timestamp":"2026-12-04 15:08:25"}
+{"level":"info","message":"Processing question: hello...","service":"studysync-api","timestamp":"2026-12-04 15:08:25"}
+{"level":"error","message":"GEMINI_API_KEY environment variable is not set","service":"studysync-api","timestamp":"2026-12-04 15:08:25"}
+{"level":"error","message":"AI Assistant Error: GEMINI_API_KEY environment variable is not set","service":"studysync-api","timestamp":"2026-12-04 15:08:25"}
+{"level":"error","message":"[POST /api/ai] get AI response error: Failed to get AI response: GEMINI_API_KEY environment variable is not set","service":"studysync-api","timestamp":"2026-12-04 15:08:25"}
+{"level":"info","message":"[POST /api/ai/ask] Processing question","service":"studysync-api","timestamp":"2026-12-04 15:11:18"}
+{"level":"info","message":"Processing question: hey...","service":"studysync-api","timestamp":"2026-12-04 15:11:18"}
+{"level":"error","message":"GEMINI_API_KEY environment variable is not set","service":"studysync-api","timestamp":"2026-12-04 15:11:18"}
+{"level":"error","message":"AI Assistant Error: GEMINI_API_KEY environment variable is not set","service":"studysync-api","timestamp":"2026-12-04 15:11:18"}
+{"level":"error","message":"[POST /api/ai] get AI response error: Failed to get AI response: GEMINI_API_KEY environment variable is not set","service":"studysync-api","timestamp":"2026-12-04 15:11:18"}
+{"level":"info","message":"User disconnected: 4jOQvMxrFqwH1tP1AAAB","service":"studysync-api","timestamp":"2026-12-04 15:11:23"}
+{"level":"info","message":"User Eb6ii9Birrgb58ttAAAG joined group: 6b1288c4811205fc243ff9e5","service":"studysync-api","timestamp":"2026-12-04 15:11:24"}
+{"level":"info","message":"[POST /api/ai/ask] Processing question","service":"studysync-api","timestamp":"2026-12-04 15:11:27"}
+{"level":"info","message":"Processing question: hi...","service":"studysync-api","timestamp":"2026-12-04 15:11:27"}
+{"level":"error","message":"GEMINI_API_KEY environment variable is not set","service":"studysync-api","timestamp":"2026-12-04 15:11:27"}
+{"level":"error","message":"AI Assistant Error: GEMINI_API_KEY environment variable is not set","service":"studysync-api","timestamp":"2026-12-04 15:11:27"}
+{"level":"error","message":"[POST /api/ai] get AI response error: Failed to get AI response: GEMINI_API_KEY environment variable is not set","service":"studysync-api","timestamp":"2026-12-04 15:11:27"}
+{"level":"info","message":"Server running in development mode on port 5001","service":"studysync-api","timestamp":"2026-12-04 15:11:52"}
+{"level":"info","message":"Server running in development mode on port 5001","service":"studysync-api","timestamp":"2026-12-04 15:14:03"}
+{"level":"info","message":"Server running in development mode on port 5001","service":"studysync-api","timestamp":"2026-12-04 15:14:55"}
+{"level":"info","message":"User registered: sahil@gmail.com","service":"studysync-api","timestamp":"2026-12-04 15:18:44"}
+{"level":"info","message":"User registered: meet@gmail.com","service":"studysync-api","timestamp":"2026-12-04 15:19:06"}
+{"level":"info","message":"Study Group created: TEST by 6b128c9237df4dda9f2c68a7","service":"studysync-api","timestamp":"2026-12-04 15:19:46"}
+{"level":"info","message":"User LpSzxQz2dPfvaLMsAAAC joined group: 6b128cba37df4dda9f2c68ae","service":"studysync-api","timestamp":"2026-12-04 15:19:47"}
+{"level":"info","message":"Message sent in group 6b128cba37df4dda9f2c68ae by 6b128c9237df4dda9f2c68a7","service":"studysync-api","timestamp":"2026-12-04 15:19:51"}
+{"level":"info","message":"[POST /api/ai/ask] Processing question","service":"studysync-api","timestamp":"2026-12-04 15:20:25"}
+{"level":"info","message":"Processing question: jii...","service":"studysync-api","timestamp":"2026-12-04 15:20:25"}
+{"level":"info","message":"Gemini model initialized: gemini-3.8-flash","service":"studysync-api","timestamp":"2026-12-04 15:20:25"}
+{"level":"info","message":"Join request submitted by 6b128c7c37df4dda9f2c68a0 for group: 6b128cba37df4dda9f2c68ae","service":"studysync-api","timestamp":"2026-12-04 15:23:12"}
+{"level":"info","message":"User disconnected: LpSzxQz2dPfvaLMsAAAC","service":"studysync-api","timestamp":"2026-12-04 15:23:17"}
+{"level":"info","message":"User gJfil4asd_V_LRISAAAE joined group: 6b128cba37df4dda9f2c68ae","service":"studysync-api","timestamp":"2026-12-04 15:23:17"}
+{"level":"info","message":"[POST /api/ai/ask] Processing question","service":"studysync-api","timestamp":"2026-12-04 15:23:24"}
+{"level":"info","message":"Processing question: hii...","service":"studysync-api","timestamp":"2026-12-04 15:23:24"}
+{"level":"info","message":"Gemini model initialized: gemini-3.8-flash","service":"studysync-api","timestamp":"2026-12-04 15:23:24"}
+{"level":"info","message":"Server running in development mode on port 5001","service":"studysync-api","timestamp":"2026-12-04 17:33:00"}
+{"level":"info","message":"User logged in: meet@gmail.com","service":"studysync-api","timestamp":"2026-12-04 17:33:25"}
+{"level":"info","message":"User xCEbcK1YWQkhzGt9AAAB joined group: 6b128cba37df4dda9f2c68ae","service":"studysync-api","timestamp":"2026-12-04 17:33:28"}
+{"level":"info","message":"User logged in: sahil@gmail.com","service":"studysync-api","timestamp":"2026-12-04 17:33:47"}
+{"level":"info","message":"User bwf9IQen4XAE6lIDAAAD joined group: 6b128cba37df4dda9f2c68ae","service":"studysync-api","timestamp":"2026-12-04 17:33:50"}
+{"level":"info","message":"User xCEbcK1YWQkhzGt9AAAB joined notes room for: 6b128cba37df4dda9f2c68ae","service":"studysync-api","timestamp":"2026-12-04 17:34:05"}
+{"level":"info","message":"User xCEbcK1YWQkhzGt9AAAB joined notes room for: 6b128cba37df4dda9f2c68ae","service":"studysync-api","timestamp":"2026-12-04 17:34:05"}
+{"level":"info","message":"User xCEbcK1YWQkhzGt9AAAB joined notes room for: 6b128cba37df4dda9f2c68ae","service":"studysync-api","timestamp":"2026-12-04 17:34:06"}
+{"level":"info","message":"User xCEbcK1YWQkhzGt9AAAB joined notes room for: 6b128cba37df4dda9f2c68ae","service":"studysync-api","timestamp":"2026-12-04 17:34:06"}
+{"level":"info","message":"User xCEbcK1YWQkhzGt9AAAB joined notes room for: 6b128cba37df4dda9f2c68ae","service":"studysync-api","timestamp":"2026-12-04 17:34:15"}
+{"level":"info","message":"User xCEbcK1YWQkhzGt9AAAB joined notes room for: 6b128cba37df4dda9f2c68ae","service":"studysync-api","timestamp":"2026-12-04 17:34:15"}
+{"level":"info","message":"Message sent in group 6b128cba37df4dda9f2c68ae by 6b128c9237df4dda9f2c68a7","service":"studysync-api","timestamp":"2026-12-04 17:34:22"}
+{"level":"info","message":"Adding reaction to message 6b12ac46d5bc0741947cfc39 by user 6b128c7c37df4dda9f2c68a0: ❤️","service":"studysync-api","timestamp":"2026-12-04 17:34:25"}
+{"level":"info","message":"Reaction updated successfully, broadcasting to room: 6b128cba37df4dda9f2c68ae","service":"studysync-api","timestamp":"2026-12-04 17:34:25"}
+{"level":"info","message":"User bwf9IQen4XAE6lIDAAAD joined notes room for: 6b128cba37df4dda9f2c68ae","service":"studysync-api","timestamp":"2026-12-04 17:34:27"}
+{"level":"info","message":"User bwf9IQen4XAE6lIDAAAD joined notes room for: 6b128cba37df4dda9f2c68ae","service":"studysync-api","timestamp":"2026-12-04 17:34:27"}
+{"level":"info","message":"User bwf9IQen4XAE6lIDAAAD joined notes room for: 6b128cba37df4dda9f2c68ae","service":"studysync-api","timestamp":"2026-12-04 17:34:28"}
+{"level":"info","message":"User bwf9IQen4XAE6lIDAAAD joined notes room for: 6b128cba37df4dda9f2c68ae","service":"studysync-api","timestamp":"2026-12-04 17:34:28"}
+{"level":"info","message":"User xCEbcK1YWQkhzGt9AAAB joined notes room for: 6b128cba37df4dda9f2c68ae","service":"studysync-api","timestamp":"2026-12-04 17:34:30"}
+{"level":"info","message":"User xCEbcK1YWQkhzGt9AAAB joined notes room for: 6b128cba37df4dda9f2c68ae","service":"studysync-api","timestamp":"2026-12-04 17:34:30"}
+{"level":"info","message":"User xCEbcK1YWQkhzGt9AAAB joined notes room for: 6b128cba37df4dda9f2c68ae","service":"studysync-api","timestamp":"2026-12-04 17:34:31"}
+{"level":"info","message":"User xCEbcK1YWQkhzGt9AAAB joined notes room for: 6b128cba37df4dda9f2c68ae","service":"studysync-api","timestamp":"2026-12-04 17:34:31"}
+{"level":"info","message":"[POST /api/ai/ask] Processing question","service":"studysync-api","timestamp":"2026-12-04 17:34:39"}
+{"level":"info","message":"Processing question: hello...","service":"studysync-api","timestamp":"2026-12-04 17:34:39"}
+{"level":"info","message":"Gemini model initialized: gemini-3.8-flash","service":"studysync-api","timestamp":"2026-12-04 17:34:39"}
+{"level":"info","message":"✅ Question answered successfully","service":"studysync-api","timestamp":"2026-12-04 17:37:57"}
+{"level":"info","message":"[POST /api/ai/ask] ✅ Success","service":"studysync-api","timestamp":"2026-12-04 17:37:57"}
+{"level":"info","message":"Server running in development mode on port 5001","service":"studysync-api","timestamp":"2026-12-04 17:39:53"}
+{"level":"info","message":"User disconnected: QcWk3RnqZn6_UFj5AAAB","service":"studysync-api","timestamp":"2026-12-04 17:40:01"}
+{"level":"info","message":"User uU4YVl2T133Ulg44AAAF joined group: 6b128cba37df4dda9f2c68ae","service":"studysync-api","timestamp":"2026-12-04 17:40:02"}
+{"level":"info","message":"[POST /api/ai/ask] Processing question","service":"studysync-api","timestamp":"2026-12-04 17:40:25"}
+{"level":"info","message":"Processing question: what is mcp?...","service":"studysync-api","timestamp":"2026-12-04 17:40:25"}
+{"level":"info","message":"Gemini model initialized: gemini-3.8-flash","service":"studysync-api","timestamp":"2026-12-04 17:40:25"}
+{"level":"info","message":"User disconnected: uU4YVl2T133Ulg44AAAF","service":"studysync-api","timestamp":"2026-12-04 17:40:52"}
+{"level":"info","message":"User IgsAxRUq6wErswRFAAAH joined group: 6b128cba37df4dda9f2c68ae","service":"studysync-api","timestamp":"2026-12-04 17:40:53"}
+{"level":"info","message":"User disconnected: pdhrA5pra1IQjKwlAAAD","service":"studysync-api","timestamp":"2026-12-04 17:40:56"}
+{"level":"info","message":"User 374jYaslIwGI1PMdAAAJ joined group: 6b128cba37df4dda9f2c68ae","service":"studysync-api","timestamp":"2026-12-04 17:40:56"}
+{"level":"info","message":"[POST /api/ai/ask] Processing question","service":"studysync-api","timestamp":"2026-12-04 17:41:01"}
+{"level":"info","message":"Processing question: heelo...","service":"studysync-api","timestamp":"2026-12-04 17:41:01"}
+{"level":"info","message":"Gemini model initialized: gemini-3.8-flash","service":"studysync-api","timestamp":"2026-12-04 17:41:01"}
+{"level":"info","message":"✅ Question answered successfully","service":"studysync-api","timestamp":"2026-12-04 17:41:51"}
+{"level":"info","message":"[POST /api/ai/ask] ✅ Success","service":"studysync-api","timestamp":"2026-12-04 17:41:51"}
+{"level":"info","message":"Server running in development mode on port 5001","service":"studysync-api","timestamp":"2026-12-04 17:45:13"}
+{"level":"info","message":"Server running in development mode on port 5001","service":"studysync-api","timestamp":"2026-12-04 17:51:32"}
+{"level":"info","message":"User disconnected: rfrmxyuQ_NM9hcusAAAD","service":"studysync-api","timestamp":"2026-12-04 17:51:43"}
+{"level":"info","message":"User lXnuebxy3tvUhpsJAAAF joined group: 6b128cba37df4dda9f2c68ae","service":"studysync-api","timestamp":"2026-12-04 17:51:43"}
+{"level":"info","message":"User disconnected: wKER061Lw50-wD9lAAAB","service":"studysync-api","timestamp":"2026-12-04 17:51:46"}
+{"level":"info","message":"User 887JAiyBlz74m1VOAAAH joined group: 6b128cba37df4dda9f2c68ae","service":"studysync-api","timestamp":"2026-12-04 17:51:47"}
+{"level":"info","message":"[POST /api/ai/ask] Processing question","service":"studysync-api","timestamp":"2026-12-04 17:51:52"}
+{"level":"info","message":"Processing question: hello...","service":"studysync-api","timestamp":"2026-12-04 17:51:52"}
+{"level":"info","message":"Gemini model initialized: gemini-3.5-flash-lite","service":"studysync-api","timestamp":"2026-12-04 17:51:52"}
+{"level":"info","message":"✅ Question answered successfully","service":"studysync-api","timestamp":"2026-12-04 17:51:53"}
+{"level":"info","message":"[POST /api/ai/ask] ✅ Success","service":"studysync-api","timestamp":"2026-12-04 17:51:53"}

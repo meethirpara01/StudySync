@@ -57,7 +57,7 @@ At runtime:
 - MongoDB + Mongoose
 - Socket.IO
 - JWT authentication (httpOnly cookie token)
-- LangChain + Mistral AI integration
+- LangChain + Gemini AI integration
 - Winston logging
 
 ## Core Functionality
@@ -102,7 +102,7 @@ At runtime:
 - Ask AI questions in group context.
 - Summarize notes.
 - Generate quiz questions.
-- Powered by Mistral through LangChain.
+- Powered by Gemini through LangChain.
 
 ## API Routes
 
@@ -174,7 +174,8 @@ SERVER ENV
 
 - MONGO_URI=your_mongodb_connection_string
 - JWT_SECRET=your_long_random_secret
-- MISTRAL_API_KEY=your_mistral_api_key
+- GEMINI_API_KEY=your_gemini_api_key
+- GEMINI_MODEL=gemini-3.5-flash-lite
 - CLIENT_URL=http://localhost:5173
 - PORT=5000
 - NODE_ENV=development
@@ -186,7 +187,7 @@ Optional client-side env in client/.env:
 Notes:
 
 - If VITE_SOCKET_URL is not set, client uses window.location.origin.
-- Some test scripts reference GEMINI_API_KEY, but runtime AI flow uses Mistral.
+- `GEMINI_MODEL` is optional; the default is `gemini-3.5-flash-lite`.
 
 ## Local Development Setup
 
@@ -241,7 +242,7 @@ This repository contains a React single-page application and an Express/MongoDB 
 - **Group workspace:** view group members and switch between discussions, shared notes, and the AI assistant.
 - **Live discussions:** exchange text and supported file/link message data through Socket.IO; view typing activity and add emoji reactions. Messages are persisted in MongoDB.
 - **Shared notes:** edit rich-text notes collaboratively. Updates are saved to the group, broadcast to connected note viewers, and recorded in a history of up to ten versions. Previous versions can be restored.
-- **AI study tools:** ask Mistral AI questions, summarize notes, and request a five-question multiple-choice quiz. AI responses are rendered as Markdown. The assistant exchange history is stored in the browser's local storage.
+- **AI study tools:** ask Gemini questions, summarize notes, and request a five-question multiple-choice quiz. AI responses are rendered as Markdown. The assistant exchange history is stored in the browser's local storage.
 - **Appearance:** light/dark theme follows the system preference initially and can be remembered in local storage.
 - **Responsive interface:** the group workspace adapts its tab controls for smaller and larger screens.
 
@@ -256,7 +257,7 @@ This repository contains a React single-page application and an Express/MongoDB 
 | Backend | Node.js, Express 5, Socket.IO |
 | Database | MongoDB with Mongoose |
 | Authentication | JSON Web Tokens, bcrypt, cookie-parser |
-| AI | Mistral via LangChain (`@langchain/mistralai`) |
+| AI | Gemini via LangChain (`@langchain/google-genai`) |
 | Logging | Winston |
 
 ## Repository layout
@@ -281,7 +282,7 @@ This repository contains a React single-page application and an Express/MongoDB 
     ├── server.js                # HTTP server, database and Socket.IO startup
     ├── public/                  # Static web assets served by Express
     └── src/
-        ├── ai/                  # Mistral client and AI assistant prompts
+        ├── ai/                  # Gemini client and AI assistant prompts
         ├── config/              # MongoDB and Socket.IO setup
         ├── controllers/         # HTTP request handlers
         ├── middlewares/         # Authentication and error handling
@@ -362,7 +363,7 @@ The Socket.IO server is attached to the same HTTP server as Express. The client 
 
 - Node.js and npm
 - A MongoDB instance and its connection URI
-- A Mistral API key for AI endpoints
+- A Gemini API key for AI endpoints
 
 ### 1. Install dependencies
 
@@ -496,7 +497,8 @@ For realtime features while using Vite, set `VITE_SOCKET_URL=http://localhost:50
 | --- | --- | --- |
 | `MONGO_URI` | Yes | MongoDB connection string used by Mongoose |
 | `JWT_SECRET` | Yes | Secret used to sign and verify 30-day JWTs |
-| `MISTRAL_API_KEY` | For AI features | API key used to initialize the Mistral model |
+| `GEMINI_API_KEY` | For AI features | API key used to initialize the Gemini model |
+| `GEMINI_MODEL` | No | Gemini model ID; defaults to `gemini-3.5-flash-lite` |
 | `PORT` | No | Express/Socket.IO port; defaults to `3000` |
 | `CLIENT_URL` | No | Allowed CORS origin; defaults to `http://localhost:5173` |
 | `NODE_ENV` | No | Controls environment-specific logging and whether auth cookies use the `secure` flag |

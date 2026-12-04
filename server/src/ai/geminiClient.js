@@ -7,7 +7,7 @@ const getGeminiModel = (config = {}) => {
     throw new Error('GEMINI_API_KEY environment variable is not set');
   }
 
-  const modelName = config.modelName || process.env.GEMINI_MODEL || 'gemini-3.8-flash';
+  const modelName = config.modelName || process.env.GEMINI_MODEL || 'gemini-3.5-flash-lite';
 
   try {
     const model = new ChatGoogleGenerativeAI({
@@ -15,6 +15,7 @@ const getGeminiModel = (config = {}) => {
       model: modelName,
       temperature: config.temperature !== undefined ? config.temperature : 0.7,
       maxOutputTokens: config.maxTokens || 1024,
+      maxRetries: 1,
     });
 
     logger.info(`Gemini model initialized: ${modelName}`);
