@@ -4,11 +4,7 @@ const connectDB = require('./src/config/db');
 const { initSocket } = require('./src/config/socket');
 const logger = require('./src/utils/logger');
 
-<<<<<<< HEAD
-const PORT = process.env.PORT || 5001;
-=======
 const PORT = process.env.PORT || 3000;
->>>>>>> c95ae02 (add project info in readme file)
 
 // Connect to Database
 connectDB();
