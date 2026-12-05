@@ -229,7 +229,7 @@ const NotesEditor = ({ groupId }) => {
       </div>
 
       {/* Editor Container */}
-      <div className={`flex-1 ${isDark ? 'bg-[#0F0F0F] border-gray-700' : 'bg-white border-gray-100'} rounded-[3rem] border shadow-sm/50 overflow-hidden flex flex-col group relative min-h-0`}>
+      <div className={`flex-1 ${isDark ? 'bg-[#0F0F0F] border-gray-700' : 'bg-white border-gray-100'} rounded-2xl border shadow-sm/50 overflow-hidden flex flex-col group relative min-h-0`}>
         <div className="absolute top-0 right-0 p-6 z-10 opacity-0 group-hover:opacity-100 transition-opacity">
           <div className="bg-blue-50 px-4 py-2 rounded-xl text-primary font-bold text-xs border border-blue-100 flex items-center gap-2 shadow-sm">
             <ShieldCheck className="w-4 h-4" />

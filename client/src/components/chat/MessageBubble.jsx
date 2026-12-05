@@ -73,7 +73,7 @@ const MessageBubble = ({ message, isOwn, onReaction, currentUser }) => {
         </div>
 
         {/* Bubble */}
-        <div className={`flex flex-col max-w-lg ${isOwn ? 'items-end' : 'items-start'}`}>
+        <div className={`flex flex-col max-w-3xl ${isOwn ? 'items-end' : 'items-start'}`}>
           <div className="flex items-center gap-2 mb-1 px-1">
             <span className={`text-sm font-bold ${isDark ? 'text-white' : 'text-gray-900'} tracking-tight`}>
               {isAI ? 'StudySync AI' : isOwn ? 'You' : message.sender?.name}

@@ -369,7 +369,7 @@ const GroupPage = () => {
   const isWhiteboardFullscreen = activeTab === 'whiteboard';
 
   return (
-    <div className={`w-full flex flex-col overflow-hidden ${isWhiteboardFullscreen ? 'fixed inset-0 z-[100] h-dvh p-0' : 'relative h-[calc(100dvh-4rem)] p-2.5 sm:p-4 md:p-8 lg:p-10'}`}>
+    <div className={`w-full flex flex-col overflow-hidden ${isWhiteboardFullscreen ? 'fixed inset-0 z-[100] h-dvh p-0' : 'relative h-[calc(100dvh-4rem)] p-2 sm:p-3 lg:p-4'}`}>
       {showLeaveModal && (
         <div className="absolute inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm">
           <motion.div
@@ -501,12 +501,12 @@ const GroupPage = () => {
       )}
 
       {/* Content */}
-      <div className={`flex flex-col ${isWhiteboardFullscreen ? 'gap-0' : 'gap-3 sm:gap-6'} flex-1 overflow-hidden min-h-0`}>
+      <div className={`flex flex-col ${isWhiteboardFullscreen ? 'gap-0' : 'gap-2 sm:gap-3'} flex-1 overflow-hidden min-h-0`}>
         {/* Header */}
         <motion.div
           initial={{ opacity: 0, y: -20 }}
           animate={{ opacity: 1, y: 0 }}
-          className={`${isWhiteboardFullscreen ? 'hidden' : 'flex'} flex-col gap-3 p-3 sm:flex-row sm:items-center sm:justify-between sm:p-6 rounded-2xl border backdrop-blur-lg flex-shrink-0`}
+          className={`${isWhiteboardFullscreen ? 'hidden' : 'flex'} flex-col gap-2 px-3 py-2 sm:flex-row sm:items-center sm:justify-between sm:px-4 sm:py-2.5 rounded-2xl border backdrop-blur-lg flex-shrink-0`}
           style={{
             background: isDark ? 'rgba(255,255,255,0.03)' : '#FFFFFF',
             borderColor: isDark ? 'rgba(255,255,255,0.07)' : 'rgba(0,0,0,0.07)'
@@ -517,13 +517,13 @@ const GroupPage = () => {
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
               onClick={() => navigate('/dashboard')}
-              className="p-2.5 sm:p-3 rounded-xl transition-all border flex-shrink-0"
+              className="p-2 rounded-xl transition-all border flex-shrink-0"
               style={{
                 background: isDark ? 'rgba(255,255,255,0.05)' : 'rgba(0,0,0,0.02)',
                 borderColor: isDark ? 'rgba(255,255,255,0.07)' : 'rgba(0,0,0,0.07)'
               }}
             >
-              <ArrowLeft className="w-6 h-6" />
+              <ArrowLeft className="w-5 h-5" />
             </motion.button>
             <div>
               <div className="flex items-center gap-1.5 sm:gap-3 text-[10px] sm:text-sm font-bold uppercase tracking-widest mb-1 min-w-0" style={{ color: isDark ? 'rgba(242,242,242,0.45)' : 'rgba(12,12,12,0.45)' }}>
@@ -545,14 +545,14 @@ const GroupPage = () => {
                 onClick={() => setShowRequestsModal(true)}
                 aria-label={`Join requests${pendingJoinRequests.length ? `, ${pendingJoinRequests.length} pending` : ''}`}
                 title="Join requests"
-                className="relative flex items-center gap-2 px-3 py-2 sm:px-5 sm:py-3 rounded-xl font-bold transition-all border"
+                className="relative flex items-center gap-2 px-3 py-2 rounded-xl font-bold transition-all border text-sm"
                 style={{
                   background: isDark ? 'rgba(255,255,255,0.05)' : 'rgba(0,0,0,0.02)',
                   borderColor: isDark ? 'rgba(255,255,255,0.1)' : 'rgba(0,0,0,0.1)',
                   color: isDark ? '#F2F2F2' : '#0C0C0C'
                 }}
               >
-                <Users className="w-5 h-5" />
+                <Users className="w-4 h-4" />
                 <span className="hidden sm:inline">Join requests</span>
                 {pendingJoinRequests.length > 0 && (
                   <span className="min-w-5 h-5 px-1 rounded-full text-xs flex items-center justify-center text-white" style={{ background: GREEN }}>
@@ -565,14 +565,14 @@ const GroupPage = () => {
               whileHover={{ scale: 1.02 }}
               whileTap={{ scale: 0.98 }}
               onClick={onInvite}
-              className="flex items-center gap-2 px-3 py-2 sm:px-6 sm:py-3 rounded-xl font-bold transition-all border"
+              className="flex items-center gap-2 px-3 py-2 rounded-xl font-bold transition-all border text-sm"
               style={{
                 background: copied ? `${GREEN}20` : GREEN,
                 borderColor: copied ? GREEN : GREEN,
                 color: copied ? GREEN : '#fff'
               }}
             >
-              {copied ? <Check className="w-5 h-5" /> : <UserPlus className="w-5 h-5" />}
+              {copied ? <Check className="w-4 h-4" /> : <UserPlus className="w-4 h-4" />}
               <span>{copied ? 'Link Copied!' : 'Invite'}</span>
             </motion.button>
             {isMember && (
@@ -582,26 +582,26 @@ const GroupPage = () => {
                 onClick={() => { setLeaveActionError(''); setShowLeaveModal(true); }}
                 aria-label="Leave group"
                 title="Leave group"
-                className="flex items-center gap-2 px-3 py-2 sm:px-4 sm:py-3 rounded-xl font-bold transition-all border"
+                className="flex items-center gap-2 px-3 py-2 rounded-xl font-bold transition-all border text-sm"
                 style={{
                   background: isDark ? 'rgba(255,255,255,0.05)' : 'rgba(0,0,0,0.02)',
                   borderColor: isDark ? 'rgba(255,255,255,0.1)' : 'rgba(0,0,0,0.1)',
                   color: isDark ? '#F2F2F2' : '#0C0C0C'
                 }}
               >
-                <LogOut className="w-5 h-5" />
+                <LogOut className="w-4 h-4" />
                 <span className="hidden sm:inline">Leave Group</span>
               </motion.button>
             )}
             
-            <div className="flex -space-x-2 px-2 sm:px-4 py-1.5 sm:py-2 rounded-xl border" style={{
+            <div className="flex -space-x-2 px-2.5 py-1 rounded-xl border" style={{
               background: isDark ? 'rgba(255,255,255,0.03)' : 'rgba(0,0,0,0.02)',
               borderColor: isDark ? 'rgba(255,255,255,0.07)' : 'rgba(0,0,0,0.07)'
             }}>
               {currentGroup.members?.slice(0, 5).map((member, i) => (
                 <div 
                   key={i} 
-                  className={`${i > 2 ? 'hidden sm:inline-flex' : 'inline-flex'} h-8 w-8 sm:h-10 sm:w-10 rounded-lg items-center justify-center font-bold text-xs sm:text-sm border-2 flex-shrink-0`}
+                  className={`${i > 2 ? 'hidden sm:inline-flex' : 'inline-flex'} h-7 w-7 sm:h-8 sm:w-8 rounded-lg items-center justify-center font-bold text-xs border-2 flex-shrink-0`}
                   title={member?.name || 'User'}
                   style={{
                     background: GREEN,
@@ -613,7 +613,7 @@ const GroupPage = () => {
                 </div>
               ))}
               {currentGroup.members?.length > 3 && (
-                <div className="flex sm:hidden items-center justify-center h-8 w-8 rounded-lg font-bold text-xs border-2 flex-shrink-0"
+                <div className="flex sm:hidden items-center justify-center h-7 w-7 rounded-lg font-bold text-xs border-2 flex-shrink-0"
                   style={{
                     background: isDark ? 'rgba(255,255,255,0.05)' : 'rgba(0,0,0,0.05)',
                     borderColor: isDark ? 'rgba(255,255,255,0.07)' : 'rgba(0,0,0,0.07)'
@@ -623,7 +623,7 @@ const GroupPage = () => {
                 </div>
               )}
               {currentGroup.members?.length > 5 && (
-                <div className="hidden sm:flex items-center justify-center h-10 w-10 rounded-lg font-bold text-sm border-2 flex-shrink-0"
+                <div className="hidden sm:flex items-center justify-center h-8 w-8 rounded-lg font-bold text-xs border-2 flex-shrink-0"
                   style={{
                     background: isDark ? 'rgba(255,255,255,0.05)' : 'rgba(0,0,0,0.05)',
                     borderColor: isDark ? 'rgba(255,255,255,0.07)' : 'rgba(0,0,0,0.07)'
@@ -637,9 +637,15 @@ const GroupPage = () => {
         </motion.div>
 
         {/* Main Content */}
-        <div className={`flex-1 flex overflow-hidden min-h-0 ${isWhiteboardFullscreen ? 'gap-0' : 'gap-3 sm:gap-6'}`}>
-          {/* Tab Buttons (Left Side - Desktop Only) */}
-          <div className={`hidden lg:flex flex-col gap-3 flex-shrink-0 ${isWhiteboardFullscreen ? '!hidden' : ''}`}>
+        <div
+          className={`flex-1 flex overflow-hidden min-h-0 ${isWhiteboardFullscreen ? '' : 'rounded-xl sm:rounded-2xl border'}`}
+          style={{
+            background: isDark ? 'rgba(255,255,255,0.03)' : '#FFFFFF',
+            borderColor: isDark ? 'rgba(255,255,255,0.07)' : 'rgba(0,0,0,0.07)'
+          }}
+        >
+          {/* Desktop tab rail */}
+          <div className={`hidden lg:flex flex-col items-center gap-2 p-2 w-[4.25rem] flex-shrink-0 border-r ${isWhiteboardFullscreen ? '!hidden' : ''}`} style={{ borderColor: isDark ? 'rgba(255,255,255,0.07)' : 'rgba(0,0,0,0.07)' }}>
             {tabs.map((tab) => {
               const Icon = tab.icon;
               const isActive = activeTab === tab.id;
@@ -649,7 +655,7 @@ const GroupPage = () => {
                   whileHover={{ scale: 1.05 }}
                   whileTap={{ scale: 0.95 }}
                   onClick={() => setActiveTab(tab.id)}
-                  className="p-4 rounded-xl transition-all border"
+                  className="p-3 rounded-xl transition-all border"
                   style={{
                     background: isActive ? GREEN : (isDark ? 'rgba(255,255,255,0.03)' : 'rgba(0,0,0,0.02)'),
                     borderColor: isActive ? GREEN : (isDark ? 'rgba(255,255,255,0.07)' : 'rgba(0,0,0,0.07)'),
@@ -668,10 +674,9 @@ const GroupPage = () => {
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            className={`${isWhiteboardFullscreen ? 'fixed inset-0 z-[100] flex' : 'relative flex-1 rounded-xl sm:rounded-2xl border'} overflow-hidden backdrop-blur-lg min-h-0 flex-col`}
+            className={`${isWhiteboardFullscreen ? 'fixed inset-0 z-[100]' : 'relative flex-1'} flex overflow-hidden backdrop-blur-lg min-h-0 flex-col`}
             style={{
-              background: isDark ? 'rgba(255,255,255,0.03)' : '#FFFFFF',
-              borderColor: isDark ? 'rgba(255,255,255,0.07)' : 'rgba(0,0,0,0.07)'
+              background: isDark ? 'rgba(255,255,255,0.03)' : '#FFFFFF'
             }}
           >
             {/* Mobile Tab Selector (Hidden on Desktop) */}

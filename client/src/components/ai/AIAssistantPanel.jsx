@@ -65,7 +65,7 @@ const AIAssistantPanel = ({ groupId }) => {
               >
                 {res.type === 'user' ? (
                   // USER MESSAGE
-                  <div className="flex items-end gap-2 sm:gap-4 max-w-2xl">
+                  <div className="flex items-end gap-2 sm:gap-4 max-w-4xl">
                     <div className="bg-blue-500 text-white px-4 sm:px-6 py-3 rounded-[1.5rem] sm:rounded-[2rem] rounded-br-none border border-blue-600 shadow-md break-words">
                       <p className="text-white leading-relaxed font-medium">{res.content}</p>
                     </div>
@@ -75,7 +75,7 @@ const AIAssistantPanel = ({ groupId }) => {
                   </div>
                 ) : (
                   // AI RESPONSE
-                  <div className="flex items-start gap-2 sm:gap-4 max-w-3xl w-full min-w-0">
+                  <div className="flex items-start gap-2 sm:gap-4 w-full min-w-0">
                     <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-xl bg-amber-500 text-white flex items-center justify-center font-black shadow-sm flex-shrink-0 mt-1">
                       <Sparkles className="w-6 h-6" />
                     </div>
@@ -131,7 +131,7 @@ const AIAssistantPanel = ({ groupId }) => {
           <motion.div
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
-            className="flex items-center gap-4 max-w-2xl"
+            className="flex items-center gap-4 w-full"
           >
             <div className="w-10 h-10 rounded-xl bg-amber-500 text-white flex items-center justify-center animate-pulse">
               <Sparkles className="w-6 h-6" />
@@ -144,7 +144,7 @@ const AIAssistantPanel = ({ groupId }) => {
         )}
         
         {isError && (
-          <div className={`${isDark ? 'bg-red-900/30 border-red-800/50 text-red-400' : 'bg-red-50 border-red-100 text-red-600'} border p-6 rounded-3xl flex items-center gap-4 max-w-2xl mx-auto shadow-sm`}>
+          <div className={`${isDark ? 'bg-red-900/30 border-red-800/50 text-red-400' : 'bg-red-50 border-red-100 text-red-600'} border p-6 rounded-3xl flex items-center gap-4 w-full shadow-sm`}>
             <AlertCircle className="w-8 h-8" />
             <div>
               <p className="font-black text-sm uppercase tracking-widest mb-1">Error Encountered</p>
