@@ -57,7 +57,7 @@ const ChatWindow = ({ groupId }) => {
     <div 
       className="flex flex-col h-full relative overflow-hidden"
       style={{
-        background: isDark ? '#0C0C0C' : '#F5F7F5',
+        background: isDark ? '#0C0C0C' : '#FCFCFC',
         color: isDark ? '#F2F2F2' : '#0C0C0C'
       }}
     >
@@ -155,7 +155,7 @@ const ChatWindow = ({ groupId }) => {
 
       {/* Chat Input */}
       <div
-        className={`p-4 sm:p-6 border-t ${isDark ? 'border-gray-700 bg-[#0F0F0F]' : 'border-gray-100 bg-white'}`}
+        className={`p-4 sm:p-6 ${isDark ? 'bg-[#0F0F0F]' : 'bg-white'}`}
       >
         <ChatInput groupId={groupId} />
       </div>

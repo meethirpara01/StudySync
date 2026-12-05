@@ -1,12 +1,14 @@
-import { createElement, useState, useRef } from 'react';
+import { createElement, useEffect, useState, useRef } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
-import { Send, Smile, Paperclip, Loader2, Sparkles, Wand2, Link as LinkIcon, X } from 'lucide-react';
+import { Send, Smile, Paperclip, Loader2, Link as LinkIcon, X } from 'lucide-react';
 import socket from '../../sockets/socketClient';
 import { addMessage } from '../../features/chat/chatSlice';
 import { motion, AnimatePresence } from 'framer-motion';
 import EmojiPicker from 'emoji-picker-react';
+import { useTheme } from '../../context/ThemeContext';
 
 const ChatInput = ({ groupId }) => {
+  const { isDark } = useTheme();
   const [content, setContent] = useState('');
   const [isTyping, setIsTyping] = useState(false);
   const [showEmojiPicker, setShowEmojiPicker] = useState(false);
@@ -17,8 +19,23 @@ const ChatInput = ({ groupId }) => {
   const [sendError, setSendError] = useState('');
   const typingTimeoutRef = useRef(null);
   const fileInputRef = useRef(null);
+  const messageInputRef = useRef(null);
   const dispatch = useDispatch();
   const { user } = useSelector((state) => state.auth);
+  const inactiveControlClass = isDark
+    ? 'text-white hover:bg-white/10'
+    : 'text-black hover:bg-black/5';
+  const activeControlClass = isDark
+    ? 'text-white bg-white/10'
+    : 'text-black bg-black/5';
+
+  useEffect(() => {
+    const messageInput = messageInputRef.current;
+    if (!messageInput) return;
+
+    messageInput.style.height = 'auto';
+    messageInput.style.height = `${Math.min(messageInput.scrollHeight, 128)}px`;
+  }, [content]);
 
   const handleTyping = () => {
     if (!isTyping) {
@@ -140,8 +157,8 @@ const ChatInput = ({ groupId }) => {
         )}
       </AnimatePresence>
 
-      <form onSubmit={onSend} className="relative z-10 flex items-center gap-1 sm:gap-4 bg-gray-50/80 p-2 sm:p-4 rounded-[2rem] sm:rounded-[2.5rem] border border-gray-100 focus-within:ring-4 focus-within:ring-primary/10 focus-within:border-primary/50 transition-all backdrop-blur-sm group-hover:bg-white shadow-sm hover:shadow-md">
-        <div className="flex items-center gap-0 sm:gap-2 sm:pl-2">
+      <form onSubmit={onSend} className={`relative z-10 flex items-center gap-1.5 sm:gap-3 p-2 sm:p-2.5 rounded-2xl border focus-within:ring-2 transition-all duration-200 ${isDark ? 'bg-[#141414] border-white/10 hover:border-white/20 focus-within:border-white/40 focus-within:ring-white/15 focus-within:shadow-[0_0_10px_rgba(255,255,255,0.14)]' : 'bg-white border-gray-200 hover:border-gray-300 focus-within:border-black/40 focus-within:ring-black/10 focus-within:shadow-[0_0_10px_rgba(0,0,0,0.14)]'}`}>
+        <div className="flex shrink-0 items-center gap-1 sm:gap-1.5">
           <input
             type="file"
             ref={fileInputRef}
@@ -156,10 +173,10 @@ const ChatInput = ({ groupId }) => {
               e.stopPropagation();
               fileInputRef.current?.click();
             }}
-            className={`p-2 sm:p-3 rounded-xl sm:rounded-2xl transition-all active:scale-95 shadow-sm/0 hover:shadow-sm ${selectedFile ? 'text-primary bg-white shadow-sm' : 'text-gray-400 hover:text-primary hover:bg-white'}`}
+            className={`p-2 rounded-lg transition-all duration-200 active:scale-95 ${selectedFile ? activeControlClass : inactiveControlClass}`}
             title="Attach file"
           >
-            <Paperclip className="w-5 h-5" />
+            <Paperclip className="w-4 h-4" />
           </button>
           <button
             type="button"
@@ -168,18 +185,18 @@ const ChatInput = ({ groupId }) => {
               setShowLinkInput(!showLinkInput);
               if (!showLinkInput) setLinkUrl('');
             }}
-            className={`p-2 sm:p-3 rounded-xl sm:rounded-2xl transition-all active:scale-95 shadow-sm/0 hover:shadow-sm ${showLinkInput ? 'text-blue-500 bg-white shadow-sm' : 'text-gray-400 hover:text-blue-500 hover:bg-white'}`}
+            className={`p-2 rounded-lg transition-all duration-200 active:scale-95 ${showLinkInput ? activeControlClass : inactiveControlClass}`}
             title="Share link"
           >
-            <LinkIcon className="w-5 h-5" />
+            <LinkIcon className="w-4 h-4" />
           </button>
           <button
             type="button"
             onClick={() => setShowEmojiPicker(!showEmojiPicker)}
-            className={`p-2 sm:p-3 rounded-xl sm:rounded-2xl transition-all active:scale-95 shadow-sm/0 hover:shadow-sm ${showEmojiPicker ? 'text-amber-500 bg-white shadow-sm' : 'text-gray-400 hover:text-amber-500 hover:bg-white'}`}
+            className={`p-2 rounded-lg transition-all duration-200 active:scale-95 ${showEmojiPicker ? activeControlClass : inactiveControlClass}`}
             title="Add emoji"
           >
-            <Smile className="w-5 h-5" />
+            <Smile className="w-4 h-4" />
           </button>
         </div>
 
@@ -192,18 +209,18 @@ const ChatInput = ({ groupId }) => {
                 exit={{ opacity: 0, height: 0 }}
                 className="overflow-hidden"
               >
-                <div className="flex items-center gap-2 bg-white/50 px-2 sm:px-4 py-2 rounded-xl border border-blue-100 mb-1">
-                  <LinkIcon className="w-4 h-4 text-blue-400" />
+                <div className={`flex items-center gap-2 px-2 sm:px-3 py-2 rounded-xl border mb-1 ${isDark ? 'bg-black/20 border-white/10' : 'bg-gray-50 border-gray-200'}`}>
+                  <LinkIcon className={`w-4 h-4 ${isDark ? 'text-white' : 'text-black'}`} />
                   <input
                     type="url"
                     value={linkUrl}
                     onChange={(e) => setLinkUrl(e.target.value)}
                     onKeyDown={onKeyDown}
                     placeholder="Paste your study resource link here..."
-                    className="min-w-0 flex-1 bg-transparent border-none focus:outline-none focus:ring-0 text-sm font-medium text-blue-600 placeholder:text-blue-300"
+                    className={`min-w-0 flex-1 bg-transparent border-none focus:outline-none focus:ring-0 text-sm font-medium ${isDark ? 'text-white placeholder:text-white/60' : 'text-black placeholder:text-black/60'}`}
                     autoFocus
                   />
-                  <button onClick={() => setShowLinkInput(false)} className="text-gray-400 hover:text-red-500">
+                  <button onClick={() => setShowLinkInput(false)} className={`${isDark ? 'text-white' : 'text-black'} hover:text-red-400 transition-colors`}>
                     <X className="w-4 h-4" />
                   </button>
                 </div>
@@ -211,8 +228,9 @@ const ChatInput = ({ groupId }) => {
             )}
           </AnimatePresence>
 
-          <input
-            type="text"
+          <textarea
+            ref={messageInputRef}
+            rows={1}
             value={content}
             onChange={(e) => {
               setContent(e.target.value);
@@ -220,31 +238,26 @@ const ChatInput = ({ groupId }) => {
             }}
             onKeyDown={onKeyDown}
             placeholder={showLinkInput ? "Add a description for your link (optional)..." : "Message this study group..."}
-            className="min-w-0 flex-1 bg-transparent border-none focus:outline-none focus:ring-0 text-gray-900 font-medium py-2 sm:py-3 placeholder:text-gray-400 placeholder:font-bold"
+            className={`min-w-0 min-h-10 max-h-32 flex-1 resize-none overflow-y-auto bg-transparent border-none focus:outline-none focus:ring-0 font-medium py-2.5 ${isDark ? 'text-white placeholder:text-white/60' : 'text-black placeholder:text-black/60'} placeholder:font-medium`}
+            aria-label="Message this study group"
           />
         </div>
 
-        <div className="flex items-center gap-1 sm:gap-3 sm:pr-2">
-          <button
-            type="button"
-            className="hidden md:flex items-center gap-2 bg-white text-primary border border-primary/20 px-5 py-3 rounded-2xl font-bold text-xs uppercase tracking-widest hover:bg-primary hover:text-white transition-all active:scale-95 shadow-sm"
-          >
-            <Wand2 className="w-4 h-4" />
-            <span>AI Refine</span>
-          </button>
+        <div className="ml-auto flex shrink-0 items-center gap-1 sm:gap-2">
           <button
             type="submit"
             disabled={isSending || (!content.trim() && !selectedFile && !linkUrl.trim())}
-            className="bg-gray-900 text-white p-3 sm:p-4 rounded-xl sm:rounded-2xl font-bold hover:bg-black transition-all shadow-lg active:scale-90 disabled:opacity-30 disabled:cursor-not-allowed disabled:active:scale-100 flex items-center justify-center"
+            aria-label="Send message"
+            className="bg-[#388250] text-white p-2.5 rounded-xl font-bold hover:bg-[#2f7045] transition-all duration-200 shadow-sm active:scale-95 disabled:opacity-40 disabled:cursor-not-allowed disabled:active:scale-100 flex items-center justify-center"
           >
-            {isSending ? <Loader2 className="w-5 h-5 animate-spin" /> : <Send className="w-5 h-5" />}
+            {isSending ? <Loader2 className="w-4 h-4 animate-spin" /> : <Send className="w-4 h-4" />}
           </button>
         </div>
       </form>
       {sendError && <p className="mt-2 px-4 text-sm font-semibold text-red-500" role="alert">{sendError}</p>}
       
       {/* Visual background decoration */}
-      <div className="absolute -inset-1 bg-gradient-to-r from-primary/10 via-transparent to-primary/10 rounded-[3rem] opacity-0 group-hover:opacity-100 blur-xl transition-opacity pointer-events-none" />
+      <div className={`absolute -inset-px bg-gradient-to-r via-transparent rounded-2xl opacity-0 group-hover:opacity-100 blur-lg transition-opacity duration-200 pointer-events-none ${isDark ? 'from-white/10 to-white/10' : 'from-black/5 to-black/5'}`} />
     </div>
   );
 };
