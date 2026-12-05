@@ -113,6 +113,18 @@ Base path: /api
 - POST /api/auth/register
 - POST /api/auth/login
 - POST /api/auth/logout
+
+### Whiteboards
+
+- GET /api/whiteboards/:groupId
+- POST /api/whiteboards/:groupId
+- PATCH /api/whiteboards/:groupId (body: { "title": "..." })
+- POST /api/whiteboards/:groupId/images (multipart form field: image; PNG, JPEG, WebP, or GIF; 5 MB maximum)
+- GET /api/whiteboards/:groupId/images/:fileId
+
+All whiteboard endpoints require authentication and current study-group membership. Images are stored privately in MongoDB GridFS.
+The authenticated Socket.IO whiteboard events are `whiteboard:join`, `whiteboard:leave`, `whiteboard:operation`, `whiteboard:undo`, `whiteboard:redo`, and `whiteboard:cursor-move`.
+
 - GET /api/auth/profile (protected)
 
 ### Groups
@@ -239,9 +251,10 @@ This repository contains a React single-page application and an Express/MongoDB 
 
 - **Accounts:** register, sign in, and sign out. Passwords are hashed with bcrypt; the API issues a 30-day JWT in an HTTP-only cookie.
 - **Study groups:** create a group with a name, subject, and description; browse groups; see your groups; join or leave groups.
-- **Group workspace:** view group members and switch between discussions, shared notes, and the AI assistant.
+- **Group workspace:** view group members and switch between discussions, shared notes, the AI assistant, and the collaborative whiteboard.
 - **Live discussions:** exchange text and supported file/link message data through Socket.IO; view typing activity and add emoji reactions. Messages are persisted in MongoDB.
 - **Shared notes:** edit rich-text notes collaboratively. Updates are saved to the group, broadcast to connected note viewers, and recorded in a history of up to ten versions. Previous versions can be restored.
+- **Collaborative group whiteboard:** draw and edit shared objects in real time, including freehand pen/highlighter strokes, shapes, arrows, connectors, text, sticky notes, and private image uploads. Select, multi-select, transform, restyle, reorder, and delete objects; use undo/redo, grid snapping, zoom/pan, live cursors and presence, and PNG export. Local pending edits are queued for sync after reconnecting.
 - **AI study tools:** ask Gemini questions, summarize notes, and request a five-question multiple-choice quiz. AI responses are rendered as Markdown. The assistant exchange history is stored in the browser's local storage.
 - **Appearance:** light/dark theme follows the system preference initially and can be remembered in local storage.
 - **Responsive interface:** the group workspace adapts its tab controls for smaller and larger screens.

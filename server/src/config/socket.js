@@ -4,6 +4,7 @@ const User = require('../models/user.model');
 const logger = require('../utils/logger');
 const corsOptions = require('./cors');
 const handleChatSocket = require('../sockets/chat.socket');
+const handleWhiteboardSocket = require('../sockets/whiteboard.socket');
 
 let io;
 
@@ -32,6 +33,11 @@ const initSocket = (server) => {
       }
 
       socket.user = user;
+      socket.data.whiteboardUser = {
+        id: user._id.toString(),
+        name: user.name,
+        avatar: user.avatar || '',
+      };
       next();
     } catch (error) {
       next(new Error('Not authorized'));
@@ -39,6 +45,7 @@ const initSocket = (server) => {
   });
 
   handleChatSocket(io);
+  handleWhiteboardSocket(io);
   io.on('connection', (socket) => {
     socket.join(`user_${socket.user._id}`);
   });
@@ -58,8 +65,16 @@ const revokeUserGroupAccess = async (groupId, userId) => {
 
   const sockets = await io.in(`user_${userId}`).fetchSockets();
   for (const socket of sockets) {
+    if (socket.data.whiteboardGroupId === groupId.toString()) {
+      socket.data.whiteboardGroupId = null;
+    }
     socket.leave(groupId.toString());
     socket.leave(`notes_${groupId}`);
+    socket.leave(`whiteboard_${groupId}`);
+    socket.emit('whiteboard:error', {
+      message: 'Your access to this study group was revoked.',
+      statusCode: 403,
+    });
     socket.emit('group_access_revoked', { groupId: groupId.toString() });
   }
 };
@@ -74,8 +89,16 @@ const revokeGroupAccess = async (groupId) => {
   ]);
   const sockets = new Map(rooms.flat().map((socket) => [socket.id, socket]));
   for (const socket of sockets.values()) {
+    if (socket.data.whiteboardGroupId === groupRoom) {
+      socket.data.whiteboardGroupId = null;
+    }
     socket.leave(groupRoom);
     socket.leave(`notes_${groupRoom}`);
+    socket.leave(`whiteboard_${groupRoom}`);
+    socket.emit('whiteboard:error', {
+      message: 'This study group is no longer available.',
+      statusCode: 403,
+    });
     socket.emit('group_access_revoked', { groupId: groupRoom });
   }
 };

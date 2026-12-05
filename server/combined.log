@@ -1655,3 +1655,167 @@
 {"level":"info","message":"Gemini model initialized: gemini-3.5-flash-lite","service":"studysync-api","timestamp":"2026-12-04 17:51:52"}
 {"level":"info","message":"✅ Question answered successfully","service":"studysync-api","timestamp":"2026-12-04 17:51:53"}
 {"level":"info","message":"[POST /api/ai/ask] ✅ Success","service":"studysync-api","timestamp":"2026-12-04 17:51:53"}
+{"level":"info","message":"User disconnected: 887JAiyBlz74m1VOAAAH","service":"studysync-api","timestamp":"2026-12-04 17:57:05"}
+{"level":"info","message":"User disconnected: lXnuebxy3tvUhpsJAAAF","service":"studysync-api","timestamp":"2026-12-04 17:57:05"}
+{"level":"info","message":"User 0U4ChYVU6ORVjmIyAAAM joined group: 6b128cba37df4dda9f2c68ae","service":"studysync-api","timestamp":"2026-12-04 17:57:06"}
+{"level":"info","message":"User cs39C6ZXFY6iFAL2AAAN joined group: 6b128cba37df4dda9f2c68ae","service":"studysync-api","timestamp":"2026-12-04 17:57:06"}
+{"level":"info","message":"Processing question: What is photosynthesis?...","service":"studysync-api","timestamp":"2026-12-04 17:57:30"}
+{"level":"info","message":"Gemini model initialized: gemini-3.5-flash-lite","service":"studysync-api","timestamp":"2026-12-04 17:57:30"}
+{"level":"info","message":"Processing question: What is 2+2?...","service":"studysync-api","timestamp":"2026-12-04 17:57:30"}
+{"level":"info","message":"Gemini model initialized: gemini-3.5-flash-lite","service":"studysync-api","timestamp":"2026-12-04 17:57:30"}
+{"level":"info","message":"✅ Question answered successfully","service":"studysync-api","timestamp":"2026-12-04 17:57:31"}
+{"level":"info","message":"Processing summarization...","service":"studysync-api","timestamp":"2026-12-04 17:57:31"}
+{"level":"info","message":"Gemini model initialized: gemini-3.5-flash-lite","service":"studysync-api","timestamp":"2026-12-04 17:57:31"}
+{"level":"info","message":"✅ Question answered successfully","service":"studysync-api","timestamp":"2026-12-04 17:57:34"}
+{"level":"info","message":"Processing summarization...","service":"studysync-api","timestamp":"2026-12-04 17:57:34"}
+{"level":"info","message":"Gemini model initialized: gemini-3.5-flash-lite","service":"studysync-api","timestamp":"2026-12-04 17:57:34"}
+{"level":"info","message":"✅ Notes summarized successfully","service":"studysync-api","timestamp":"2026-12-04 17:57:37"}
+{"level":"info","message":"✅ Notes summarized successfully","service":"studysync-api","timestamp":"2026-12-04 17:57:37"}
+{"level":"info","message":"Generating quiz for: Basic Math","service":"studysync-api","timestamp":"2026-12-04 17:57:37"}
+{"level":"info","message":"Gemini model initialized: gemini-3.5-flash-lite","service":"studysync-api","timestamp":"2026-12-04 17:57:37"}
+{"level":"info","message":"✅ Quiz generated successfully","service":"studysync-api","timestamp":"2026-12-04 17:57:40"}
+{"level":"info","message":"Server running in development mode on port 5001","service":"studysync-api","timestamp":"2026-12-04 17:58:43"}
+{"level":"info","message":"User Xwf_l1XUgOBYLf_CAAAC joined notes room for: 6b128cba37df4dda9f2c68ae","service":"studysync-api","timestamp":"2026-12-04 18:00:08"}
+{"level":"info","message":"User Xwf_l1XUgOBYLf_CAAAC joined notes room for: 6b128cba37df4dda9f2c68ae","service":"studysync-api","timestamp":"2026-12-04 18:00:08"}
+{"level":"info","message":"User disconnected: Xwf_l1XUgOBYLf_CAAAC","service":"studysync-api","timestamp":"2026-12-04 18:07:07"}
+{"level":"info","message":"User qYybucQeYCGWTxISAAAF joined group: 6b128cba37df4dda9f2c68ae","service":"studysync-api","timestamp":"2026-12-04 18:07:08"}
+{"level":"info","message":"User qYybucQeYCGWTxISAAAF joined notes room for: 6b128cba37df4dda9f2c68ae","service":"studysync-api","timestamp":"2026-12-04 18:12:40"}
+{"level":"info","message":"User qYybucQeYCGWTxISAAAF joined notes room for: 6b128cba37df4dda9f2c68ae","service":"studysync-api","timestamp":"2026-12-04 18:12:40"}
+{"level":"info","message":"User disconnected: qYybucQeYCGWTxISAAAF","service":"studysync-api","timestamp":"2026-12-04 18:14:42"}
+{"level":"info","message":"User disconnected: msnspMfV7VLrLA4RAAAD","service":"studysync-api","timestamp":"2026-12-04 18:14:42"}
+{"level":"info","message":"User jv4fnyGAqMLX1ljXAAAH joined group: 6b128cba37df4dda9f2c68ae","service":"studysync-api","timestamp":"2026-12-04 18:14:43"}
+{"level":"info","message":"User qiv7UFLTa0P5CFPxAAAJ joined group: 6b128cba37df4dda9f2c68ae","service":"studysync-api","timestamp":"2026-12-04 18:14:43"}
+{"level":"info","message":"User disconnected: jv4fnyGAqMLX1ljXAAAH","service":"studysync-api","timestamp":"2026-12-04 18:16:06"}
+{"level":"info","message":"User disconnected: qiv7UFLTa0P5CFPxAAAJ","service":"studysync-api","timestamp":"2026-12-04 18:16:06"}
+{"level":"info","message":"User 8tykSc8GdlN0MmomAAAM joined group: 6b128cba37df4dda9f2c68ae","service":"studysync-api","timestamp":"2026-12-04 18:16:07"}
+{"level":"info","message":"User wDKLXUOdTMR0bc_hAAAN joined group: 6b128cba37df4dda9f2c68ae","service":"studysync-api","timestamp":"2026-12-04 18:16:07"}
+{"level":"info","message":"User disconnected: 8tykSc8GdlN0MmomAAAM","service":"studysync-api","timestamp":"2026-12-04 18:16:14"}
+{"level":"info","message":"User disconnected: wDKLXUOdTMR0bc_hAAAN","service":"studysync-api","timestamp":"2026-12-04 18:16:14"}
+{"level":"info","message":"User umQ7M1IkbUMuz2zeAAAP joined group: 6b128cba37df4dda9f2c68ae","service":"studysync-api","timestamp":"2026-12-04 18:16:14"}
+{"level":"info","message":"User EJbS9ILGINlh6_2qAAAR joined group: 6b128cba37df4dda9f2c68ae","service":"studysync-api","timestamp":"2026-12-04 18:16:14"}
+{"level":"info","message":"User disconnected: umQ7M1IkbUMuz2zeAAAP","service":"studysync-api","timestamp":"2026-12-04 18:17:51"}
+{"level":"info","message":"User disconnected: EJbS9ILGINlh6_2qAAAR","service":"studysync-api","timestamp":"2026-12-04 18:17:51"}
+{"level":"info","message":"User vTRuvyNBbkFyyyRbAAAT joined group: 6b128cba37df4dda9f2c68ae","service":"studysync-api","timestamp":"2026-12-04 18:17:52"}
+{"level":"info","message":"User _fFaLPbITFiU_km9AAAV joined group: 6b128cba37df4dda9f2c68ae","service":"studysync-api","timestamp":"2026-12-04 18:17:52"}
+{"level":"info","message":"User disconnected: vTRuvyNBbkFyyyRbAAAT","service":"studysync-api","timestamp":"2026-12-04 18:17:53"}
+{"level":"info","message":"User disconnected: _fFaLPbITFiU_km9AAAV","service":"studysync-api","timestamp":"2026-12-04 18:17:53"}
+{"level":"info","message":"User EiWf4bc4jHTs9k2hAAAX joined group: 6b128cba37df4dda9f2c68ae","service":"studysync-api","timestamp":"2026-12-04 18:17:53"}
+{"level":"info","message":"User JHithbtThIeVXsRpAAAZ joined group: 6b128cba37df4dda9f2c68ae","service":"studysync-api","timestamp":"2026-12-04 18:17:53"}
+{"level":"info","message":"User EiWf4bc4jHTs9k2hAAAX joined notes room for: 6b128cba37df4dda9f2c68ae","service":"studysync-api","timestamp":"2026-12-04 18:18:01"}
+{"level":"info","message":"User EiWf4bc4jHTs9k2hAAAX joined notes room for: 6b128cba37df4dda9f2c68ae","service":"studysync-api","timestamp":"2026-12-04 18:18:01"}
+{"level":"info","message":"User EiWf4bc4jHTs9k2hAAAX joined notes room for: 6b128cba37df4dda9f2c68ae","service":"studysync-api","timestamp":"2026-12-04 18:18:18"}
+{"level":"info","message":"User EiWf4bc4jHTs9k2hAAAX joined notes room for: 6b128cba37df4dda9f2c68ae","service":"studysync-api","timestamp":"2026-12-04 18:18:18"}
+{"level":"info","message":"User disconnected: EiWf4bc4jHTs9k2hAAAX","service":"studysync-api","timestamp":"2026-12-04 18:18:20"}
+{"level":"info","message":"User disconnected: JHithbtThIeVXsRpAAAZ","service":"studysync-api","timestamp":"2026-12-04 18:18:21"}
+{"level":"info","message":"User Wxr-OKZ-fSQM_s2VAAAb joined group: 6b128cba37df4dda9f2c68ae","service":"studysync-api","timestamp":"2026-12-04 18:18:21"}
+{"level":"info","message":"User vK2y3rBmDSTyA00fAAAd joined group: 6b128cba37df4dda9f2c68ae","service":"studysync-api","timestamp":"2026-12-04 18:18:22"}
+{"level":"info","message":"User disconnected: Wxr-OKZ-fSQM_s2VAAAb","service":"studysync-api","timestamp":"2026-12-04 18:18:24"}
+{"level":"info","message":"User xERHAXS6EeWDBr--AAAf joined group: 6b128cba37df4dda9f2c68ae","service":"studysync-api","timestamp":"2026-12-04 18:18:24"}
+{"level":"info","message":"User disconnected: vK2y3rBmDSTyA00fAAAd","service":"studysync-api","timestamp":"2026-12-04 18:18:25"}
+{"level":"info","message":"User iqCf2yv8dZ5l0LWdAAAh joined group: 6b128cba37df4dda9f2c68ae","service":"studysync-api","timestamp":"2026-12-04 18:18:25"}
+{"level":"info","message":"User disconnected: xERHAXS6EeWDBr--AAAf","service":"studysync-api","timestamp":"2026-12-04 18:19:12"}
+{"level":"info","message":"User disconnected: iqCf2yv8dZ5l0LWdAAAh","service":"studysync-api","timestamp":"2026-12-04 18:19:12"}
+{"level":"info","message":"User 767N1LNzdXlXt2-6AAAj joined group: 6b128cba37df4dda9f2c68ae","service":"studysync-api","timestamp":"2026-12-04 18:19:12"}
+{"level":"info","message":"User OOb-Z8eOxDRBYU5dAAAl joined group: 6b128cba37df4dda9f2c68ae","service":"studysync-api","timestamp":"2026-12-04 18:19:13"}
+{"level":"info","message":"User disconnected: 767N1LNzdXlXt2-6AAAj","service":"studysync-api","timestamp":"2026-12-04 18:19:51"}
+{"level":"info","message":"User Aig3McUFYLtjLJlxAAAn joined group: 6b128cba37df4dda9f2c68ae","service":"studysync-api","timestamp":"2026-12-04 18:19:56"}
+{"level":"info","message":"User disconnected: Aig3McUFYLtjLJlxAAAn","service":"studysync-api","timestamp":"2026-12-04 18:21:02"}
+{"level":"info","message":"User disconnected: OOb-Z8eOxDRBYU5dAAAl","service":"studysync-api","timestamp":"2026-12-04 18:21:02"}
+{"level":"info","message":"User jiZDXOySQoOZg8LJAAAq joined group: 6b128cba37df4dda9f2c68ae","service":"studysync-api","timestamp":"2026-12-04 18:21:02"}
+{"level":"info","message":"User HfDWIlPZASW6z3QFAAAr joined group: 6b128cba37df4dda9f2c68ae","service":"studysync-api","timestamp":"2026-12-04 18:21:02"}
+{"level":"info","message":"User disconnected: jiZDXOySQoOZg8LJAAAq","service":"studysync-api","timestamp":"2026-12-04 18:21:08"}
+{"level":"info","message":"User disconnected: HfDWIlPZASW6z3QFAAAr","service":"studysync-api","timestamp":"2026-12-04 18:21:08"}
+{"level":"info","message":"User VAB2192peGOuo9OmAAAt joined group: 6b128cba37df4dda9f2c68ae","service":"studysync-api","timestamp":"2026-12-04 18:21:08"}
+{"level":"info","message":"User pjCzU8JVrQVvYRLtAAAv joined group: 6b128cba37df4dda9f2c68ae","service":"studysync-api","timestamp":"2026-12-04 18:21:08"}
+{"level":"info","message":"User disconnected: VAB2192peGOuo9OmAAAt","service":"studysync-api","timestamp":"2026-12-04 18:21:10"}
+{"level":"info","message":"User disconnected: pjCzU8JVrQVvYRLtAAAv","service":"studysync-api","timestamp":"2026-12-04 18:21:10"}
+{"level":"info","message":"User v-dq_0P9eZjO0uQYAAAz joined group: 6b128cba37df4dda9f2c68ae","service":"studysync-api","timestamp":"2026-12-04 18:21:10"}
+{"level":"info","message":"User OtZw6abdAdEUXgFcAAAx joined group: 6b128cba37df4dda9f2c68ae","service":"studysync-api","timestamp":"2026-12-04 18:21:10"}
+{"level":"info","message":"User disconnected: OtZw6abdAdEUXgFcAAAx","service":"studysync-api","timestamp":"2026-12-04 18:22:39"}
+{"level":"info","message":"User fkLCGTt9SS0TntIpAAA1 joined group: 6b128cba37df4dda9f2c68ae","service":"studysync-api","timestamp":"2026-12-04 18:22:40"}
+{"level":"info","message":"User disconnected: v-dq_0P9eZjO0uQYAAAz","service":"studysync-api","timestamp":"2026-12-04 18:22:40"}
+{"level":"info","message":"User ZPXp_YHKUu2G-cikAAA3 joined group: 6b128cba37df4dda9f2c68ae","service":"studysync-api","timestamp":"2026-12-04 18:22:41"}
+{"level":"info","message":"User fkLCGTt9SS0TntIpAAA1 joined notes room for: 6b128cba37df4dda9f2c68ae","service":"studysync-api","timestamp":"2026-12-04 18:22:42"}
+{"level":"info","message":"User fkLCGTt9SS0TntIpAAA1 joined notes room for: 6b128cba37df4dda9f2c68ae","service":"studysync-api","timestamp":"2026-12-04 18:22:42"}
+{"level":"info","message":"User disconnected: fkLCGTt9SS0TntIpAAA1","service":"studysync-api","timestamp":"2026-12-04 18:23:24"}
+{"level":"info","message":"User disconnected: ZPXp_YHKUu2G-cikAAA3","service":"studysync-api","timestamp":"2026-12-04 18:23:24"}
+{"level":"info","message":"User W0fMUWcZ1K2Kl8enAAA5 joined group: 6b128cba37df4dda9f2c68ae","service":"studysync-api","timestamp":"2026-12-04 18:23:25"}
+{"level":"info","message":"User WC9jLYvYvDGRBAHNAAA7 joined group: 6b128cba37df4dda9f2c68ae","service":"studysync-api","timestamp":"2026-12-04 18:23:25"}
+{"level":"info","message":"User disconnected: W0fMUWcZ1K2Kl8enAAA5","service":"studysync-api","timestamp":"2026-12-04 18:24:19"}
+{"level":"info","message":"User disconnected: WC9jLYvYvDGRBAHNAAA7","service":"studysync-api","timestamp":"2026-12-04 18:24:19"}
+{"level":"info","message":"User Xs9nUB7j155rmLZhAAA_ joined group: 6b128cba37df4dda9f2c68ae","service":"studysync-api","timestamp":"2026-12-04 18:24:20"}
+{"level":"info","message":"User orXD8Prh5G3GzmRZAAA9 joined group: 6b128cba37df4dda9f2c68ae","service":"studysync-api","timestamp":"2026-12-04 18:24:20"}
+{"level":"info","message":"User disconnected: orXD8Prh5G3GzmRZAAA9","service":"studysync-api","timestamp":"2026-12-04 18:24:50"}
+{"level":"info","message":"User disconnected: Xs9nUB7j155rmLZhAAA_","service":"studysync-api","timestamp":"2026-12-04 18:24:50"}
+{"level":"info","message":"User KoSSvuV1aU0Nzgk0AABD joined group: 6b128cba37df4dda9f2c68ae","service":"studysync-api","timestamp":"2026-12-04 18:24:51"}
+{"level":"info","message":"User UUIkgSC3_2g85ncuAABB joined group: 6b128cba37df4dda9f2c68ae","service":"studysync-api","timestamp":"2026-12-04 18:24:51"}
+{"level":"info","message":"User disconnected: UUIkgSC3_2g85ncuAABB","service":"studysync-api","timestamp":"2026-12-04 18:25:15"}
+{"level":"info","message":"User IA7OWMYyomlw0NpuAABF joined group: 6b128cba37df4dda9f2c68ae","service":"studysync-api","timestamp":"2026-12-04 18:26:37"}
+{"level":"info","message":"User disconnected: IA7OWMYyomlw0NpuAABF","service":"studysync-api","timestamp":"2026-12-04 18:32:59"}
+{"level":"info","message":"User xDhoIhhqMrn0m1dBAABH joined group: 6b128cba37df4dda9f2c68ae","service":"studysync-api","timestamp":"2026-12-04 18:33:06"}
+{"level":"info","message":"User disconnected: xDhoIhhqMrn0m1dBAABH","service":"studysync-api","timestamp":"2026-12-04 18:33:09"}
+{"level":"info","message":"Server running in development mode on port 5001","service":"studysync-api","timestamp":"2026-12-04 18:33:53"}
+{"level":"info","message":"User VGkLbcFUqrT0J_odAAAD joined group: 6b128cba37df4dda9f2c68ae","service":"studysync-api","timestamp":"2026-12-04 18:34:44"}
+{"level":"warn","message":"Whiteboard operation rejected for 6b128c9237df4dda9f2c68a7: Too many whiteboard edits. Please slow down.","service":"studysync-api","timestamp":"2026-12-04 18:35:04"}
+{"level":"warn","message":"Whiteboard operation rejected for 6b128c9237df4dda9f2c68a7: Too many whiteboard edits. Please slow down.","service":"studysync-api","timestamp":"2026-12-04 18:35:04"}
+{"level":"warn","message":"Whiteboard operation rejected for 6b128c9237df4dda9f2c68a7: Too many whiteboard edits. Please slow down.","service":"studysync-api","timestamp":"2026-12-04 18:35:04"}
+{"level":"warn","message":"Whiteboard operation rejected for 6b128c9237df4dda9f2c68a7: Too many whiteboard edits. Please slow down.","service":"studysync-api","timestamp":"2026-12-04 18:35:04"}
+{"level":"warn","message":"Whiteboard operation rejected for 6b128c9237df4dda9f2c68a7: Too many whiteboard edits. Please slow down.","service":"studysync-api","timestamp":"2026-12-04 18:35:04"}
+{"level":"warn","message":"Whiteboard operation rejected for 6b128c9237df4dda9f2c68a7: Too many whiteboard edits. Please slow down.","service":"studysync-api","timestamp":"2026-12-04 18:35:04"}
+{"level":"warn","message":"Whiteboard operation rejected for 6b128c9237df4dda9f2c68a7: Too many whiteboard edits. Please slow down.","service":"studysync-api","timestamp":"2026-12-04 18:35:04"}
+{"level":"warn","message":"Whiteboard operation rejected for 6b128c9237df4dda9f2c68a7: Too many whiteboard edits. Please slow down.","service":"studysync-api","timestamp":"2026-12-04 18:35:04"}
+{"level":"warn","message":"Whiteboard operation rejected for 6b128c9237df4dda9f2c68a7: Too many whiteboard edits. Please slow down.","service":"studysync-api","timestamp":"2026-12-04 18:35:04"}
+{"level":"warn","message":"Whiteboard operation rejected for 6b128c9237df4dda9f2c68a7: This element changed elsewhere. The latest board state has been synced.","service":"studysync-api","timestamp":"2026-12-04 18:35:04"}
+{"level":"warn","message":"Whiteboard operation rejected for 6b128c9237df4dda9f2c68a7: Invalid x value","service":"studysync-api","timestamp":"2026-12-04 18:37:41"}
+{"level":"info","message":"Message sent in group 6b128cba37df4dda9f2c68ae by 6b128c9237df4dda9f2c68a7","service":"studysync-api","timestamp":"2026-12-04 18:38:15"}
+{"level":"info","message":"User VGkLbcFUqrT0J_odAAAD joined notes room for: 6b128cba37df4dda9f2c68ae","service":"studysync-api","timestamp":"2026-12-04 18:38:19"}
+{"level":"info","message":"User VGkLbcFUqrT0J_odAAAD joined notes room for: 6b128cba37df4dda9f2c68ae","service":"studysync-api","timestamp":"2026-12-04 18:38:19"}
+{"level":"info","message":"Updating notes for group 6b128cba37df4dda9f2c68ae: <p>fsdff</p>...","service":"studysync-api","timestamp":"2026-12-04 18:38:23"}
+{"level":"warn","message":"Whiteboard operation rejected for 6b128c9237df4dda9f2c68a7: Invalid x value","service":"studysync-api","timestamp":"2026-12-04 18:38:25"}
+{"level":"warn","message":"Whiteboard operation rejected for 6b128c9237df4dda9f2c68a7: Invalid x value","service":"studysync-api","timestamp":"2026-12-04 18:40:50"}
+{"level":"info","message":"User disconnected: VGkLbcFUqrT0J_odAAAD","service":"studysync-api","timestamp":"2026-12-04 18:46:59"}
+{"level":"info","message":"User lGxcWqG7kpfavTH7AAAF joined group: 6b128cba37df4dda9f2c68ae","service":"studysync-api","timestamp":"2026-12-04 18:47:00"}
+{"level":"warn","message":"Whiteboard operation rejected for 6b128c9237df4dda9f2c68a7: Invalid x value","service":"studysync-api","timestamp":"2026-12-04 18:47:00"}
+{"level":"info","message":"User lGxcWqG7kpfavTH7AAAF joined notes room for: 6b128cba37df4dda9f2c68ae","service":"studysync-api","timestamp":"2026-12-04 18:47:09"}
+{"level":"info","message":"User lGxcWqG7kpfavTH7AAAF joined notes room for: 6b128cba37df4dda9f2c68ae","service":"studysync-api","timestamp":"2026-12-04 18:47:09"}
+{"level":"warn","message":"Whiteboard operation rejected for 6b128c9237df4dda9f2c68a7: Invalid x value","service":"studysync-api","timestamp":"2026-12-04 18:47:10"}
+{"level":"warn","message":"Whiteboard operation rejected for 6b128c9237df4dda9f2c68a7: Invalid x value","service":"studysync-api","timestamp":"2026-12-04 18:49:35"}
+{"level":"info","message":"User disconnected: lGxcWqG7kpfavTH7AAAF","service":"studysync-api","timestamp":"2026-12-04 18:50:06"}
+{"level":"info","message":"User NIcNISy87W2v_q6pAAAH joined group: 6b128cba37df4dda9f2c68ae","service":"studysync-api","timestamp":"2026-12-04 18:50:07"}
+{"level":"warn","message":"Whiteboard operation rejected for 6b128c9237df4dda9f2c68a7: Invalid x value","service":"studysync-api","timestamp":"2026-12-04 18:50:07"}
+{"level":"info","message":"User disconnected: lbbPia7qBLL5iwzKAAAB","service":"studysync-api","timestamp":"2026-12-04 18:54:42"}
+{"level":"info","message":"User disconnected: NIcNISy87W2v_q6pAAAH","service":"studysync-api","timestamp":"2026-12-04 18:54:42"}
+{"level":"info","message":"User h-B9wTpdA5V8bM_GAAAJ joined group: 6b128cba37df4dda9f2c68ae","service":"studysync-api","timestamp":"2026-12-04 18:56:06"}
+{"level":"warn","message":"Whiteboard operation rejected for 6b128c9237df4dda9f2c68a7: Invalid x value","service":"studysync-api","timestamp":"2026-12-04 18:56:06"}
+{"level":"info","message":"User disconnected: h-B9wTpdA5V8bM_GAAAJ","service":"studysync-api","timestamp":"2026-12-04 19:02:00"}
+{"level":"info","message":"User ttyYRDKXzD-pOBsZAAAL joined group: 6b128cba37df4dda9f2c68ae","service":"studysync-api","timestamp":"2026-12-04 19:02:01"}
+{"level":"info","message":"User disconnected: ttyYRDKXzD-pOBsZAAAL","service":"studysync-api","timestamp":"2026-12-04 19:02:28"}
+{"level":"info","message":"User hYoAHQp8jy0PM-lHAAAN joined group: 6b128cba37df4dda9f2c68ae","service":"studysync-api","timestamp":"2026-12-04 19:02:28"}
+{"level":"warn","message":"Whiteboard operation rejected for 6b128c9237df4dda9f2c68a7: Invalid x value","service":"studysync-api","timestamp":"2026-12-04 19:02:28"}
+{"level":"info","message":"User 2zU6Byo8kPZ-ROVqAAAP joined group: 6b128cba37df4dda9f2c68ae","service":"studysync-api","timestamp":"2026-12-04 19:25:09"}
+{"level":"info","message":"User hYoAHQp8jy0PM-lHAAAN joined notes room for: 6b128cba37df4dda9f2c68ae","service":"studysync-api","timestamp":"2026-12-04 19:27:33"}
+{"level":"info","message":"User hYoAHQp8jy0PM-lHAAAN joined notes room for: 6b128cba37df4dda9f2c68ae","service":"studysync-api","timestamp":"2026-12-04 19:27:33"}
+{"level":"warn","message":"Whiteboard operation rejected for 6b128c9237df4dda9f2c68a7: Invalid x value","service":"studysync-api","timestamp":"2026-12-04 19:27:42"}
+{"level":"warn","message":"Whiteboard operation rejected for 6b128c9237df4dda9f2c68a7: Invalid x value","service":"studysync-api","timestamp":"2026-12-04 19:27:47"}
+{"level":"warn","message":"Whiteboard operation rejected for 6b128c9237df4dda9f2c68a7: Invalid x value","service":"studysync-api","timestamp":"2026-12-04 19:29:19"}
+{"level":"warn","message":"Whiteboard operation rejected for 6b128c9237df4dda9f2c68a7: Invalid x value","service":"studysync-api","timestamp":"2026-12-04 19:32:08"}
+{"level":"warn","message":"Whiteboard operation rejected for 6b128c9237df4dda9f2c68a7: Invalid x value","service":"studysync-api","timestamp":"2026-12-04 19:34:20"}
+{"level":"warn","message":"Whiteboard operation rejected for 6b128c9237df4dda9f2c68a7: Invalid x value","service":"studysync-api","timestamp":"2026-12-04 19:35:32"}
+{"level":"warn","message":"Whiteboard operation rejected for 6b128c9237df4dda9f2c68a7: Invalid x value","service":"studysync-api","timestamp":"2026-12-04 19:35:45"}
+{"level":"info","message":"User disconnected: hYoAHQp8jy0PM-lHAAAN","service":"studysync-api","timestamp":"2026-12-04 19:43:20"}
+{"level":"info","message":"User fuNxvRzNAq0WRz7DAAAR joined group: 6b128cba37df4dda9f2c68ae","service":"studysync-api","timestamp":"2026-12-04 19:43:21"}
+{"level":"info","message":"User disconnected: 2zU6Byo8kPZ-ROVqAAAP","service":"studysync-api","timestamp":"2026-12-04 19:44:27"}
+{"level":"info","message":"User URUb3PV8Xx0_FZB-AAAT joined group: 6b128cba37df4dda9f2c68ae","service":"studysync-api","timestamp":"2026-12-04 19:44:27"}
+{"level":"info","message":"User disconnected: URUb3PV8Xx0_FZB-AAAT","service":"studysync-api","timestamp":"2026-12-04 19:45:36"}
+{"level":"info","message":"User 0aHhgtEWjEOBO-AaAAAV joined group: 6b128cba37df4dda9f2c68ae","service":"studysync-api","timestamp":"2026-12-04 19:45:37"}
+{"level":"info","message":"User disconnected: fuNxvRzNAq0WRz7DAAAR","service":"studysync-api","timestamp":"2026-12-04 19:49:15"}
+{"level":"info","message":"User THLGJgpXgWdDS9AzAAAX joined group: 6b128cba37df4dda9f2c68ae","service":"studysync-api","timestamp":"2026-12-04 19:49:16"}
+{"level":"info","message":"User disconnected: 0aHhgtEWjEOBO-AaAAAV","service":"studysync-api","timestamp":"2026-12-04 20:33:48"}
+{"level":"info","message":"User disconnected: THLGJgpXgWdDS9AzAAAX","service":"studysync-api","timestamp":"2026-12-04 20:33:49"}
+{"level":"info","message":"Server running in development mode on port 5001","service":"studysync-api","timestamp":"2026-12-05 12:50:29"}
+{"level":"info","message":"User logged in: sahil@gmail.com","service":"studysync-api","timestamp":"2026-12-05 12:50:49"}
+{"level":"info","message":"User W_dGPpvLITfH9eDSAAAB joined group: 6b128cba37df4dda9f2c68ae","service":"studysync-api","timestamp":"2026-12-05 12:50:55"}
+{"level":"info","message":"User W_dGPpvLITfH9eDSAAAB joined notes room for: 6b128cba37df4dda9f2c68ae","service":"studysync-api","timestamp":"2026-12-05 13:05:33"}
+{"level":"info","message":"User W_dGPpvLITfH9eDSAAAB joined notes room for: 6b128cba37df4dda9f2c68ae","service":"studysync-api","timestamp":"2026-12-05 13:05:33"}
+{"level":"info","message":"User disconnected: W_dGPpvLITfH9eDSAAAB","service":"studysync-api","timestamp":"2026-12-05 13:05:59"}
+{"level":"info","message":"User cXqiXn7dtI56EuTnAAAD joined group: 6b128cba37df4dda9f2c68ae","service":"studysync-api","timestamp":"2026-12-05 13:09:27"}

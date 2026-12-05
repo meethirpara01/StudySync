@@ -15,9 +15,10 @@ import ChatWindow from '../components/chat/ChatWindow';
 import AIAssistantPanel from '../components/ai/AIAssistantPanel';
 import NotesEditor from '../components/notes/NotesEditor';
 import socket from '../sockets/socketClient';
-import { Users, MessageSquare, Sparkles, FileText, Loader2, ArrowLeft, ChevronRight, UserPlus, Check, LogOut, Trash2 } from 'lucide-react';
+import { Users, MessageSquare, Sparkles, FileText, PenTool, Loader2, ArrowLeft, ChevronRight, UserPlus, Check, LogOut, Trash2 } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useTheme } from '../context/ThemeContext';
+import WhiteboardPanel from '../components/whiteboard/WhiteboardPanel';
 
 const GREEN = '#388250';
 
@@ -361,11 +362,14 @@ const GroupPage = () => {
   const tabs = [
     { id: 'chat', label: 'Discussions', icon: MessageSquare },
     { id: 'notes', label: 'Shared Notes', icon: FileText },
+    { id: 'whiteboard', label: 'Whiteboard', icon: PenTool },
     { id: 'ai', label: 'AI Assistant', icon: Sparkles },
   ];
 
+  const isWhiteboardFullscreen = activeTab === 'whiteboard';
+
   return (
-    <div className="w-full h-[calc(100dvh-4rem)] flex flex-col p-2.5 sm:p-4 md:p-8 lg:p-10 relative overflow-hidden">
+    <div className={`w-full flex flex-col overflow-hidden ${isWhiteboardFullscreen ? 'fixed inset-0 z-[100] h-dvh p-0' : 'relative h-[calc(100dvh-4rem)] p-2.5 sm:p-4 md:p-8 lg:p-10'}`}>
       {showLeaveModal && (
         <div className="absolute inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm">
           <motion.div
@@ -497,12 +501,12 @@ const GroupPage = () => {
       )}
 
       {/* Content */}
-      <div className="flex flex-col gap-3 sm:gap-6 flex-1 overflow-hidden min-h-0">
+      <div className={`flex flex-col ${isWhiteboardFullscreen ? 'gap-0' : 'gap-3 sm:gap-6'} flex-1 overflow-hidden min-h-0`}>
         {/* Header */}
         <motion.div
           initial={{ opacity: 0, y: -20 }}
           animate={{ opacity: 1, y: 0 }}
-          className="flex flex-col gap-3 p-3 sm:flex-row sm:items-center sm:justify-between sm:p-6 rounded-2xl border backdrop-blur-lg flex-shrink-0"
+          className={`${isWhiteboardFullscreen ? 'hidden' : 'flex'} flex-col gap-3 p-3 sm:flex-row sm:items-center sm:justify-between sm:p-6 rounded-2xl border backdrop-blur-lg flex-shrink-0`}
           style={{
             background: isDark ? 'rgba(255,255,255,0.03)' : '#FFFFFF',
             borderColor: isDark ? 'rgba(255,255,255,0.07)' : 'rgba(0,0,0,0.07)'
@@ -633,9 +637,9 @@ const GroupPage = () => {
         </motion.div>
 
         {/* Main Content */}
-        <div className="flex-1 flex gap-3 sm:gap-6 overflow-hidden min-h-0">
+        <div className={`flex-1 flex overflow-hidden min-h-0 ${isWhiteboardFullscreen ? 'gap-0' : 'gap-3 sm:gap-6'}`}>
           {/* Tab Buttons (Left Side - Desktop Only) */}
-          <div className="hidden lg:flex flex-col gap-3 flex-shrink-0">
+          <div className={`hidden lg:flex flex-col gap-3 flex-shrink-0 ${isWhiteboardFullscreen ? '!hidden' : ''}`}>
             {tabs.map((tab) => {
               const Icon = tab.icon;
               const isActive = activeTab === tab.id;
@@ -664,14 +668,14 @@ const GroupPage = () => {
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            className="flex-1 rounded-xl sm:rounded-2xl border overflow-hidden backdrop-blur-lg relative min-h-0 flex flex-col"
+            className={`${isWhiteboardFullscreen ? 'fixed inset-0 z-[100] flex' : 'relative flex-1 rounded-xl sm:rounded-2xl border'} overflow-hidden backdrop-blur-lg min-h-0 flex-col`}
             style={{
               background: isDark ? 'rgba(255,255,255,0.03)' : '#FFFFFF',
               borderColor: isDark ? 'rgba(255,255,255,0.07)' : 'rgba(0,0,0,0.07)'
             }}
           >
             {/* Mobile Tab Selector (Hidden on Desktop) */}
-            <div className="lg:hidden flex gap-2 p-2 sm:p-3 sm:px-4 border-b relative z-50" style={{ borderColor: isDark ? 'rgba(255,255,255,0.07)' : 'rgba(0,0,0,0.07)' }}>
+            <div className={`${isWhiteboardFullscreen ? 'hidden' : 'flex'} lg:hidden gap-2 p-2 sm:p-3 sm:px-4 border-b relative z-50`} style={{ borderColor: isDark ? 'rgba(255,255,255,0.07)' : 'rgba(0,0,0,0.07)' }}>
               {tabs.map((tab) => {
                 const Icon = tab.icon;
                 const isActive = activeTab === tab.id;
@@ -734,6 +738,22 @@ const GroupPage = () => {
                   className="absolute lg:static inset-0 top-12 lg:inset-auto lg:top-auto w-full lg:h-auto flex-1 flex flex-col overflow-hidden min-h-0"
                 >
                   <AIAssistantPanel groupId={id} />
+                </motion.div>
+              )}
+              {activeTab === 'whiteboard' && (
+                <motion.div
+                  key="whiteboard"
+                  initial={{ opacity: 0, x: 20 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  exit={{ opacity: 0, x: -20 }}
+                  transition={{ duration: 0.3 }}
+                  className="relative w-full flex-1 flex flex-col overflow-hidden min-h-0"
+                >
+                  <WhiteboardPanel
+                    groupId={id}
+                    groupName={currentGroup.name}
+                    onBack={() => setActiveTab('chat')}
+                  />
                 </motion.div>
               )}
             </AnimatePresence>
