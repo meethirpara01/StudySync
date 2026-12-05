@@ -53,7 +53,8 @@ const AIAssistantPanel = ({ groupId }) => {
       </div>
 
       {/* Responses Area */}
-      <div className={`flex-1 min-h-0 overflow-y-auto px-3 sm:px-6 md:px-8 py-3 sm:py-5 md:py-6 space-y-3 sm:space-y-4 md:space-y-5 scrollbar-thin ${isDark ? 'scrollbar-thumb-gray-700' : 'scrollbar-thumb-gray-200'} scrollbar-track-transparent`}>
+      <div className={`flex-1 min-h-0 overflow-y-auto px-3 sm:px-6 md:px-8 py-3 sm:py-5 md:py-6 scrollbar-thin ${isDark ? 'scrollbar-thumb-gray-700' : 'scrollbar-thumb-gray-200'} scrollbar-track-transparent`}>
+        <div className="mx-auto flex min-h-full w-full max-w-[820px] flex-col space-y-3 sm:space-y-4 md:space-y-5">
         {aiResponses.length > 0 ? (
           <AnimatePresence mode="popLayout" initial={false}>
             {aiResponses.map((res, index) => (
@@ -109,7 +110,7 @@ const AIAssistantPanel = ({ groupId }) => {
             ))}
           </AnimatePresence>
         ) : (
-          <div className="flex flex-col items-center justify-center h-full text-center space-y-5 sm:space-y-8 max-w-sm mx-auto px-2">
+          <div className="flex flex-1 flex-col items-center justify-center text-center space-y-5 sm:space-y-8 max-w-sm mx-auto px-2">
             <div className="relative">
               <div className="absolute -inset-4 bg-amber-100/50 rounded-full blur-2xl animate-pulse" />
               <div className={`relative ${isDark ? 'bg-amber-900/30' : 'bg-amber-50'} p-5 sm:p-8 rounded-[2rem] sm:rounded-[3rem] text-amber-400 shadow-xl shadow-amber-500/10`}>
@@ -154,11 +155,12 @@ const AIAssistantPanel = ({ groupId }) => {
         )}
         
         <div ref={scrollRef} />
+        </div>
       </div>
 
       {/* AI Input Area */}
       <div className={`p-4 sm:p-5 md:p-6 border-t ${isDark ? 'border-gray-700 bg-[#0F0F0F]' : 'border-gray-100 bg-white'}`}>
-        <form onSubmit={onAsk} className={`relative flex items-center gap-2 sm:gap-3 ${isDark ? 'bg-gray-800/40 border-gray-700' : 'bg-gray-50 border-gray-200'} p-2 sm:p-3 rounded-lg md:rounded-2xl border focus-within:ring-2 focus-within:ring-amber-500/20 focus-within:border-amber-500/30 transition-all`}>
+        <form onSubmit={onAsk} className={`relative mx-auto flex w-full max-w-[820px] items-center gap-2 sm:gap-3 ${isDark ? 'bg-gray-800/40 border-gray-700' : 'bg-gray-50 border-gray-200'} p-2 sm:p-3 rounded-lg md:rounded-2xl border focus-within:ring-2 focus-within:ring-amber-500/20 focus-within:border-amber-500/30 transition-all`}>
           <div className={`${isDark ? 'bg-amber-900/40' : 'bg-amber-50'} p-2 rounded-lg text-amber-500 flex-shrink-0`}>
             <Wand2 className="w-4 h-4" />
           </div>

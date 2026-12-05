@@ -93,13 +93,14 @@ const ChatWindow = ({ groupId }) => {
 
       {/* Messages Area */}
       <div 
-        className={`flex-1 overflow-y-auto px-4 sm:px-6 py-4 sm:py-6 space-y-3 sm:space-y-4 scrollbar-thin ${isDark ? 'scrollbar-thumb-gray-700' : 'scrollbar-thumb-gray-300'} scrollbar-track-transparent`}
+        className={`flex-1 overflow-y-auto px-4 sm:px-6 py-4 sm:py-6 scrollbar-thin ${isDark ? 'scrollbar-thumb-gray-700' : 'scrollbar-thumb-gray-300'} scrollbar-track-transparent`}
         style={{
           scrollbarWidth: 'thin'
         }}
       >
+        <div className="mx-auto flex min-h-full w-full max-w-[820px] flex-col space-y-3 sm:space-y-4">
         {isLoading ? (
-          <div className={`flex flex-col justify-center items-center h-full gap-3 sm:gap-4 ${isDark ? 'text-gray-400' : 'text-gray-500'}`}>
+          <div className={`flex flex-1 flex-col justify-center items-center gap-3 sm:gap-4 ${isDark ? 'text-gray-400' : 'text-gray-500'}`}>
             <Loader2 className="w-6 sm:w-8 h-6 sm:h-8 animate-spin" style={{ color: '#388250' }} />
             <p className="font-semibold text-xs sm:text-sm">Loading...</p>
           </div>
@@ -116,7 +117,7 @@ const ChatWindow = ({ groupId }) => {
             ))}
           </AnimatePresence>
         ) : (
-          <div className={`flex flex-col items-center justify-center h-full text-center space-y-3 max-w-xs mx-auto`}>
+          <div className="flex flex-1 flex-col items-center justify-center text-center space-y-3 max-w-xs mx-auto">
             <div
               className={`p-4 sm:p-6 rounded-lg ${isDark ? 'bg-green-900/20' : 'bg-green-100/50'}`}
               style={{
@@ -151,13 +152,16 @@ const ChatWindow = ({ groupId }) => {
         )}
         
         <div ref={messagesEndRef} />
+        </div>
       </div>
 
       {/* Chat Input */}
       <div
         className={`p-4 sm:p-6 ${isDark ? 'bg-[#0F0F0F]' : 'bg-white'}`}
       >
-        <ChatInput groupId={groupId} />
+        <div className="mx-auto w-full max-w-[820px]">
+          <ChatInput groupId={groupId} />
+        </div>
       </div>
     </div>
   );
