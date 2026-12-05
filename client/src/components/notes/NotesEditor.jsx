@@ -4,7 +4,7 @@ import ReactQuill from 'react-quill-new';
 import 'react-quill-new/dist/quill.snow.css';
 import socket from '../../sockets/socketClient';
 import aiService from '../../services/aiService';
-import { FileText, Save, Share2, History, Loader2, Wand2, ShieldCheck, Sparkles, X, Clock, User, Copy, Check, AlertCircle } from 'lucide-react';
+import { FileText, Save, Share2, History, Loader2, Wand2, Sparkles, X, Clock, User, Copy, Check, AlertCircle } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { format } from 'date-fns';
 import ReactMarkdown from 'react-markdown';
@@ -203,7 +203,7 @@ const NotesEditor = ({ groupId }) => {
         <div className="flex items-center gap-3">
           <button 
             onClick={() => setShowHistory(true)}
-            className={`flex items-center gap-2 ${isDark ? 'bg-gray-800 text-gray-300 border-gray-700 hover:bg-gray-700' : 'bg-white text-gray-600 border-gray-200 hover:bg-gray-50'} border px-6 py-3 rounded-2xl font-bold text-sm transition-all active:scale-95 shadow-sm`}
+            className={`flex items-center gap-2 ${isDark ? 'bg-[#141414] text-white border-white/10 hover:bg-white/10' : 'bg-white text-gray-600 border-gray-200 hover:bg-gray-50'} border px-6 py-3 rounded-2xl font-bold text-sm transition-all active:scale-95 shadow-sm`}
           >
             <History className="w-5 h-5" />
             <span>History</span>
@@ -229,17 +229,11 @@ const NotesEditor = ({ groupId }) => {
       </div>
 
       {/* Editor Container */}
-      <div className={`flex-1 ${isDark ? 'bg-[#1a1a1a] border-gray-700' : 'bg-white border-gray-100'} rounded-2xl border shadow-sm/50 overflow-hidden flex flex-col group relative min-h-0`}>
-        <div className="absolute top-0 right-0 p-6 z-10 opacity-0 group-hover:opacity-100 transition-opacity">
-          <div className="bg-blue-50 px-4 py-2 rounded-xl text-primary font-bold text-xs border border-blue-100 flex items-center gap-2 shadow-sm">
-            <ShieldCheck className="w-4 h-4" />
-            <span>Cloud Sync Active</span>
-          </div>
-        </div>
-        
-        <div className={`flex-1 flex flex-col min-h-0 w-full overflow-scroll ${isDark ? 'dark-quill' : ''}`}>
+      <div className={`flex-1 ${isDark ? 'bg-[#1a1a1a]' : 'bg-white'} rounded-2xl overflow-hidden flex flex-col group relative min-h-0`}>
+        <div className={`flex-1 flex flex-col min-h-0 min-w-0 w-full overflow-hidden ${isDark ? 'dark-quill' : ''}`}>
           <ReactQuill
             ref={quillRef}
+            className="flex flex-1 flex-col min-h-0 min-w-0"
             theme="snow"
             value={content}
             onChange={handleChange}
@@ -266,20 +260,20 @@ const NotesEditor = ({ groupId }) => {
               animate={{ x: 0 }}
               exit={{ x: '100%' }}
               transition={{ type: 'spring', damping: 25, stiffness: 200 }}
-              className={`absolute top-0 right-0 h-full w-full sm:w-80 max-w-xs ${isDark ? 'bg-[#1a1a1a] border-gray-700' : 'bg-white border-gray-100'} shadow-2xl z-50 border-l flex flex-col`}
+              className={`absolute top-0 right-0 h-full w-full sm:w-80 max-w-xs ${isDark ? 'bg-[#1a1a1a] border-white/10' : 'bg-white border-gray-100'} shadow-2xl z-50 border-l flex flex-col`}
             >
-              <div className={`p-6 border-b ${isDark ? 'border-gray-700 bg-[#0F0F0F]' : 'border-gray-100'} flex items-center justify-between`}>
+              <div className={`p-6 border-b ${isDark ? 'border-white/10 bg-[#0F0F0F]' : 'border-gray-100'} flex items-center justify-between`}>
                 <div className="flex items-center gap-3">
-                  <div className={`${isDark ? 'bg-gray-800 text-gray-500' : 'bg-gray-100 text-gray-600'} p-2 rounded-xl`}>
+                  <div className={`${isDark ? 'bg-[#141414] text-white' : 'bg-gray-100 text-black'} p-2 rounded-xl`}>
                     <History className="w-5 h-5" />
                   </div>
                   <h4 className={`font-black ${isDark ? 'text-white' : 'text-gray-900'} uppercase tracking-tight`}>Note History</h4>
                 </div>
                 <button 
                   onClick={() => setShowHistory(false)}
-                  className="p-2 hover:bg-gray-100 rounded-xl transition-colors"
+                  className={`p-2 ${isDark ? 'hover:bg-white/10' : 'hover:bg-gray-100'} rounded-xl transition-colors`}
                 >
-                  <X className="w-5 h-5 text-gray-400" />
+                  <X className={`w-5 h-5 ${isDark ? 'text-white' : 'text-black'}`} />
                 </button>
               </div>
 
@@ -288,32 +282,32 @@ const NotesEditor = ({ groupId }) => {
                   [...noteHistory].reverse().map((version, idx) => (
                     <div 
                       key={idx}
-                      className={`p-4 rounded-2xl border ${isDark ? 'border-gray-700 bg-gray-800/50 hover:bg-gray-800 hover:shadow-lg' : 'border-gray-100 bg-gray-50/50 hover:bg-white hover:shadow-md'} transition-all group cursor-pointer`}
+                      className={`p-4 rounded-2xl border ${isDark ? 'border-white/10 bg-[#141414] hover:bg-[#202020] hover:shadow-lg' : 'border-gray-100 bg-gray-50/50 hover:bg-white hover:shadow-md'} transition-all group cursor-pointer`}
                       onClick={() => restoreVersion(version.content)}
                     >
                       <div className="flex items-center gap-3 mb-2">
-                        <div className="w-8 h-8 rounded-lg bg-primary/10 text-primary flex items-center justify-center font-bold text-xs">
+                        <div className={`w-8 h-8 rounded-lg ${isDark ? 'bg-white/10 text-white' : 'bg-gray-100 text-black'} flex items-center justify-center font-bold text-xs`}>
                           {version.updatedBy?.name?.charAt(0) || <User className="w-4 h-4" />}
                         </div>
                         <div>
                           <p className={`text-sm font-bold ${isDark ? 'text-white' : 'text-gray-900'}`}>{version.updatedBy?.name || 'Unknown'}</p>
-                          <div className={`flex items-center gap-1 text-[10px] ${isDark ? 'text-gray-400' : 'text-gray-400'} font-bold uppercase`}>
+                          <div className={`flex items-center gap-1 text-[10px] ${isDark ? 'text-white/60' : 'text-gray-500'} font-bold uppercase`}>
                             <Clock className="w-3 h-3" />
                             <span>{format(new Date(version.updatedAt), 'MMM d, h:mm a')}</span>
                           </div>
                         </div>
                       </div>
-                      <p className={`text-xs ${isDark ? 'text-gray-400' : 'text-gray-500'} line-clamp-2 font-medium italic`}>
+                      <p className={`text-xs ${isDark ? 'text-white/65' : 'text-gray-500'} line-clamp-2 font-medium italic`}>
                         "{version.content.replace(/<[^>]*>/g, '').substring(0, 100)}..."
                       </p>
-                      <button className={`mt-3 w-full py-2 ${isDark ? 'bg-gray-800 text-emerald-400 border-emerald-800/50 hover:bg-emerald-600 hover:text-white' : 'bg-white text-primary border-primary/20 hover:bg-primary hover:text-white'} border rounded-xl text-xs font-bold uppercase tracking-widest opacity-0 group-hover:opacity-100 transition-opacity`}>
+                      <button className={`mt-3 w-full py-2 ${isDark ? 'bg-white/5 text-emerald-300 border-white/10 hover:bg-[#388250] hover:text-white' : 'bg-white text-primary border-primary/20 hover:bg-primary hover:text-white'} border rounded-xl text-xs font-bold uppercase tracking-widest opacity-0 group-hover:opacity-100 transition-opacity`}>
                         Restore This Version
                       </button>
                     </div>
                   ))
                 ) : (
                   <div className="flex flex-col items-center justify-center h-full text-center p-6 space-y-4">
-                    <div className="bg-gray-50 p-6 rounded-[2rem] text-gray-200">
+                    <div className={`${isDark ? 'bg-[#141414] text-white/70' : 'bg-gray-50 text-gray-400'} p-6 rounded-[2rem]`}>
                       <Clock className="w-12 h-12" />
                     </div>
                     <p className="text-gray-400 font-bold text-sm uppercase tracking-widest">No history recorded yet</p>
@@ -456,6 +450,10 @@ const NotesEditor = ({ groupId }) => {
         }
         
         .ql-toolbar.ql-snow {
+          display: flex !important;
+          flex-wrap: wrap !important;
+          align-items: center !important;
+          gap: 0.25rem 0.5rem !important;
           border: none !important;
           border-bottom: 1px solid #e5e7eb !important;
           padding: 0.75rem 1rem !important;
@@ -516,6 +514,21 @@ const NotesEditor = ({ groupId }) => {
           align-items: center !important;
           font-size: 14px !important;
         }
+
+        .ql-snow .ql-picker-options {
+          background: #ffffff !important;
+          border: 1px solid #d1d5db !important;
+          box-shadow: 0 8px 24px rgba(0, 0, 0, 0.16) !important;
+        }
+
+        .ql-snow .ql-picker-item {
+          color: #111827 !important;
+        }
+
+        .ql-snow .ql-picker-item:hover,
+        .ql-snow .ql-picker-item.ql-selected {
+          color: #388250 !important;
+        }
         
         .ql-snow.ql-toolbar button:hover .ql-stroke,
         .ql-snow.ql-toolbar button:hover .ql-fill {
@@ -530,7 +543,7 @@ const NotesEditor = ({ groupId }) => {
         }
 
         .ql-toolbar.ql-snow .ql-formats {
-          margin-right: 1.5rem !important;
+          margin-right: 0.25rem !important;
         }
 
         .ql-toolbar.ql-snow .ql-stroke {
@@ -585,6 +598,20 @@ const NotesEditor = ({ groupId }) => {
 
         .dark-quill .ql-toolbar.ql-snow .ql-picker {
           color: #f9fafb !important;
+        }
+
+        .dark-quill .ql-snow .ql-picker-options {
+          background: #1a1a1a !important;
+          border-color: #4b5563 !important;
+        }
+
+        .dark-quill .ql-snow .ql-picker-item {
+          color: #f9fafb !important;
+        }
+
+        .dark-quill .ql-snow .ql-picker-item:hover,
+        .dark-quill .ql-snow .ql-picker-item.ql-selected {
+          color: #7bc98f !important;
         }
 
         .dark-quill .ql-toolbar.ql-snow button:hover .ql-stroke,
