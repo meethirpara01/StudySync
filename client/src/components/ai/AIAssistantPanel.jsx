@@ -13,6 +13,7 @@ const AIAssistantPanel = ({ groupId }) => {
   const dispatch = useDispatch();
   const { aiResponses, isLoading, isError, message } = useSelector((state) => state.ai);
   const scrollRef = useRef(null);
+  const promptInputRef = useRef(null);
 
   const scrollToBottom = () => {
     scrollRef.current?.scrollIntoView({ behavior: 'smooth' });
@@ -22,6 +23,14 @@ const AIAssistantPanel = ({ groupId }) => {
     scrollToBottom();
   }, [aiResponses]);
 
+  useEffect(() => {
+    const promptInput = promptInputRef.current;
+    if (!promptInput) return;
+
+    promptInput.style.height = 'auto';
+    promptInput.style.height = `${Math.min(promptInput.scrollHeight, 128)}px`;
+  }, [prompt]);
+
   const onAsk = (e) => {
     e.preventDefault();
     if (!prompt.trim()) return;
@@ -30,10 +39,17 @@ const AIAssistantPanel = ({ groupId }) => {
     setPrompt('');
   };
 
+  const onPromptKeyDown = (e) => {
+    if (e.key === 'Enter' && !e.shiftKey) {
+      e.preventDefault();
+      e.currentTarget.form?.requestSubmit();
+    }
+  };
+
   return (
     <div className={`flex flex-col h-full min-h-0 ${isDark ? 'bg-[#1a1a1a]' : 'bg-white'} relative overflow-hidden`}>
       {/* AI Header */}
-      <div className={`px-4 sm:px-6 md:px-8 py-3 sm:py-4 md:py-5 border-b ${isDark ? 'border-gray-700 bg-[#0F0F0F]' : 'border-gray-100 bg-white'} flex items-center justify-between sticky top-0 z-10 shadow-sm/50 backdrop-blur-md`}>
+      <div className={`px-4 sm:px-6 md:px-8 py-3 sm:py-4 md:py-5 ${isDark ? 'bg-[#0F0F0F]' : 'bg-white'} flex items-center justify-between sticky top-0 z-10 backdrop-blur-md`}>
         <div className="flex items-center gap-2 sm:gap-3 md:gap-4 min-w-0">
           <div className={`${isDark ? 'bg-amber-900/40' : 'bg-amber-50'} p-2 sm:p-2.5 rounded-lg text-amber-500 flex-shrink-0`}>
             <Sparkles className="w-4 sm:w-5 h-4 sm:h-5" />
@@ -159,24 +175,28 @@ const AIAssistantPanel = ({ groupId }) => {
       </div>
 
       {/* AI Input Area */}
-      <div className={`p-4 sm:p-5 md:p-6 border-t ${isDark ? 'border-gray-700 bg-[#0F0F0F]' : 'border-gray-100 bg-white'}`}>
-        <form onSubmit={onAsk} className={`relative mx-auto flex w-full max-w-[820px] items-center gap-2 sm:gap-3 ${isDark ? 'bg-gray-800/40 border-gray-700' : 'bg-gray-50 border-gray-200'} p-2 sm:p-3 rounded-lg md:rounded-2xl border focus-within:ring-2 focus-within:ring-amber-500/20 focus-within:border-amber-500/30 transition-all`}>
-          <div className={`${isDark ? 'bg-amber-900/40' : 'bg-amber-50'} p-2 rounded-lg text-amber-500 flex-shrink-0`}>
+      <div className="p-4 sm:p-6">
+        <form onSubmit={onAsk} className={`relative mx-auto flex w-full max-w-[820px] items-center gap-1.5 sm:gap-3 p-2 sm:p-2.5 rounded-2xl border focus-within:ring-2 transition-all duration-200 ${isDark ? 'bg-[#141414] border-white/10 hover:border-white/20 focus-within:border-white/40 focus-within:ring-white/15 focus-within:shadow-[0_0_10px_rgba(255,255,255,0.14)]' : 'bg-white border-gray-200 hover:border-gray-300 focus-within:border-black/40 focus-within:ring-black/10 focus-within:shadow-[0_0_10px_rgba(0,0,0,0.14)]'}`}>
+          <div className={`shrink-0 p-2 rounded-lg ${isDark ? 'text-white' : 'text-black'}`}>
             <Wand2 className="w-4 h-4" />
           </div>
-          <input
-            type="text"
+          <textarea
+            ref={promptInputRef}
+            rows={1}
             value={prompt}
             onChange={(e) => setPrompt(e.target.value)}
+            onKeyDown={onPromptKeyDown}
             placeholder="Ask AI..."
-            className={`flex-1 bg-transparent border-none focus:outline-none focus:ring-0 ${isDark ? 'text-white' : 'text-gray-900'} font-medium py-2 sm:py-3 text-sm ${isDark ? 'placeholder:text-gray-500' : 'placeholder:text-gray-400'}`}
+            aria-label="Ask the AI study assistant"
+            className={`min-w-0 min-h-10 max-h-32 flex-1 resize-none overflow-y-auto bg-transparent border-none focus:outline-none focus:ring-0 font-medium py-2.5 ${isDark ? 'text-white placeholder:text-white/60' : 'text-black placeholder:text-black/60'} placeholder:font-medium`}
           />
           <button
             type="submit"
             disabled={isLoading || !prompt.trim()}
-            className="bg-amber-500 hover:bg-amber-600 disabled:bg-amber-500/50 text-white p-2 rounded-lg font-bold transition-all active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center flex-shrink-0"
+            aria-label="Send prompt"
+            className="shrink-0 bg-[#388250] text-white p-2.5 rounded-xl font-bold hover:bg-[#2f7045] transition-all duration-200 shadow-sm active:scale-95 disabled:opacity-40 disabled:cursor-not-allowed disabled:active:scale-100 flex items-center justify-center"
           >
-            <Send className="w-4 h-4" />
+            {isLoading ? <Loader2 className="w-4 h-4 animate-spin" /> : <Send className="w-4 h-4" />}
           </button>
         </form>
       </div>

@@ -171,7 +171,7 @@ const NotesEditor = ({ groupId }) => {
   return (
     <div className={`flex flex-col h-full w-full ${isDark ? 'bg-[#1a1a1a]' : 'bg-white'} relative overflow-hidden p-0 min-h-0`}>
       {/* Editor Header */}
-      <div className={`flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4 px-4 sm:px-6 md:px-8 py-3 sm:py-4 border-b ${isDark ? 'border-gray-700 bg-[#0F0F0F]' : 'border-gray-100 bg-white'} shadow-sm`}>
+      <div className={`flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4 px-4 sm:px-6 md:px-8 py-3 sm:py-4 ${isDark ? 'bg-[#0F0F0F]' : 'bg-white'}`}>
         <div className="flex items-center gap-2 sm:gap-3 min-w-0">
           <div className={`${isDark ? 'bg-emerald-900/40' : 'bg-emerald-50'} p-2 sm:p-2.5 rounded-lg text-emerald-500 flex-shrink-0`}>
             <FileText className="w-4 sm:w-5 h-4 sm:h-5" />
@@ -229,7 +229,7 @@ const NotesEditor = ({ groupId }) => {
       </div>
 
       {/* Editor Container */}
-      <div className={`flex-1 ${isDark ? 'bg-[#0F0F0F] border-gray-700' : 'bg-white border-gray-100'} rounded-2xl border shadow-sm/50 overflow-hidden flex flex-col group relative min-h-0`}>
+      <div className={`flex-1 ${isDark ? 'bg-[#1a1a1a] border-gray-700' : 'bg-white border-gray-100'} rounded-2xl border shadow-sm/50 overflow-hidden flex flex-col group relative min-h-0`}>
         <div className="absolute top-0 right-0 p-6 z-10 opacity-0 group-hover:opacity-100 transition-opacity">
           <div className="bg-blue-50 px-4 py-2 rounded-xl text-primary font-bold text-xs border border-blue-100 flex items-center gap-2 shadow-sm">
             <ShieldCheck className="w-4 h-4" />
@@ -442,6 +442,7 @@ const NotesEditor = ({ groupId }) => {
         /* Light Mode (Default) */
         .ql-container.ql-snow {
           border: none !important;
+          background: #ffffff !important;
           font-family: 'Inter', sans-serif !important;
           font-size: 1rem !important;
           flex: 1 !important;
@@ -457,7 +458,7 @@ const NotesEditor = ({ groupId }) => {
         .ql-toolbar.ql-snow {
           border: none !important;
           border-bottom: 1px solid #e5e7eb !important;
-          padding: 1.5rem 2rem !important;
+          padding: 0.75rem 1rem !important;
           background: #ffffff !important;
           position: sticky !important;
           top: 0 !important;
@@ -485,29 +486,47 @@ const NotesEditor = ({ groupId }) => {
         }
         
         .ql-snow .ql-stroke {
-          stroke: #9ca3af !important;
+          stroke: #111827 !important;
           stroke-width: 2px !important;
         }
         
         .ql-snow .ql-fill {
-          fill: #9ca3af !important;
+          fill: #111827 !important;
         }
         
         .ql-snow .ql-picker {
-          color: #9ca3af !important;
+          color: #111827 !important;
           font-weight: 600 !important;
+        }
+
+        .ql-toolbar.ql-snow button {
+          width: 32px !important;
+          height: 32px !important;
+          padding: 6px !important;
+        }
+
+        .ql-toolbar.ql-snow button svg {
+          width: 20px !important;
+          height: 20px !important;
+        }
+
+        .ql-toolbar.ql-snow .ql-picker-label {
+          min-height: 32px !important;
+          display: flex !important;
+          align-items: center !important;
+          font-size: 14px !important;
         }
         
         .ql-snow.ql-toolbar button:hover .ql-stroke,
         .ql-snow.ql-toolbar button:hover .ql-fill {
-          stroke: #3b82f6 !important;
-          fill: #3b82f6 !important;
+          stroke: #388250 !important;
+          fill: #388250 !important;
         }
         
         .ql-snow.ql-toolbar button.ql-active .ql-stroke,
         .ql-snow.ql-toolbar button.ql-active .ql-fill {
-          stroke: #3b82f6 !important;
-          fill: #3b82f6 !important;
+          stroke: #388250 !important;
+          fill: #388250 !important;
         }
 
         .ql-toolbar.ql-snow .ql-formats {
@@ -515,24 +534,24 @@ const NotesEditor = ({ groupId }) => {
         }
 
         .ql-toolbar.ql-snow .ql-stroke {
-          stroke: #d1d5db !important;
+          stroke: #111827 !important;
         }
 
         .ql-toolbar.ql-snow .ql-fill {
-          fill: #d1d5db !important;
+          fill: #111827 !important;
         }
 
         .ql-toolbar.ql-snow button.ql-active .ql-stroke {
-          stroke: #3b82f6 !important;
+          stroke: #388250 !important;
         }
 
         .ql-toolbar.ql-snow button.ql-active .ql-fill {
-          fill: #3b82f6 !important;
+          fill: #388250 !important;
         }
 
         /* Dark Mode */
         .dark-quill .ql-container.ql-snow {
-          background: #0f0f0f !important;
+          background: #1a1a1a !important;
           color: #f3f4f6 !important;
           height: 100% !important;
           max-height: 100% !important;
@@ -540,14 +559,14 @@ const NotesEditor = ({ groupId }) => {
         }
 
         .dark-quill .ql-toolbar.ql-snow {
-          background: #1a1a1a !important;
+          background: #0f0f0f !important;
           border-bottom-color: #404040 !important;
           width: 100% !important;
           box-sizing: border-box !important;
         }
 
         .dark-quill .ql-editor {
-          background: #0f0f0f !important;
+          background: #1a1a1a !important;
           color: #f3f4f6 !important;
           width: 100% !important;
         }
@@ -557,29 +576,29 @@ const NotesEditor = ({ groupId }) => {
         }
 
         .dark-quill .ql-toolbar.ql-snow .ql-stroke {
-          stroke: #9ca3af !important;
+          stroke: #f9fafb !important;
         }
 
         .dark-quill .ql-toolbar.ql-snow .ql-fill {
-          fill: #9ca3af !important;
+          fill: #f9fafb !important;
         }
 
         .dark-quill .ql-toolbar.ql-snow .ql-picker {
-          color: #9ca3af !important;
+          color: #f9fafb !important;
         }
 
         .dark-quill .ql-toolbar.ql-snow button:hover .ql-stroke,
         .dark-quill .ql-toolbar.ql-snow button:hover .ql-fill,
         .dark-quill .ql-toolbar.ql-snow button.ql-active .ql-stroke,
         .dark-quill .ql-toolbar.ql-snow button.ql-active .ql-fill {
-          stroke: #3b82f6 !important;
-          fill: #3b82f6 !important;
+          stroke: #388250 !important;
+          fill: #388250 !important;
         }
 
         .dark-quill .ql-snow.ql-toolbar button:hover .ql-stroke,
         .dark-quill .ql-snow.ql-toolbar button:hover .ql-fill {
-          stroke: #3b82f6 !important;
-          fill: #3b82f6 !important;
+          stroke: #388250 !important;
+          fill: #388250 !important;
         }
 
         /* Scrollbar Styling */
