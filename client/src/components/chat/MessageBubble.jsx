@@ -66,7 +66,7 @@ const MessageBubble = ({ message, isOwn, onReaction, currentUser }) => {
         {/* Avatar */}
         <div 
           className={`w-12 h-12 rounded-2xl flex-shrink-0 flex items-center justify-center font-black text-lg shadow-sm transition-transform group-hover:scale-110 ${
-            isAI ? 'bg-amber-500 text-white' : isOwn ? 'bg-primary text-white' : isDark ? 'bg-gray-700 text-gray-200' : 'bg-gray-100 text-gray-600'
+            isAI ? 'bg-amber-500 text-white' : isOwn ? 'bg-[var(--color-primary-background)] text-white' : isDark ? 'bg-gray-700 text-gray-200' : 'bg-gray-100 text-gray-600'
           }`}
         >
           {isAI ? <Sparkles className="w-6 h-6" /> : message.sender?.name?.charAt(0) || <User className="w-6 h-6" />}

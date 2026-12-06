@@ -173,7 +173,7 @@ const NotesEditor = ({ groupId }) => {
       {/* Editor Header */}
       <div className={`flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4 px-4 sm:px-6 md:px-8 py-3 sm:py-4 ${isDark ? 'bg-[#0F0F0F]' : 'bg-white'}`}>
         <div className="flex items-center gap-2 sm:gap-3 min-w-0">
-          <div className={`${isDark ? 'bg-emerald-900/40' : 'bg-emerald-50'} p-2 sm:p-2.5 rounded-lg text-emerald-500 flex-shrink-0`}>
+          <div className={`${isDark ? 'bg-white/5' : 'bg-gray-100'} p-2 sm:p-2.5 rounded-lg text-primary flex-shrink-0`}>
             <FileText className="w-4 sm:w-5 h-4 sm:h-5" />
           </div>
           <div className="min-w-0">
@@ -189,7 +189,7 @@ const NotesEditor = ({ groupId }) => {
                     initial={{ opacity: 0, x: -10 }}
                     animate={{ opacity: 1, x: 0 }}
                     exit={{ opacity: 0, x: 10 }}
-                    className={`flex items-center gap-1.5 text-xs font-bold ${isDark ? 'text-green-400 bg-green-900/30 border-green-800/50' : 'text-green-500 bg-green-50 border-green-100'} uppercase tracking-widest px-3 py-1 rounded-full border`}
+                    className={`flex items-center gap-1.5 text-xs font-bold ${isDark ? 'text-gray-300 bg-white/5 border-white/10' : 'text-gray-700 bg-gray-100 border-gray-200'} uppercase tracking-widest px-3 py-1 rounded-full border`}
                   >
                     <Save className="w-3 h-3 animate-pulse" />
                     Auto-saving
@@ -300,7 +300,7 @@ const NotesEditor = ({ groupId }) => {
                       <p className={`text-xs ${isDark ? 'text-white/65' : 'text-gray-500'} line-clamp-2 font-medium italic`}>
                         "{version.content.replace(/<[^>]*>/g, '').substring(0, 100)}..."
                       </p>
-                      <button className={`mt-3 w-full py-2 ${isDark ? 'bg-white/5 text-emerald-300 border-white/10 hover:bg-[#388250] hover:text-white' : 'bg-white text-primary border-primary/20 hover:bg-primary hover:text-white'} border rounded-xl text-xs font-bold uppercase tracking-widest opacity-0 group-hover:opacity-100 transition-opacity`}>
+                      <button className={`mt-3 w-full py-2 ${isDark ? 'bg-white/5 text-gray-200 border-white/10 hover:bg-black hover:text-white' : 'bg-white text-primary border-primary/20 hover:bg-[var(--color-primary-background)] hover:text-white'} border rounded-xl text-xs font-bold uppercase tracking-widest opacity-0 group-hover:opacity-100 transition-opacity`}>
                         Restore This Version
                       </button>
                     </div>
@@ -388,7 +388,7 @@ const NotesEditor = ({ groupId }) => {
                 >
                   {copiedSummary ? (
                     <>
-                      <Check className="w-5 h-5 text-green-500" />
+                      <Check className="w-5 h-5 text-primary" />
                       <span>Copied!</span>
                     </>
                   ) : (
@@ -527,19 +527,19 @@ const NotesEditor = ({ groupId }) => {
 
         .ql-snow .ql-picker-item:hover,
         .ql-snow .ql-picker-item.ql-selected {
-          color: #388250 !important;
+          color: var(--color-primary) !important;
         }
         
         .ql-snow.ql-toolbar button:hover .ql-stroke,
         .ql-snow.ql-toolbar button:hover .ql-fill {
-          stroke: #388250 !important;
-          fill: #388250 !important;
+          stroke: var(--color-primary) !important;
+          fill: var(--color-primary) !important;
         }
         
         .ql-snow.ql-toolbar button.ql-active .ql-stroke,
         .ql-snow.ql-toolbar button.ql-active .ql-fill {
-          stroke: #388250 !important;
-          fill: #388250 !important;
+          stroke: var(--color-primary) !important;
+          fill: var(--color-primary) !important;
         }
 
         .ql-toolbar.ql-snow .ql-formats {
@@ -555,11 +555,11 @@ const NotesEditor = ({ groupId }) => {
         }
 
         .ql-toolbar.ql-snow button.ql-active .ql-stroke {
-          stroke: #388250 !important;
+          stroke: var(--color-primary) !important;
         }
 
         .ql-toolbar.ql-snow button.ql-active .ql-fill {
-          fill: #388250 !important;
+          fill: var(--color-primary) !important;
         }
 
         /* Dark Mode */
@@ -611,21 +611,21 @@ const NotesEditor = ({ groupId }) => {
 
         .dark-quill .ql-snow .ql-picker-item:hover,
         .dark-quill .ql-snow .ql-picker-item.ql-selected {
-          color: #7bc98f !important;
+          color: #f5f5f5 !important;
         }
 
         .dark-quill .ql-toolbar.ql-snow button:hover .ql-stroke,
         .dark-quill .ql-toolbar.ql-snow button:hover .ql-fill,
         .dark-quill .ql-toolbar.ql-snow button.ql-active .ql-stroke,
         .dark-quill .ql-toolbar.ql-snow button.ql-active .ql-fill {
-          stroke: #388250 !important;
-          fill: #388250 !important;
+          stroke: var(--color-primary) !important;
+          fill: var(--color-primary) !important;
         }
 
         .dark-quill .ql-snow.ql-toolbar button:hover .ql-stroke,
         .dark-quill .ql-snow.ql-toolbar button:hover .ql-fill {
-          stroke: #388250 !important;
-          fill: #388250 !important;
+          stroke: var(--color-primary) !important;
+          fill: var(--color-primary) !important;
         }
 
         /* Scrollbar Styling */

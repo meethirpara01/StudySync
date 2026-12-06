@@ -215,7 +215,7 @@ const WhiteboardPanel = ({ groupId, groupName, onBack }) => {
 
   if (isLoading && (!boardMatchesGroup || requestedGroupId !== groupId)) {
     return (
-      <div className={`flex flex-1 items-center justify-center ${isDark ? 'bg-[#0C0C0C] text-gray-300' : 'bg-[#F5F7F5] text-gray-600'}`}>
+      <div className={`flex flex-1 items-center justify-center ${isDark ? 'bg-[#0C0C0C] text-gray-300' : 'bg-[#F5F5F5] text-gray-600'}`}>
         <Loader2 className="mr-2 h-5 w-5 animate-spin text-black dark:text-white" />
         Preparing the group whiteboard...
       </div>
@@ -242,7 +242,7 @@ const WhiteboardPanel = ({ groupId, groupName, onBack }) => {
   if (!boardMatchesGroup) return null;
 
   return (
-    <section className={`relative flex min-h-0 flex-1 flex-col overflow-hidden ${isDark ? 'bg-[#0C0C0C]' : 'bg-[#F5F7F5]'}`}>
+    <section className={`relative flex min-h-0 flex-1 flex-col overflow-hidden ${isDark ? 'bg-[#0C0C0C]' : 'bg-[#F5F5F5]'}`}>
       <WhiteboardTopbar
         board={whiteboard}
         groupName={groupName}

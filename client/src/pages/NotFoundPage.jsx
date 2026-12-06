@@ -3,8 +3,6 @@ import { Home, ArrowLeft, Search, AlertCircle } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { useTheme } from '../context/ThemeContext';
 
-const GREEN = '#388250';
-
 const NotFoundPage = () => {
   const { isDark } = useTheme();
 
@@ -64,8 +62,8 @@ const NotFoundPage = () => {
               to="/dashboard"
               className="w-full sm:w-auto text-white px-8 py-4 rounded-xl font-bold text-lg transition-all shadow-lg flex items-center justify-center gap-2"
               style={{
-                background: GREEN,
-                boxShadow: `0 0 24px ${GREEN}40`
+                background: 'var(--color-primary-background)',
+                boxShadow: '0 0 24px var(--color-primary-shadow)'
               }}
             >
               <Home className="w-5 h-5" />

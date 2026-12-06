@@ -10,7 +10,7 @@ import NotFoundPage from './pages/NotFoundPage';
 import Navbar from './components/layout/Navbar';
 import './styles/globals.css';
 
-const GREEN = '#388250';
+const GREEN = 'var(--color-primary)';
 
 const AppContent = () => {
   const { user } = useSelector((state) => state.auth);
@@ -21,7 +21,7 @@ const AppContent = () => {
       <div
         className="min-h-screen flex flex-col"
         style={{
-          background: isDark ? '#0C0C0C' : '#F5F7F5',
+          background: isDark ? '#0C0C0C' : '#F5F5F5',
           color: isDark ? '#F2F2F2' : '#0C0C0C',
         }}
       >

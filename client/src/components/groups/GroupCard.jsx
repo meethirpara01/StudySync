@@ -3,7 +3,7 @@ import { Users, Calendar, ArrowRight, BookOpen, ShieldCheck } from 'lucide-react
 import { motion } from 'framer-motion';
 import { useTheme } from '../../context/ThemeContext';
 
-const GREEN = '#388250';
+const GREEN = 'var(--color-primary)';
 
 const GroupCard = ({ group, showJoinButton, onJoin, joinRequestStatus }) => {
   const { isDark } = useTheme();
@@ -34,7 +34,7 @@ const GroupCard = ({ group, showJoinButton, onJoin, joinRequestStatus }) => {
           <div
             className="w-12 h-12 rounded-lg flex items-center justify-center group-hover:scale-110 transition-transform shrink-0"
             style={{
-              background: `${GREEN}20`,
+              background: 'var(--color-primary-tint)',
               color: GREEN
             }}
           >
@@ -43,7 +43,7 @@ const GroupCard = ({ group, showJoinButton, onJoin, joinRequestStatus }) => {
           <div
             className="flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-bold uppercase tracking-widest border"
             style={{
-              background: isDark ? 'rgba(56,130,80,0.1)' : `${GREEN}10`,
+              background: 'var(--color-primary-tint)',
               borderColor: GREEN,
               color: GREEN
             }}
@@ -63,7 +63,7 @@ const GroupCard = ({ group, showJoinButton, onJoin, joinRequestStatus }) => {
           <p
             className="px-2 py-1 rounded-lg inline-block text-xs font-bold mb-3 border"
             style={{
-              background: isDark ? 'rgba(56,130,80,0.1)' : `${GREEN}10`,
+              background: 'var(--color-primary-tint)',
               borderColor: GREEN,
               color: GREEN
             }}
@@ -86,7 +86,7 @@ const GroupCard = ({ group, showJoinButton, onJoin, joinRequestStatus }) => {
         <div 
           className="flex items-center gap-2 px-3 py-1 text-xs font-bold uppercase tracking-widest rounded-lg"
           style={{
-            background: isDark ? 'rgba(56,130,80,0.1)' : `${GREEN}10`,
+            background: 'var(--color-primary-tint)',
             color: GREEN
           }}
         >
@@ -104,8 +104,8 @@ const GroupCard = ({ group, showJoinButton, onJoin, joinRequestStatus }) => {
             disabled={joinRequestStatus === 'pending'}
             className="px-4 py-2 rounded-lg font-bold text-white transition-all flex items-center gap-2 text-sm disabled:opacity-70 disabled:cursor-not-allowed"
             style={{
-              background: GREEN,
-              boxShadow: `0 0 12px ${GREEN}40`
+              background: 'var(--color-primary-background)',
+              boxShadow: '0 0 12px var(--color-primary-shadow)'
             }}
           >
             <span>{joinRequestStatus === 'pending' ? 'Pending' : joinRequestStatus === 'rejected' ? 'Request again' : 'Request to Join'}</span>
@@ -121,8 +121,8 @@ const GroupCard = ({ group, showJoinButton, onJoin, joinRequestStatus }) => {
               whileTap={{ scale: 0.98 }}
               className="px-4 py-2 rounded-lg font-bold text-white transition-all flex items-center gap-2 text-sm"
               style={{
-                background: GREEN,
-                boxShadow: `0 0 12px ${GREEN}40`
+                background: 'var(--color-primary-background)',
+                boxShadow: '0 0 12px var(--color-primary-shadow)'
               }}
             >
               <ArrowRight className="w-4 h-4" />

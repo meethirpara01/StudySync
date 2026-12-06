@@ -7,7 +7,7 @@
     "build": "cd ../client && npm run build && mv dist ../server/public && cd ../server",
     "start": "node server.js",
     "dev": "node server.js",
-    "test": "node --test test/whiteboard.service.test.js"
+    "test": "node --test test/whiteboard.service.test.js test/task.service.test.js test/task.repository.test.js test/taskAttachment.service.test.js test/taskNotification.service.test.js test/task.routes.test.js test/taskBoard.socket.test.js"
   },
   "keywords": [],
   "author": "",

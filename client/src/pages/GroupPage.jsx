@@ -15,12 +15,13 @@ import ChatWindow from '../components/chat/ChatWindow';
 import AIAssistantPanel from '../components/ai/AIAssistantPanel';
 import NotesEditor from '../components/notes/NotesEditor';
 import socket from '../sockets/socketClient';
-import { Users, MessageSquare, Sparkles, FileText, PenTool, Loader2, ArrowLeft, ChevronRight, UserPlus, Check, LogOut, Trash2 } from 'lucide-react';
+import { Users, MessageSquare, Sparkles, FileText, PenTool, ClipboardList, Loader2, ArrowLeft, ChevronRight, UserPlus, Check, LogOut, Trash2 } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useTheme } from '../context/ThemeContext';
 import WhiteboardPanel from '../components/whiteboard/WhiteboardPanel';
+import TaskBoardPanel from '../components/tasks/TaskBoardPanel';
 
-const GREEN = '#388250';
+const GREEN = 'var(--color-primary)';
 
 const GroupPage = () => {
   const { id } = useParams();
@@ -215,8 +216,8 @@ const GroupPage = () => {
             onClick={() => navigate('/dashboard')}
             className="inline-flex items-center gap-2 px-8 py-4 rounded-xl font-bold text-white transition-all"
             style={{
-              background: GREEN,
-              boxShadow: `0 0 24px ${GREEN}40`
+              background: 'var(--color-primary-background)',
+              boxShadow: '0 0 24px var(--color-primary-shadow)'
             }}
           >
             <ArrowLeft className="w-5 h-5" />
@@ -233,8 +234,8 @@ const GroupPage = () => {
         className="w-full min-h-screen flex items-center justify-center p-5 sm:p-8 relative overflow-hidden"
         style={{
           background: isDark
-            ? 'radial-gradient(circle at 15% 15%, rgba(56,130,80,0.18), transparent 34%), #0C0C0C'
-            : 'radial-gradient(circle at 15% 15%, rgba(56,130,80,0.12), transparent 34%), #F5F7F5'
+            ? 'radial-gradient(circle at 15% 15%, rgba(255,255,255,0.04), transparent 34%), #0C0C0C'
+            : 'radial-gradient(circle at 15% 15%, rgba(17,17,17,0.04), transparent 34%), #F5F5F5'
         }}
       >
         <div
@@ -249,16 +250,16 @@ const GroupPage = () => {
           style={{
             background: isDark ? 'rgba(20,20,20,0.92)' : 'rgba(255,255,255,0.94)',
             borderColor: isDark ? 'rgba(255,255,255,0.1)' : 'rgba(0,0,0,0.08)',
-            boxShadow: isDark ? '0 24px 80px rgba(0,0,0,0.35)' : '0 24px 80px rgba(56,130,80,0.12)'
+            boxShadow: isDark ? '0 24px 80px rgba(0,0,0,0.35)' : '0 24px 80px rgba(0,0,0,0.12)'
           }}
         >
-          <div className="h-2" style={{ background: GREEN }} />
+          <div className="h-2" style={{ background: 'var(--color-primary-background)' }} />
           <div className="p-6 sm:p-10">
             <div className="flex items-start justify-between gap-5 mb-10">
               <div className="flex items-center gap-4">
                 <div
                   className="w-14 h-14 rounded-2xl flex items-center justify-center shrink-0"
-                  style={{ background: `${GREEN}18`, color: GREEN }}
+                  style={{ background: 'var(--color-primary-tint)', color: GREEN }}
                 >
                   <UserPlus className="w-7 h-7" />
                 </div>
@@ -275,8 +276,8 @@ const GroupPage = () => {
                 className="hidden sm:flex items-center gap-2 px-3 py-2 rounded-full text-xs font-bold border"
                 style={{
                   color: GREEN,
-                  borderColor: `${GREEN}40`,
-                  background: `${GREEN}10`
+                  borderColor: 'var(--color-primary-ring)',
+                  background: 'var(--color-primary-tint)'
                 }}
               >
                 <span className="w-2 h-2 rounded-full" style={{ background: GREEN }} />
@@ -345,7 +346,7 @@ const GroupPage = () => {
               onClick={handleAcceptInvite}
               disabled={isAcceptingInvite}
               className="w-full sm:w-auto px-6 py-3 rounded-xl font-bold text-white transition-all disabled:opacity-60 disabled:cursor-not-allowed"
-              style={{ background: GREEN, boxShadow: `0 10px 24px ${GREEN}35` }}
+              style={{ background: 'var(--color-primary-background)', boxShadow: '0 10px 24px var(--color-primary-shadow)' }}
             >
               {isAcceptingInvite ? 'Accepting...' : 'Accept Invite'}
             </button>
@@ -362,6 +363,7 @@ const GroupPage = () => {
   const tabs = [
     { id: 'chat', label: 'Discussions', icon: MessageSquare },
     { id: 'notes', label: 'Shared Notes', icon: FileText },
+    { id: 'tasks', label: 'Tasks', icon: ClipboardList },
     { id: 'whiteboard', label: 'Whiteboard', icon: PenTool },
     { id: 'ai', label: 'AI Assistant', icon: Sparkles },
   ];
@@ -409,7 +411,7 @@ const GroupPage = () => {
                   <button onClick={() => handleLeaveGroup('delete')} disabled={isLeaving} className="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl font-bold border disabled:opacity-50" style={{ color: '#DC2626', borderColor: '#DC262655' }}>
                     <Trash2 className="w-4 h-4" /> Delete Group
                   </button>
-                  <button onClick={() => handleLeaveGroup('transfer')} disabled={isLeaving || !selectedNewAdmin} className="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl font-bold text-white disabled:opacity-50" style={{ background: GREEN }}>
+                  <button onClick={() => handleLeaveGroup('transfer')} disabled={isLeaving || !selectedNewAdmin} className="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl font-bold text-white disabled:opacity-50" style={{ background: 'var(--color-primary-background)' }}>
                     <LogOut className="w-4 h-4" /> Assign New Admin and Leave
                   </button>
                 </div>
@@ -417,7 +419,7 @@ const GroupPage = () => {
             ) : (
               <div className="flex justify-end gap-3">
                 <button onClick={() => setShowLeaveModal(false)} className="px-4 py-3 rounded-xl font-bold border">Cancel</button>
-                <button onClick={() => handleLeaveGroup()} disabled={isLeaving} className="inline-flex items-center gap-2 px-4 py-3 rounded-xl font-bold text-white disabled:opacity-50" style={{ background: GREEN }}>
+                <button onClick={() => handleLeaveGroup()} disabled={isLeaving} className="inline-flex items-center gap-2 px-4 py-3 rounded-xl font-bold text-white disabled:opacity-50" style={{ background: 'var(--color-primary-background)' }}>
                   <LogOut className="w-4 h-4" /> Leave Group
                 </button>
               </div>
@@ -468,7 +470,7 @@ const GroupPage = () => {
                     return (
                       <div key={requestUserId} className="flex items-center justify-between gap-4 p-3 rounded-xl border" style={{ borderColor: isDark ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.08)' }}>
                         <div className="flex items-center gap-3 min-w-0">
-                          <div className="w-10 h-10 rounded-lg flex items-center justify-center font-bold text-white shrink-0" style={{ background: GREEN }}>
+                          <div className="w-10 h-10 rounded-lg flex items-center justify-center font-bold text-white shrink-0" style={{ background: 'var(--color-primary-background)' }}>
                             {(requestUser?.name || '?').charAt(0).toUpperCase()}
                           </div>
                           <div className="min-w-0">
@@ -480,7 +482,7 @@ const GroupPage = () => {
                           <button onClick={() => handleReviewRequest(requestUserId, 'rejected')} disabled={processingRequestId === requestUserId} className="px-3 py-2 rounded-lg border text-sm font-bold disabled:opacity-50 disabled:cursor-not-allowed" style={{ color: '#DC2626', borderColor: '#DC262655' }}>
                             {processingRequestId === requestUserId ? 'Working...' : 'Reject'}
                           </button>
-                          <button onClick={() => handleReviewRequest(requestUserId, 'approved')} disabled={processingRequestId === requestUserId} className="px-3 py-2 rounded-lg text-sm font-bold text-white disabled:opacity-50 disabled:cursor-not-allowed" style={{ background: GREEN }}>
+                          <button onClick={() => handleReviewRequest(requestUserId, 'approved')} disabled={processingRequestId === requestUserId} className="px-3 py-2 rounded-lg text-sm font-bold text-white disabled:opacity-50 disabled:cursor-not-allowed" style={{ background: 'var(--color-primary-background)' }}>
                             Accept
                           </button>
                         </div>
@@ -555,7 +557,7 @@ const GroupPage = () => {
                 <Users className="w-4 h-4" />
                 <span className="hidden sm:inline">Join requests</span>
                 {pendingJoinRequests.length > 0 && (
-                  <span className="min-w-5 h-5 px-1 rounded-full text-xs flex items-center justify-center text-white" style={{ background: GREEN }}>
+                  <span className="min-w-5 h-5 px-1 rounded-full text-xs flex items-center justify-center text-white" style={{ background: 'var(--color-primary-background)' }}>
                     {pendingJoinRequests.length}
                   </span>
                 )}
@@ -567,7 +569,7 @@ const GroupPage = () => {
               onClick={onInvite}
               className="flex items-center gap-2 px-3 py-2 rounded-xl font-bold transition-all border text-sm"
               style={{
-                background: copied ? `${GREEN}20` : GREEN,
+                background: copied ? 'var(--color-primary-tint)' : 'var(--color-primary-background)',
                 borderColor: copied ? GREEN : GREEN,
                 color: copied ? GREEN : '#fff'
               }}
@@ -604,9 +606,9 @@ const GroupPage = () => {
                   className={`${i > 2 ? 'hidden sm:inline-flex' : 'inline-flex'} h-7 w-7 sm:h-8 sm:w-8 rounded-lg items-center justify-center font-bold text-xs border-2 flex-shrink-0`}
                   title={member?.name || 'User'}
                   style={{
-                    background: GREEN,
+                    background: 'var(--color-primary-background)',
                     color: '#fff',
-                    borderColor: isDark ? '#0C0C0C' : '#F5F7F5'
+                    borderColor: isDark ? '#0C0C0C' : '#F5F5F5'
                   }}
                 >
                   {member?.name ? member.name.charAt(0) : '?'}
@@ -657,10 +659,10 @@ const GroupPage = () => {
                   onClick={() => setActiveTab(tab.id)}
                   className="p-3 rounded-xl transition-all border"
                   style={{
-                    background: isActive ? GREEN : (isDark ? 'rgba(255,255,255,0.03)' : 'rgba(0,0,0,0.02)'),
+                    background: isActive ? 'var(--color-primary-background)' : (isDark ? 'rgba(255,255,255,0.03)' : 'rgba(0,0,0,0.02)'),
                     borderColor: isActive ? GREEN : (isDark ? 'rgba(255,255,255,0.07)' : 'rgba(0,0,0,0.07)'),
                     color: isActive ? '#fff' : (isDark ? '#F2F2F2' : '#0C0C0C'),
-                    boxShadow: isActive ? `0 0 24px ${GREEN}40` : 'none'
+                    boxShadow: isActive ? '0 0 24px var(--color-primary-shadow)' : 'none'
                   }}
                   title={tab.label}
                 >
@@ -695,10 +697,10 @@ const GroupPage = () => {
                     aria-label={tab.label}
                     aria-pressed={isActive}
                     style={{
-                      background: isActive ? GREEN : (isDark ? 'rgba(255,255,255,0.03)' : 'rgba(0,0,0,0.02)'),
+                      background: isActive ? 'var(--color-primary-background)' : (isDark ? 'rgba(255,255,255,0.03)' : 'rgba(0,0,0,0.02)'),
                       borderColor: isActive ? GREEN : (isDark ? 'rgba(255,255,255,0.07)' : 'rgba(0,0,0,0.07)'),
                       color: isActive ? '#fff' : (isDark ? '#F2F2F2' : '#0C0C0C'),
-                      boxShadow: isActive ? `0 0 16px ${GREEN}40` : 'none'
+                      boxShadow: isActive ? '0 0 16px var(--color-primary-shadow)' : 'none'
                     }}
                   >
                     <Icon className="w-4 h-4" />
@@ -743,6 +745,18 @@ const GroupPage = () => {
                   className="absolute lg:static inset-0 top-12 lg:inset-auto lg:top-auto w-full lg:h-auto flex-1 flex flex-col overflow-hidden min-h-0"
                 >
                   <AIAssistantPanel groupId={id} />
+                </motion.div>
+              )}
+              {activeTab === 'tasks' && (
+                <motion.div
+                  key="tasks"
+                  initial={{ opacity: 0, x: 20 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  exit={{ opacity: 0, x: -20 }}
+                  transition={{ duration: 0.3 }}
+                  className="absolute lg:static inset-0 top-12 lg:inset-auto lg:top-auto w-full lg:h-auto flex-1 flex flex-col overflow-hidden min-h-0"
+                >
+                  <TaskBoardPanel groupId={id} />
                 </motion.div>
               )}
               {activeTab === 'whiteboard' && (

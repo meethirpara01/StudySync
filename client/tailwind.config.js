@@ -7,9 +7,9 @@ export default {
   theme: {
     extend: {
       colors: {
-        primary: '#388250',
-        'primary-light': '#4a9a63',
-        'primary-dark': '#2a6039',
+        primary: '#111111',
+        'primary-light': '#333333',
+        'primary-dark': '#050505',
         dark: '#0C0C0C',
         'dark-secondary': '#1a1a1a',
         'dark-tertiary': '#252525',
@@ -38,10 +38,10 @@ export default {
         },
         pulseGlow: {
           '0%, 100%': { 
-            boxShadow: '0 0 0 0 rgba(56, 130, 80, 0.7)',
+            boxShadow: '0 0 0 0 rgba(17, 17, 17, 0.35)',
           },
           '50%': { 
-            boxShadow: '0 0 0 10px rgba(56, 130, 80, 0)',
+            boxShadow: '0 0 0 10px rgba(17, 17, 17, 0)',
           },
         },
         float: {

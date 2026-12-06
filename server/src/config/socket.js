@@ -5,6 +5,10 @@ const logger = require('../utils/logger');
 const corsOptions = require('./cors');
 const handleChatSocket = require('../sockets/chat.socket');
 const handleWhiteboardSocket = require('../sockets/whiteboard.socket');
+const {
+  handleTaskBoardSocket,
+  taskBoardRoomName,
+} = require('../sockets/taskBoard.socket');
 
 let io;
 
@@ -46,6 +50,7 @@ const initSocket = (server) => {
 
   handleChatSocket(io);
   handleWhiteboardSocket(io);
+  handleTaskBoardSocket(io);
   io.on('connection', (socket) => {
     socket.join(`user_${socket.user._id}`);
   });
@@ -68,9 +73,13 @@ const revokeUserGroupAccess = async (groupId, userId) => {
     if (socket.data.whiteboardGroupId === groupId.toString()) {
       socket.data.whiteboardGroupId = null;
     }
+    if (socket.data.taskBoardGroupId === groupId.toString()) {
+      socket.data.taskBoardGroupId = null;
+    }
     socket.leave(groupId.toString());
     socket.leave(`notes_${groupId}`);
     socket.leave(`whiteboard_${groupId}`);
+    socket.leave(taskBoardRoomName(groupId));
     socket.emit('whiteboard:error', {
       message: 'Your access to this study group was revoked.',
       statusCode: 403,
@@ -86,15 +95,20 @@ const revokeGroupAccess = async (groupId) => {
   const rooms = await Promise.all([
     io.in(groupRoom).fetchSockets(),
     io.in(`notes_${groupRoom}`).fetchSockets(),
+    io.in(taskBoardRoomName(groupRoom)).fetchSockets(),
   ]);
   const sockets = new Map(rooms.flat().map((socket) => [socket.id, socket]));
   for (const socket of sockets.values()) {
     if (socket.data.whiteboardGroupId === groupRoom) {
       socket.data.whiteboardGroupId = null;
     }
+    if (socket.data.taskBoardGroupId === groupRoom) {
+      socket.data.taskBoardGroupId = null;
+    }
     socket.leave(groupRoom);
     socket.leave(`notes_${groupRoom}`);
     socket.leave(`whiteboard_${groupRoom}`);
+    socket.leave(taskBoardRoomName(groupRoom));
     socket.emit('whiteboard:error', {
       message: 'This study group is no longer available.',
       statusCode: 403,

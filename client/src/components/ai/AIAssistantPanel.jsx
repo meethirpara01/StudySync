@@ -62,7 +62,7 @@ const AIAssistantPanel = ({ groupId }) => {
             </p>
           </div>
         </div>
-        <div className={`flex items-center gap-1.5 sm:gap-2 ${isDark ? 'bg-emerald-900/40' : 'bg-emerald-50'} px-2 sm:px-3 py-1.5 rounded-lg ${isDark ? 'text-emerald-300' : 'text-emerald-700'} font-semibold text-xs sm:text-xs border ${isDark ? 'border-emerald-800/60' : 'border-emerald-200'} flex-shrink-0`}>
+        <div className={`flex items-center gap-1.5 sm:gap-2 ${isDark ? 'bg-white/5 text-gray-300 border-white/10' : 'bg-gray-100 text-gray-700 border-gray-200'} px-2 sm:px-3 py-1.5 rounded-lg font-semibold text-xs sm:text-xs border flex-shrink-0`}>
           <ShieldCheck className="w-3 sm:w-3.5 h-3 sm:h-3.5 flex-shrink-0" />
           <span className="hidden sm:inline">Verified</span>
         </div>
@@ -194,7 +194,7 @@ const AIAssistantPanel = ({ groupId }) => {
             type="submit"
             disabled={isLoading || !prompt.trim()}
             aria-label="Send prompt"
-            className="shrink-0 bg-[#388250] text-white p-2.5 rounded-xl font-bold hover:bg-[#2f7045] transition-all duration-200 shadow-sm active:scale-95 disabled:opacity-40 disabled:cursor-not-allowed disabled:active:scale-100 flex items-center justify-center"
+            className="shrink-0 bg-[var(--color-primary-background)] text-white p-2.5 rounded-xl font-bold hover:bg-black transition-all duration-200 shadow-sm active:scale-95 disabled:opacity-40 disabled:cursor-not-allowed disabled:active:scale-100 flex items-center justify-center"
           >
             {isLoading ? <Loader2 className="w-4 h-4 animate-spin" /> : <Send className="w-4 h-4" />}
           </button>

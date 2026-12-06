@@ -25,6 +25,7 @@ const studyGroupRoutes = require('./routes/studyGroup.routes');
 const messageRoutes = require('./routes/message.routes');
 const aiRoutes = require('./routes/ai.routes');
 const whiteboardRoutes = require('./routes/whiteboard.routes');
+const taskRoutes = require('./routes/task.routes');
 
 app.get('/', (req, res) => {
   res.send('StudySync API is running...');
@@ -35,6 +36,7 @@ app.use('/api/groups', studyGroupRoutes);
 app.use('/api/messages', messageRoutes);
 app.use('/api/ai', aiRoutes);
 app.use('/api/whiteboards', whiteboardRoutes);
+app.use('/api/task-boards', taskRoutes);
 
 // Error Middleware (for API routes)
 app.use(notFound);

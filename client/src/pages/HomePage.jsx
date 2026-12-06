@@ -6,9 +6,7 @@ import { Sun, Moon, LogOut } from 'lucide-react';
 import { useTheme } from '../context/ThemeContext';
 
 
-const GREEN = '#388250';
-const GREEN_LIGHT = '#4a9f66';
-const GREEN_DIM = '#2d6941';
+const GREEN = 'var(--color-primary)';
 
 // CSS-in-JS styles
 const styles = `
@@ -266,7 +264,7 @@ const HomePage = () => {
 
 
   const theme = isDark ? 'dark' : 'light';
-  const bgClass = isDark ? 'bg-[#0C0C0C]' : 'bg-[#F5F7F5]';
+  const bgClass = isDark ? 'bg-[#0C0C0C]' : 'bg-[#F5F5F5]';
   const textClass = isDark ? 'text-[#F2F2F2]' : 'text-[#0C0C0C]';
 
   return (
@@ -282,17 +280,17 @@ const HomePage = () => {
         ref={cursorDotRef}
         className="cur-dot pointer-events-none fixed w-2 h-2 rounded-full z-[9999]"
         style={{
-          background: GREEN,
+          background: 'var(--color-primary)',
           transform: 'translate(-50%, -50%)',
           transition: 'width 0.2s ease-out, height 0.2s ease-out, box-shadow 0.2s',
-          boxShadow: `0 0 20px ${GREEN}`
+          boxShadow: '0 0 20px var(--color-primary-shadow)'
         }}
       />
       <div
         ref={cursorRingRef}
         className="cur-ring pointer-events-none fixed w-8 h-8 rounded-full z-[9998]"
         style={{
-          border: `1.5px solid rgba(56,130,80,0.45)`,
+          border: '1.5px solid var(--color-primary-ring)',
           transform: 'translate(-50%, -50%)',
           transition: 'width 0.2s ease-out, height 0.2s ease-out, border-color 0.2s'
         }}
@@ -324,8 +322,8 @@ const HomePage = () => {
           <div
             className="w-8 h-8 rounded text-lg font-bold flex items-center justify-center flex-shrink-0"
             style={{ 
-              background: GREEN,
-              boxShadow: `0 4px 14px rgba(56,130,80,0.35)`,
+              background: 'var(--color-primary-background)',
+              boxShadow: '0 4px 14px var(--color-primary-shadow)',
               fontFamily: "'Clash Display', sans-serif"
             }}
           >
@@ -367,9 +365,9 @@ const HomePage = () => {
             onClick={toggleTheme}
             className="relative group flex items-center justify-center w-10 h-10 rounded-full transition-all duration-300 hover:scale-110"
             style={{
-              background: isDark ? 'rgba(56,130,80,0.15)' : 'rgba(56,130,80,0.1)',
-              border: `1.5px solid ${isDark ? 'rgba(56,130,80,0.4)' : 'rgba(56,130,80,0.3)'}`,
-              boxShadow: `0 0 0 2px ${isDark ? 'rgba(56,130,80,0)' : 'rgba(56,130,80,0)'}`
+              background: 'var(--color-primary-tint)',
+              border: '1.5px solid var(--color-primary-ring)',
+              boxShadow: 'none'
             }}
             title={isDark ? 'Light Mode' : 'Dark Mode'}
           >
@@ -403,7 +401,7 @@ const HomePage = () => {
             <div
               className="absolute inset-0 rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-300"
               style={{
-                background: `radial-gradient(circle, ${GREEN}20 0%, transparent 70%)`,
+                background: 'radial-gradient(circle, var(--color-primary-tint) 0%, transparent 70%)',
                 pointerEvents: 'none'
               }}
             />
@@ -437,12 +435,12 @@ const HomePage = () => {
               <div
                 className="hidden sm:flex items-center gap-3 px-4 py-2 rounded-lg"
                 style={{
-                  background: isDark ? 'rgba(56,130,80,0.1)' : 'rgba(56,130,80,0.08)'
+                  background: 'var(--color-primary-tint)'
                 }}
               >
                 <div
                   className="w-8 h-8 rounded-lg flex items-center justify-center text-sm font-bold text-white"
-                  style={{ background: GREEN }}
+                  style={{                   background: 'var(--color-primary-background)' }}
                 >
                   {user.name?.charAt(0).toUpperCase()}
                 </div>
@@ -459,12 +457,12 @@ const HomePage = () => {
                 onClick={handleLogout}
                 className="px-4 py-2 text-base font-medium rounded border transition-all hover:scale-105 hidden sm:flex items-center gap-2"
                 style={{
-                  background: isDark ? 'rgba(56,130,80,0.1)' : 'rgba(56,130,80,0.08)',
-                  border: `1px solid ${isDark ? 'rgba(56,130,80,0.3)' : 'rgba(56,130,80,0.2)'}`,
+                  background: 'var(--color-primary-tint)',
+                  border: '1px solid var(--color-primary-ring)',
                   color: GREEN
                 }}
                 onMouseEnter={(e) => {
-                  e.currentTarget.style.boxShadow = `0 0 12px rgba(56,130,80, 0.3)`;
+                  e.currentTarget.style.boxShadow = '0 0 12px var(--color-primary-shadow)';
                 }}
                 onMouseLeave={(e) => {
                   e.currentTarget.style.boxShadow = 'none';
@@ -504,16 +502,16 @@ const HomePage = () => {
                 <button
                   className="px-6 py-2 text-base font-bold rounded transition-all text-white hover:scale-105"
                   style={{
-                    background: GREEN,
-                    boxShadow: `0 4px 18px rgba(56,130,80,0.3)`,
+                    background: 'var(--color-primary-background)',
+                    boxShadow: '0 4px 18px var(--color-primary-shadow)',
                     letterSpacing: '-0.01em',
                     fontFamily: "'Clash Display', sans-serif"
                   }}
                   onMouseEnter={(e) => {
-                    e.currentTarget.style.boxShadow = `0 8px 32px rgba(56,130,80,0.5)`;
+                    e.currentTarget.style.boxShadow = '0 8px 32px var(--color-primary-shadow)';
                   }}
                   onMouseLeave={(e) => {
-                    e.currentTarget.style.boxShadow = `0 4px 18px rgba(56,130,80,0.3)`;
+                    e.currentTarget.style.boxShadow = '0 4px 18px var(--color-primary-shadow)';
                   }}
                 >
                   Get Started
@@ -530,14 +528,14 @@ const HomePage = () => {
         <div
           className="absolute top-0 left-1/2 -translate-x-1/2 w-[700px] h-[500px] rounded-full blur-[90px] pointer-events-none"
           style={{
-            background: `radial-gradient(ellipse, rgba(56,130,80,0.1) 0%, transparent 70%)`,
+            background: 'radial-gradient(ellipse, var(--color-primary-tint) 0%, transparent 70%)',
             animation: 'drift1 10s ease-in-out infinite'
           }}
         />
         <div
           className="absolute bottom-20 right-0 w-96 h-96 rounded-full blur-[90px] pointer-events-none"
           style={{
-            background: `radial-gradient(circle, rgba(56,130,80,0.07) 0%, transparent 70%)`,
+            background: 'radial-gradient(circle, var(--color-primary-tint) 0%, transparent 70%)',
             animation: 'drift2 13s ease-in-out infinite'
           }}
         />
@@ -560,14 +558,14 @@ const HomePage = () => {
             className="rv inline-flex items-center gap-2 mb-8 px-4 py-2 rounded-full border font-bold uppercase tracking-wider"
             style={{
               fontSize: '15px',
-              background: isDark ? 'rgba(56,130,80,0.12)' : 'rgba(56,130,80,0.1)',
-              borderColor: 'rgba(56,130,80,0.22)',
+              background: 'var(--color-primary-tint)',
+              borderColor: 'var(--color-primary-ring)',
               color: GREEN
             }}
           >
             <span
               className="w-2 h-2 rounded-full animate-pulse"
-              style={{ background: GREEN }}
+              style={{ background: 'var(--color-primary-background)' }}
             />
             AI-Powered Collaborative Learning
           </div>
@@ -589,7 +587,7 @@ const HomePage = () => {
               <span
                 className="absolute -inset-1 rounded"
                 style={{
-                  background: isDark ? 'rgba(56,130,80,0.18)' : 'rgba(56,130,80,0.1)',
+                  background: 'var(--color-primary-tint)',
                   zIndex: -1
                 }}
               />
@@ -615,11 +613,11 @@ const HomePage = () => {
               <button
                 className="px-8 py-4 rounded-2xl font-bold text-white flex items-center gap-2 transition-all hover:scale-[1.02] hover:-translate-y-0.5"
                 style={{
-                  background: GREEN,
+                  background: 'var(--color-primary-background)',
                   fontSize: '16px',
                   fontFamily: "'Clash Display', sans-serif",
                   letterSpacing: '-0.01em',
-                  boxShadow: `0 6px 28px rgba(56,130,80,0.35)`
+                  boxShadow: '0 6px 28px var(--color-primary-shadow)'
                 }}
               >
                 Get Started Free <span>→</span>
@@ -813,7 +811,7 @@ const FeaturesSection = ({ isDark }) => (
           <div
             className="rounded-2xl p-4"
             style={{
-              background: isDark ? '#111111' : '#F5F7F5',
+              background: isDark ? '#111111' : '#F5F5F5',
               border: `1px solid ${isDark ? 'rgba(255,255,255,0.07)' : 'rgba(0,0,0,0.07)'}`
             }}
           >
@@ -822,7 +820,7 @@ const FeaturesSection = ({ isDark }) => (
             </div>
             <div style={{ fontSize: '13px', color: isDark ? '#F2F2F2' : '#0C0C0C', lineHeight: '1.6', borderLeft: `2px solid ${GREEN}`, paddingLeft: '12px' }}>
               The Krebs cycle runs in mitochondria, converting acetyl-CoA into ATP energy...
-              <span className="inline-block w-0.5 h-3 bg-green-500 ml-0.5 animate-pulse" />
+              <span className="inline-block w-0.5 h-3 bg-primary ml-0.5 animate-pulse" />
             </div>
           </div>
         </div>
@@ -844,7 +842,7 @@ const FeaturesSection = ({ isDark }) => (
           </p>
           <div className="space-y-3">
             {[
-              { name: 'ANYA', msg: 'Can someone explain the Krebs cycle? 😅', color: 'rgba(56,130,80,0.15)', textColor: GREEN },
+              { name: 'ANYA', msg: 'Can someone explain the Krebs cycle? 😅', color: 'var(--color-primary-tint)', textColor: GREEN },
               { name: 'JAMES', msg: 'Just pinned a diagram in our notes 📌', color: 'rgba(80,130,200,0.15)', textColor: '#6a9fd8' },
               { name: 'MAYA', msg: 'I asked the AI — check the summary 👇', color: 'rgba(200,140,80,0.15)', textColor: '#d4946a' }
             ].map((item, i) => (
@@ -936,7 +934,7 @@ const HowSection = ({ isDark }) => (
             <div
               className="w-14 h-14 rounded-full flex items-center justify-center mx-auto mb-6 font-black text-xl"
               style={{
-                background: GREEN,
+                background: 'var(--color-primary-background)',
                 color: '#fff',
                 fontFamily: "'Clash Display', sans-serif"
               }}
@@ -1011,7 +1009,7 @@ const CTASection = ({ isDark }) => (
     <div
       className="absolute inset-0 pointer-events-none"
       style={{
-        background: `radial-gradient(ellipse 700px 400px at 50% 50%, rgba(56,130,80,0.09) 0%, transparent 70%)`
+        background: 'radial-gradient(ellipse 700px 400px at 50% 50%, var(--color-primary-tint) 0%, transparent 70%)'
       }}
     />
     <div className="relative z-10 max-w-2xl mx-auto">
@@ -1026,11 +1024,11 @@ const CTASection = ({ isDark }) => (
           <button
             className="px-8 py-4 rounded-2xl font-bold text-white flex items-center gap-2"
             style={{
-              background: GREEN,
+              background: 'var(--color-primary-background)',
               fontSize: '15px',
               fontFamily: "'Clash Display', sans-serif",
               letterSpacing: '-0.01em',
-              boxShadow: `0 6px 28px rgba(56,130,80,0.35)`
+              boxShadow: '0 6px 28px var(--color-primary-shadow)'
             }}
           >
             Start for Free <span>→</span>
@@ -1059,7 +1057,7 @@ const FooterSection = ({ isDark, wordmarkIn }) => (
     className="pt-16 px-12 w-full box-border"
     style={{
       borderTop: `1px solid ${isDark ? 'rgba(255,255,255,0.07)' : 'rgba(0,0,0,0.07)'}`,
-      background: isDark ? '#0C0C0C' : '#F5F7F5',
+      background: isDark ? '#0C0C0C' : '#F5F5F5',
       position: 'relative'
     }}
   >
@@ -1067,7 +1065,7 @@ const FooterSection = ({ isDark, wordmarkIn }) => (
     <div className="max-w-7xl mx-auto flex items-center justify-between mb-12 pb-12 flex-wrap gap-4 border-b" style={{ borderColor: isDark ? 'rgba(255,255,255,0.07)' : 'rgba(0,0,0,0.07)' }}>
       <div className="flex items-center gap-6">
         <div className="flex items-center gap-2">
-          <div className="w-7 h-7 rounded text-base font-bold flex items-center justify-center" style={{ background: GREEN, fontFamily: "'Clash Display', sans-serif" }}>
+          <div className="w-7 h-7 rounded text-base font-bold flex items-center justify-center" style={{ background: 'var(--color-primary-background)', fontFamily: "'Clash Display', sans-serif" }}>
             📖
           </div>
           <span style={{ fontFamily: "'Clash Display', sans-serif", fontWeight: 700, fontSize: '15px' }}>StudySync</span>

@@ -6,7 +6,7 @@ import { Mail, Lock, User, Loader2, ArrowRight } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { useTheme } from '../context/ThemeContext';
 
-const GREEN = '#388250';
+const GREEN = 'var(--color-primary)';
 
 const RegisterPage = () => {
   const { isDark } = useTheme();
@@ -63,7 +63,7 @@ const RegisterPage = () => {
             <div className="mb-12">
               <div
                 className="w-12 h-12 rounded text-2xl font-bold flex items-center justify-center mb-4"
-                style={{ background: GREEN, color: '#fff' }}
+                style={{ background: 'var(--color-primary-background)', color: '#fff' }}
               >
                 📖
               </div>
@@ -174,7 +174,7 @@ const RegisterPage = () => {
                       }}
                       onFocus={(e) => {
                         e.target.style.borderColor = GREEN;
-                        e.target.style.boxShadow = `0 0 0 3px ${GREEN}20`;
+                        e.target.style.boxShadow = '0 0 0 3px var(--color-primary-ring)';
                       }}
                       onBlur={(e) => {
                         e.target.style.borderColor = isDark ? 'rgba(255,255,255,0.07)' : 'rgba(0,0,0,0.07)';
@@ -211,7 +211,7 @@ const RegisterPage = () => {
                       }}
                       onFocus={(e) => {
                         e.target.style.borderColor = GREEN;
-                        e.target.style.boxShadow = `0 0 0 3px ${GREEN}20`;
+                        e.target.style.boxShadow = '0 0 0 3px var(--color-primary-ring)';
                       }}
                       onBlur={(e) => {
                         e.target.style.borderColor = isDark ? 'rgba(255,255,255,0.07)' : 'rgba(0,0,0,0.07)';
@@ -248,7 +248,7 @@ const RegisterPage = () => {
                       }}
                       onFocus={(e) => {
                         e.target.style.borderColor = GREEN;
-                        e.target.style.boxShadow = `0 0 0 3px ${GREEN}20`;
+                        e.target.style.boxShadow = '0 0 0 3px var(--color-primary-ring)';
                       }}
                       onBlur={(e) => {
                         e.target.style.borderColor = isDark ? 'rgba(255,255,255,0.07)' : 'rgba(0,0,0,0.07)';
@@ -266,8 +266,8 @@ const RegisterPage = () => {
                   disabled={isLoading}
                   className="w-full py-3 rounded-xl font-bold text-white text-lg transition-all flex items-center justify-center gap-2 mt-8"
                   style={{
-                    background: GREEN,
-                    boxShadow: `0 0 24px ${GREEN}40`,
+                    background: 'var(--color-primary-background)',
+                    boxShadow: '0 0 24px var(--color-primary-shadow)',
                     opacity: isLoading ? 0.7 : 1,
                     cursor: isLoading ? 'not-allowed' : 'pointer'
                   }}

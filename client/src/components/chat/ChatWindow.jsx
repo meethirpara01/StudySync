@@ -9,8 +9,6 @@ import { MessageSquare, Loader2, Sparkles } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useTheme } from '../../context/ThemeContext';
 
-const GREEN = '#388250';
-
 const ChatWindow = ({ groupId }) => {
   const { isDark } = useTheme();
   const { messages, isLoading } = useSelector((state) => state.chat);
@@ -69,8 +67,8 @@ const ChatWindow = ({ groupId }) => {
           <div
             className="p-2 sm:p-2.5 rounded-lg flex-shrink-0"
             style={{
-              background: `#388250` + '20',
-              color: '#388250'
+              background: 'var(--color-primary-tint)',
+              color: 'var(--color-primary)'
             }}
           >
             <MessageSquare className="w-4 sm:w-5 h-4 sm:h-5" />
@@ -78,7 +76,7 @@ const ChatWindow = ({ groupId }) => {
           <div className="min-w-0">
             <h3 className={`font-bold text-sm sm:text-base ${isDark ? 'text-white' : 'text-gray-900'} truncate`}>Group Chat</h3>
             <p className={`text-xs font-medium flex items-center gap-1.5 mt-0.5 truncate ${isDark ? 'text-gray-500' : 'text-gray-500'}`}>
-              <span className="w-2 h-2 rounded-full animate-pulse flex-shrink-0" style={{ background: '#388250' }} />
+              <span className="w-2 h-2 rounded-full animate-pulse flex-shrink-0" style={{ background: 'var(--color-primary)' }} />
               <span className="truncate">Real-time</span>
             </p>
           </div>
@@ -101,7 +99,7 @@ const ChatWindow = ({ groupId }) => {
         <div className="mx-auto flex min-h-full w-full max-w-[820px] flex-col space-y-3 sm:space-y-4">
         {isLoading ? (
           <div className={`flex flex-1 flex-col justify-center items-center gap-3 sm:gap-4 ${isDark ? 'text-gray-400' : 'text-gray-500'}`}>
-            <Loader2 className="w-6 sm:w-8 h-6 sm:h-8 animate-spin" style={{ color: '#388250' }} />
+            <Loader2 className="w-6 sm:w-8 h-6 sm:h-8 animate-spin" style={{ color: 'var(--color-primary)' }} />
             <p className="font-semibold text-xs sm:text-sm">Loading...</p>
           </div>
         ) : messages.length > 0 ? (
@@ -119,9 +117,9 @@ const ChatWindow = ({ groupId }) => {
         ) : (
           <div className="flex flex-1 flex-col items-center justify-center text-center space-y-3 max-w-xs mx-auto">
             <div
-              className={`p-4 sm:p-6 rounded-lg ${isDark ? 'bg-green-900/20' : 'bg-green-100/50'}`}
+              className={`p-4 sm:p-6 rounded-lg ${isDark ? 'bg-white/5' : 'bg-gray-100'}`}
               style={{
-                color: '#388250'
+                color: 'var(--color-primary)'
               }}
             >
               <MessageSquare className="w-8 sm:w-12 h-8 sm:h-12" />
@@ -141,9 +139,9 @@ const ChatWindow = ({ groupId }) => {
           <motion.div
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
-            className={`flex items-center gap-1.5 font-semibold text-xs px-2.5 py-2 rounded-lg w-fit ${isDark ? 'bg-green-900/20' : 'bg-green-100/50'}`}
+            className={`flex items-center gap-1.5 font-semibold text-xs px-2.5 py-2 rounded-lg w-fit ${isDark ? 'bg-white/5' : 'bg-gray-100'}`}
             style={{
-              color: '#388250'
+              color: 'var(--color-primary)'
             }}
           >
             <TypingIndicator />

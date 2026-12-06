@@ -6,8 +6,6 @@ import { motion } from 'framer-motion';
 import { useState } from 'react';
 import { useTheme } from '../../context/ThemeContext';
 
-const GREEN = '#388250';
-
 const Navbar = () => {
   const navigate = useNavigate();
   const dispatch = useDispatch();
@@ -42,7 +40,7 @@ const Navbar = () => {
             <motion.div
               whileHover={{ rotate: 12, scale: 1.1 }}
               className="p-2 rounded-lg text-white flex-shrink-0"
-              style={{ background: GREEN }}
+              style={{ background: 'var(--color-primary-background)' }}
             >
               <BookOpen className="w-5 h-5" />
             </motion.div>
@@ -89,7 +87,7 @@ const Navbar = () => {
                     className="flex items-center gap-2 font-medium"
                     style={{ color: isDark ? '#F2F2F2' : '#0C0C0C' }}
                   >
-                    <div className="w-8 h-8 rounded-lg flex items-center justify-center text-white text-sm font-bold flex-shrink-0" style={{ background: GREEN }}>
+                    <div className="w-8 h-8 rounded-lg flex items-center justify-center text-white text-sm font-bold flex-shrink-0" style={{ background: 'var(--color-primary-background)' }}>
                       {user.name?.charAt(0).toUpperCase()}
                     </div>
                     <span className="hidden lg:inline">{user.name}</span>
@@ -126,8 +124,8 @@ const Navbar = () => {
                     whileTap={{ scale: 0.98 }}
                     className="px-6 py-2 rounded-lg font-bold text-white transition-all"
                     style={{
-                      background: GREEN,
-                      boxShadow: `0 0 16px ${GREEN}40`
+                      background: 'var(--color-primary-background)',
+                      boxShadow: '0 0 16px var(--color-primary-shadow)'
                     }}
                   >
                     Get Started
@@ -206,7 +204,7 @@ const Navbar = () => {
                     border: '1px solid'
                   }}>
                     <div className="flex items-center gap-3 justify-center mb-3">
-                      <div className="w-8 h-8 rounded-lg flex items-center justify-center text-white text-sm font-bold" style={{ background: GREEN }}>
+                      <div className="w-8 h-8 rounded-lg flex items-center justify-center text-white text-sm font-bold" style={{ background: 'var(--color-primary-background)' }}>
                         {user.name?.charAt(0).toUpperCase()}
                       </div>
                       <span style={{ color: isDark ? '#F2F2F2' : '#0C0C0C' }}>{user.name}</span>
@@ -254,8 +252,8 @@ const Navbar = () => {
                       whileTap={{ scale: 0.98 }}
                       className="w-full py-3 rounded-lg font-bold text-white transition-all"
                       style={{
-                        background: GREEN,
-                        boxShadow: `0 0 16px ${GREEN}40`
+                        background: 'var(--color-primary-background)',
+                        boxShadow: '0 0 16px var(--color-primary-shadow)'
                       }}
                     >
                       Get Started

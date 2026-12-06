@@ -248,7 +248,7 @@ const ChatInput = ({ groupId }) => {
             type="submit"
             disabled={isSending || (!content.trim() && !selectedFile && !linkUrl.trim())}
             aria-label="Send message"
-            className="bg-[#388250] text-white p-2.5 rounded-xl font-bold hover:bg-[#2f7045] transition-all duration-200 shadow-sm active:scale-95 disabled:opacity-40 disabled:cursor-not-allowed disabled:active:scale-100 flex items-center justify-center"
+            className="bg-[var(--color-primary-background)] text-white p-2.5 rounded-xl font-bold hover:bg-black transition-all duration-200 shadow-sm active:scale-95 disabled:opacity-40 disabled:cursor-not-allowed disabled:active:scale-100 flex items-center justify-center"
           >
             {isSending ? <Loader2 className="w-4 h-4 animate-spin" /> : <Send className="w-4 h-4" />}
           </button>

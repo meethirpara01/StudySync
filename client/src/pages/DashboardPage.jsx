@@ -7,7 +7,7 @@ import { Plus, Search, Loader2, Users } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useTheme } from '../context/ThemeContext';
 
-const GREEN = '#388250';
+const GREEN = 'var(--color-primary)';
 
 const DashboardPage = () => {
   const { isDark } = useTheme();
@@ -94,8 +94,8 @@ const DashboardPage = () => {
                 onClick={() => setIsModalOpen(true)}
                 className="flex items-center justify-center gap-2 px-6 py-3 rounded-xl font-bold text-white transition-all"
                 style={{
-                  background: GREEN,
-                  boxShadow: `0 0 24px ${GREEN}40`
+                  background: 'var(--color-primary-background)',
+                  boxShadow: '0 0 24px var(--color-primary-shadow)'
                 }}
               >
                 <Plus className="w-5 h-5" />
@@ -130,7 +130,7 @@ const DashboardPage = () => {
               }}
               onFocus={(e) => {
                 e.target.style.borderColor = GREEN;
-                e.target.style.boxShadow = `0 0 0 3px ${GREEN}20`;
+                e.target.style.boxShadow = '0 0 0 3px var(--color-primary-ring)';
               }}
               onBlur={(e) => {
                 e.target.style.borderColor = isDark ? 'rgba(255,255,255,0.07)' : 'rgba(0,0,0,0.07)';
@@ -196,7 +196,7 @@ const DashboardPage = () => {
               <div
                 className="w-20 h-20 rounded-2xl flex items-center justify-center mx-auto mb-6"
                 style={{
-                  background: isDark ? 'rgba(56,130,80,0.1)' : `${GREEN}15`,
+                  background: 'var(--color-primary-tint)',
                   color: GREEN
                 }}
               >
@@ -218,8 +218,8 @@ const DashboardPage = () => {
                   onClick={() => setIsModalOpen(true)}
                   className="inline-flex items-center gap-2 px-8 py-4 rounded-xl font-bold text-white transition-all"
                   style={{
-                    background: GREEN,
-                    boxShadow: `0 0 24px ${GREEN}40`
+                    background: 'var(--color-primary-background)',
+                    boxShadow: '0 0 24px var(--color-primary-shadow)'
                   }}
                 >
                   <Plus className="w-5 h-5" />

@@ -139,7 +139,7 @@ const CreateGroupModal = ({ isOpen, onClose }) => {
                 <Loader2 className="w-6 h-6 animate-spin" />
               ) : (
                 <>
-                  <ShieldCheck className="w-6 h-6 text-green-400" />
+                  <ShieldCheck className="w-6 h-6 text-primary" />
                   <span>Create Group</span>
                 </>
               )}

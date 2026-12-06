@@ -14,10 +14,10 @@ export const Button = ({
   const baseStyles = 'font-semibold rounded-lg transition-all duration-300 flex items-center justify-center gap-2 active:scale-95';
   
   const variants = {
-    primary: 'bg-primary hover:bg-primary-dark text-white shadow-lg hover:shadow-xl',
+    primary: 'bg-[var(--color-primary-background)] hover:bg-primary-dark text-white shadow-lg hover:shadow-xl',
     secondary: isDark ? 'bg-dark-tertiary text-white hover:bg-dark-secondary' : 'bg-gray-200 text-gray-900 hover:bg-gray-300',
     ghost: isDark ? 'bg-transparent text-white hover:bg-dark-tertiary border border-dark-tertiary' : 'bg-transparent text-gray-900 hover:bg-gray-100 border border-gray-200',
-    outline: 'bg-transparent border-2 border-primary text-primary hover:bg-primary hover:text-white',
+    outline: 'bg-transparent border-2 border-primary text-primary hover:bg-[var(--color-primary-background)] hover:text-white',
     danger: 'bg-red-500 text-white hover:bg-red-600',
   };
 
@@ -85,7 +85,7 @@ export const Badge = ({
   const variants = {
     default: isDark ? 'bg-dark-tertiary text-white' : 'bg-gray-100 text-gray-800',
     primary: 'bg-primary bg-opacity-10 text-primary',
-    success: isDark ? 'bg-green-900 bg-opacity-30 text-green-300' : 'bg-green-100 text-green-800',
+    success: isDark ? 'bg-white/5 text-gray-300' : 'bg-gray-100 text-gray-800',
     warning: isDark ? 'bg-yellow-900 bg-opacity-30 text-yellow-300' : 'bg-yellow-100 text-yellow-800',
     danger: isDark ? 'bg-red-900 bg-opacity-30 text-red-300' : 'bg-red-100 text-red-800',
     info: isDark ? 'bg-blue-900 bg-opacity-30 text-blue-300' : 'bg-blue-100 text-blue-800',
@@ -140,7 +140,7 @@ export const ChatBubble = ({
       <div
         className={`max-w-xs lg:max-w-md px-4 py-3 rounded-2xl ${
           isUser
-            ? 'bg-primary text-white rounded-br-none'
+            ? 'bg-[var(--color-primary-background)] text-white rounded-br-none'
             : isDark ? 'bg-dark-tertiary text-white rounded-bl-none' : 'bg-gray-100 text-gray-900 rounded-bl-none'
         }`}
       >
