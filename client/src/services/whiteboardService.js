@@ -1,21 +1,21 @@
-import axios from 'axios';
+import api from '../lib/api';
 
 const API_URL = '/api/whiteboards';
 
 const createOrGetWhiteboard = async (groupId) => {
-  const response = await axios.post(`${API_URL}/${groupId}`);
+  const response = await api.post(`${API_URL}/${groupId}`);
   return response.data;
 };
 
 const updateWhiteboardTitle = async (groupId, title) => {
-  const response = await axios.patch(`${API_URL}/${groupId}`, { title });
+  const response = await api.patch(`${API_URL}/${groupId}`, { title });
   return response.data;
 };
 
 const uploadWhiteboardImage = async (groupId, file) => {
   const formData = new FormData();
   formData.append('image', file);
-  const response = await axios.post(`${API_URL}/${groupId}/images`, formData);
+  const response = await api.post(`${API_URL}/${groupId}/images`, formData);
   return response.data;
 };
 
