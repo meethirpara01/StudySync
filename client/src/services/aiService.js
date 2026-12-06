@@ -1,4 +1,4 @@
-import axios from 'axios';
+import api from '../lib/api';
 
 const API_URL = '/api/ai';
 
@@ -13,7 +13,7 @@ const askAI = async (promptData) => {
       throw new Error('Prompt must be a non-empty string');
     }
 
-    const response = await axios.post(`${API_URL}/ask`, promptData);
+    const response = await api.post(`${API_URL}/ask`, promptData);
     
     if (!response.data.success) {
       throw new Error(response.data.message || 'Failed to get AI response');
@@ -40,7 +40,7 @@ const summarizeNotes = async (notesData) => {
       throw new Error('Notes must be a non-empty string');
     }
 
-    const response = await axios.post(`${API_URL}/summarize`, notesData);
+    const response = await api.post(`${API_URL}/summarize`, notesData);
     
     if (!response.data.success) {
       throw new Error(response.data.message || 'Failed to summarize notes');
@@ -67,7 +67,7 @@ const generateQuiz = async (topicData) => {
       throw new Error('Topic must be a non-empty string');
     }
 
-    const response = await axios.post(`${API_URL}/quiz`, topicData);
+    const response = await api.post(`${API_URL}/quiz`, topicData);
     
     if (!response.data.success) {
       throw new Error(response.data.message || 'Failed to generate quiz');
